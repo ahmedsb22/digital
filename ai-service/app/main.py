@@ -1,0 +1,190 @@
+"""API du service IA : ingestion, recherche et assistant RAG."""
+from __future__ import annotations
+
+import json
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+
+from . import rag
+from .config import settings
+from .db import database_ready, init_schema
+from .embeddings import provider
+from .llm import llm
+from .schemas import (
+    ChatRequest,
+    ChatResponse,
+    HealthResponse,
+    IngestResponse,
+    MessageResponse,
+    SearchRequest,
+    SearchResponse,
+    SuggestRequest,
+    SuggestResponse,
+)
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s - %(message)s")
+log = logging.getLogger("ai-service")
+
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        init_schema()
+    except Exception as exc:
+        log.error("Initialisation du schéma impossible : %s", exc)
+    log.info("Service IA prêt (embeddings=%s, llm=%s)", provider.name, llm.name)
+    yield
+
+
+app = FastAPI(
+    title="SmartDesk AI Assistant",
+    description="Assistant RAG pour le support IT (pgvector + Ollama)",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/api/ai/health", response_model=HealthResponse)
+def health() -> HealthResponse:
+    db_ok = database_ready()
+    counts = {"documents": 0, "chunks": 0}
+    if db_ok:
+        try:
+            counts = rag.stats()
+        except Exception:
+            db_ok = False
+    return HealthResponse(
+        status="ok" if db_ok else "degraded",
+        service=settings.service_name,
+        database=db_ok,
+        llm=llm.available(),
+        llm_model=llm.model,
+        llm_provider=llm.name,
+        embedding_provider=provider.name,
+        documents=counts.get("documents", 0),
+        chunks=counts.get("chunks", 0),
+    )
+
+
+@app.post("/api/ai/ingest", response_model=IngestResponse)
+async def ingest(
+    file: UploadFile = File(...),
+    doc_id: str = Form(...),
+    title: str = Form(...),
+    category: str = Form("GENERAL"),
+) -> IngestResponse:
+    data = await file.read()
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Fichier trop volumineux (20 Mo maximum)")
+    try:
+        chunks, used_provider = rag.ingest(doc_id, title, category, file.filename or "document",
+                                           file.content_type, data)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        log.exception("Erreur d'ingestion")
+        raise HTTPException(status_code=500, detail=f"Ingestion impossible : {exc}") from exc
+    return IngestResponse(doc_id=doc_id, title=title, chunks=chunks, provider=used_provider)
+
+
+@app.post("/api/ai/search", response_model=SearchResponse)
+def search(request: SearchRequest) -> SearchResponse:
+    import time
+
+    started = time.perf_counter()
+    try:
+        outcome = rag.advanced_search(
+            request.query, request.top_k, request.category, request.strategy
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Recherche indisponible : {exc}") from exc
+    return SearchResponse(
+        query=request.query,
+        provider=provider.name,
+        latency_ms=int((time.perf_counter() - started) * 1000),
+        hits=rag._sources(outcome["hits"]),
+        strategy=outcome["strategy"],
+        rewritten_query=(outcome["rewrite"] or {}).get("query"),
+        timings=outcome["timings"],
+    )
+
+
+@app.post("/api/ai/chat", response_model=ChatResponse)
+def chat(request: ChatRequest) -> ChatResponse:
+    try:
+        result = rag.answer_question(
+            request.message, request.user_id, request.session_id, request.strategy
+        )
+    except Exception as exc:
+        log.exception("Erreur pendant la génération")
+        raise HTTPException(status_code=503, detail=f"Assistant indisponible : {exc}") from exc
+    return ChatResponse(**result)
+
+
+@app.post("/api/ai/chat/stream")
+def chat_stream(request: ChatRequest) -> StreamingResponse:
+    """Assistant RAG en streaming (Server-Sent Events).
+
+    Événements : ``meta`` (sources), ``token`` (fragments de réponse), ``done``
+    (réponse complète et métriques). Le contrat JSON de ``/api/ai/chat`` reste
+    inchangé pour les clients existants.
+    """
+
+    def events():
+        try:
+            for event in rag.stream_answer_question(
+                request.message, request.user_id, request.session_id, request.strategy
+            ):
+                yield f"event: {event['type']}\ndata: {json.dumps(event, ensure_ascii=False)}\n\n"
+        except Exception as exc:
+            log.exception("Erreur pendant la génération en streaming")
+            payload = {"type": "error", "detail": f"Assistant indisponible : {exc}"}
+            yield f"event: error\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+            "Connection": "keep-alive",
+        },
+    )
+
+
+@app.post("/api/ai/tickets/suggest", response_model=SuggestResponse)
+def suggest(request: SuggestRequest) -> SuggestResponse:
+    try:
+        result = rag.suggest_for_ticket(request.title, request.description)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Suggestion indisponible : {exc}") from exc
+    return SuggestResponse(**result)
+
+
+@app.get("/api/ai/conversations/{session_id}/messages", response_model=list[MessageResponse])
+def messages(session_id: str) -> list[MessageResponse]:
+    return [MessageResponse(**message) for message in rag.conversation_messages(session_id)]
+
+
+@app.delete("/api/ai/documents/{doc_id}", status_code=204, response_class=Response)
+def delete_document(doc_id: str) -> Response:
+    rag.delete_document(doc_id)
+    return Response(status_code=204)
+
+
+@app.get("/api/ai/stats")
+def service_stats() -> dict:
+    return rag.stats()

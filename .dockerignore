@@ -1,0 +1,12 @@
+**/target
+**/node_modules
+**/dist
+.venv
+.pgdata
+.run
+data/kb
+**/__pycache__
+**/*.pyc
+.git
+.gitignore
+**/.pytest_cache

@@ -1,0 +1,15 @@
+# Stack 100 % Docker : Ollama est conteneurisé et le service IA attend que les
+# modèles soient téléchargés avant de démarrer (évite d'indexer les documents
+# avec le fournisseur de repli hash:1024).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.ollama.yml \
+#     --profile ollama up -d --build
+services:
+  ai-assistant-service:
+    environment:
+      OLLAMA_URL: http://ollama:11434
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully

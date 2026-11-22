@@ -1,0 +1,47 @@
+# --- Secrets & configuration locale ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.deepeval/
+.ruff_cache/
+.mypy_cache/
+
+# --- Java / Maven ---
+target/
+*.class
+*.jar
+hs_err_pid*
+dependency-reduced-pom.xml
+
+# --- Node / frontend ---
+node_modules/
+dist/
+.vite/
+*.local
+npm-debug.log*
+yarn-error.log*
+
+# --- Données d'exécution locales ---
+.run/
+.pgdata/
+data/kb/*
+!data/kb/.gitkeep
+*.log
+
+# --- Divers ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+coverage/

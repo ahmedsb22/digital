@@ -1,0 +1,302 @@
+name: smartdesk
+
+x-java-service: &java-service
+  build:
+    context: .
+    dockerfile: docker/java-service.Dockerfile
+  restart: unless-stopped
+  environment: &java-env
+    SPRING_DATASOURCE_USERNAME: support
+    SPRING_DATASOURCE_PASSWORD: support_pass
+    JWT_SECRET: ${JWT_SECRET:-dev-secret-key-change-me-in-production-0123456789abcdef}
+    JWT_ISSUER: smartdesk
+    JWT_TTL_SECONDS: "86400"
+    INTERNAL_TOKEN: ${INTERNAL_TOKEN:-internal-dev-token}
+    TZ: UTC
+    # Traces distribuées : Zipkin du profil "observability".
+    ZIPKIN_URL: ${ZIPKIN_URL:-http://zipkin:9411/api/v2/spans}
+    TRACING_SAMPLE_RATE: ${TRACING_SAMPLE_RATE:-1.0}
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: support_pass
+      POSTGRES_DB: auth_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U support -d auth_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Ollama conteneurisé : optionnel (profil "ollama"). Par défaut, le service
+  # IA utilise l'Ollama de l'hôte via host.docker.internal (voir OLLAMA_URL).
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    restart: unless-stopped
+    volumes:
+      # Par défaut un volume nommé ; OLLAMA_MODELS_DIR permet de réutiliser des
+      # modèles déjà téléchargés (ex. /mnt/c/Users/<nom>/.ollama/models sous WSL).
+      - ${OLLAMA_MODELS_DIR:-ollama}:/root/.ollama/models
+    ports:
+      - "${OLLAMA_HOST_PORT:-11434}:11434"
+
+  ollama-pull:
+    image: curlimages/curl:8.10.1
+    profiles: ["ollama"]
+    restart: "no"
+    depends_on:
+      - ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        until curl -sf http://ollama:11434/api/tags >/dev/null; do sleep 2; done;
+        echo 'Téléchargement des modèles Ollama (peut prendre plusieurs minutes)...';
+        curl -sf -X POST http://ollama:11434/api/pull -H 'Content-Type: application/json'
+        -d '{"name":"mxbai-embed-large","stream":false}' >/dev/null;
+        curl -sf -X POST http://ollama:11434/api/pull -H 'Content-Type: application/json'
+        -d '{"name":"qwen:latest","stream":false}' >/dev/null;
+        echo 'Modèles prêts.'
+
+  auth-service:
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/java-service.Dockerfile
+      args:
+        JAR_FILE: services/auth-service/target/auth-service-1.0.0.jar
+    environment:
+      <<: *java-env
+      SERVER_PORT: "8081"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/auth_db
+      APP_SEED_ENABLED: "true"
+    ports:
+      - "8081:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 10
+
+  ticket-service:
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/java-service.Dockerfile
+      args:
+        JAR_FILE: services/ticket-service/target/ticket-service-1.0.0.jar
+    environment:
+      <<: *java-env
+      SERVER_PORT: "8082"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ticket_db
+      AI_SERVICE_URL: http://ai-assistant-service:8000
+      NOTIFICATION_SERVICE_URL: http://notification-service:8084
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8082/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 10
+
+  knowledge-base-service:
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/java-service.Dockerfile
+      args:
+        JAR_FILE: services/knowledge-base-service/target/knowledge-base-service-1.0.0.jar
+    environment:
+      <<: *java-env
+      SERVER_PORT: "8083"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/kb_db
+      AI_SERVICE_URL: http://ai-assistant-service:8000
+      KB_STORAGE_DIR: /data/kb
+      # Mémoire par défaut ; redis quand le profil "cache" est actif.
+      CACHE_TYPE: ${CACHE_TYPE:-simple}
+      REDIS_HOST: redis
+      APP_KB_SEED_ENABLED: "true"
+    volumes:
+      - kb-storage:/data/kb
+    ports:
+      - "8083:8083"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-assistant-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8083/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 10
+
+  notification-service:
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/java-service.Dockerfile
+      args:
+        JAR_FILE: services/notification-service/target/notification-service-1.0.0.jar
+    environment:
+      <<: *java-env
+      SERVER_PORT: "8084"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/notification_db
+    ports:
+      - "8084:8084"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8084/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 10
+
+  ai-assistant-service:
+    build:
+      context: .
+      dockerfile: docker/ai-service.Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://support:support_pass@postgres:5432/ai_db
+      # Par défaut : Ollama natif de l'hôte, déjà utilisé par le mode local.
+      # Pour le conteneur Ollama : OLLAMA_URL=http://ollama:11434 + profil "ollama".
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      LLM_MODEL: ${LLM_MODEL:-qwen:latest}
+      # API compatible OpenAI (clé gratuite Groq/OpenRouter/Mistral) avec repli Ollama.
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      LLM_API_BASE: ${LLM_API_BASE:-https://api.groq.com/openai/v1}
+      LLM_API_MODEL: ${LLM_API_MODEL:-llama-3.1-8b-instant}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      EMBED_MODEL: mxbai-embed-large
+      EMBED_DIM: "1024"
+      LLM_TIMEOUT_SECONDS: "180"
+      RAG_STRATEGY: ${RAG_STRATEGY:-advanced}
+      RAG_QUERY_REWRITE: "true"
+      RAG_RERANK: "true"
+      RAG_RERANK_MODE: ${RAG_RERANK_MODE:-hybrid}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${AI_HOST_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api-gateway:
+    <<: *java-service
+    build:
+      context: .
+      dockerfile: docker/java-service.Dockerfile
+      args:
+        JAR_FILE: services/api-gateway/target/api-gateway-1.0.0.jar
+    environment:
+      <<: *java-env
+      SERVER_PORT: "8080"
+      AUTH_SERVICE_URL: http://auth-service:8081
+      TICKET_SERVICE_URL: http://ticket-service:8082
+      KB_SERVICE_URL: http://knowledge-base-service:8083
+      NOTIFICATION_SERVICE_URL: http://notification-service:8084
+      AI_SERVICE_URL: http://ai-assistant-service:8000
+    ports:
+      - "${GATEWAY_HOST_PORT:-8080}:8080"
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      ticket-service:
+        condition: service_healthy
+      knowledge-base-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+      ai-assistant-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+
+  # ------------------------------------------------------------------ #
+  # Profil "observability" : traces (Zipkin) + métriques (Prometheus)  #
+  # + tableaux de bord (Grafana). Optionnel, aucun impact par défaut.   #
+  # ------------------------------------------------------------------ #
+  zipkin:
+    image: openzipkin/zipkin:3
+    profiles: ["observability"]
+    restart: unless-stopped
+    ports:
+      - "${ZIPKIN_HOST_PORT:-9411}:9411"
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["observability"]
+    restart: unless-stopped
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "${PROMETHEUS_HOST_PORT:-9090}:9090"
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    profiles: ["observability"]
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "${GRAFANA_HOST_PORT:-3001}:3000"
+    depends_on:
+      - prometheus
+
+  # Profil "cache" : Redis pour le cache du service base de connaissances.
+  redis:
+    image: redis:7-alpine
+    profiles: ["cache"]
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_HOST_PORT:-3000}:80"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  ollama:
+  kb-storage:

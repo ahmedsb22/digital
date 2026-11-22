@@ -1,0 +1,44 @@
+# Variante « faibles ressources » : réutilise les jars Maven et le build Vite
+# déjà produits, sans recompiler dans Docker.
+#   mvn -DskipTests package && (cd frontend && npm run build)
+#   docker compose -f docker-compose.yml -f docker-compose.prebuilt.yml up -d --build
+services:
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: ../../docker/java-runtime.Dockerfile
+      args:
+        JAR_FILE: target/auth-service-1.0.0.jar
+
+  ticket-service:
+    build:
+      context: ./services/ticket-service
+      dockerfile: ../../docker/java-runtime.Dockerfile
+      args:
+        JAR_FILE: target/ticket-service-1.0.0.jar
+
+  knowledge-base-service:
+    build:
+      context: ./services/knowledge-base-service
+      dockerfile: ../../docker/java-runtime.Dockerfile
+      args:
+        JAR_FILE: target/knowledge-base-service-1.0.0.jar
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+      dockerfile: ../../docker/java-runtime.Dockerfile
+      args:
+        JAR_FILE: target/notification-service-1.0.0.jar
+
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: ../../docker/java-runtime.Dockerfile
+      args:
+        JAR_FILE: target/api-gateway-1.0.0.jar
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/frontend-runtime.Dockerfile

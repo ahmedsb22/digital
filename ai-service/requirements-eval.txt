@@ -1,0 +1,4 @@
+# Dépendances d'évaluation (hors image de production).
+# Installation : .venv/Scripts/python.exe -m pip install -r ai-service/requirements-eval.txt
+deepeval==4.3.4
+ollama==0.4.7

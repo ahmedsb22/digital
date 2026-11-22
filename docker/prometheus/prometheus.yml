@@ -1,0 +1,24 @@
+# Scraping des 5 services Spring Boot (profil "observability").
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: smartdesk-services
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["auth-service:8081"]
+        labels:
+          application: auth-service
+      - targets: ["ticket-service:8082"]
+        labels:
+          application: ticket-service
+      - targets: ["knowledge-base-service:8083"]
+        labels:
+          application: knowledge-base-service
+      - targets: ["notification-service:8084"]
+        labels:
+          application: notification-service
+      - targets: ["api-gateway:8080"]
+        labels:
+          application: api-gateway
