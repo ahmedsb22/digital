@@ -9,31 +9,23 @@ de la plateforme, en local, en Docker et via la démo publique.
 
 | Élément | URL |
 |---|---|
-| Application (frontend + API via proxy) | <https://osbkg-2c0f-4280-6011-95b8-5d9a-ffd9-202d-b90b.free.pinggy.net> |
-| Même session, domaine alternatif | <https://yacnx-2c0f-4280-6011-95b8-5d9a-ffd9-202d-b90b.run.pinggy-free.link> |
+| Application (frontend + API via proxy) | <https://shaved-muscle-shuttle-peoples.trycloudflare.com> |
+| URL courante du tunnel | lue dans `.run/tunnel.url` |
 
-- Pinggy affiche une page d'avertissement **une seule fois** : cliquer sur **« Enter site »**.
-- La session gratuite **expire 60 minutes** après son démarrage et l'URL change à chaque
-  relance. Pour en ouvrir une nouvelle :
-
-  ```bash
-  bash scripts/tunnel.sh
-  ```
-
-- **Rester en ligne sans intervention** : `bash scripts/tunnel-watch.sh` relance
-  automatiquement la session toutes les 60 minutes et écrit l'URL courante dans
-  `.run/tunnel.url`.
-- **URL stable (pas de coupure)** : `bash scripts/tunnel-ngrok.sh` (binaire déjà présent
-  dans `.run/bin/ngrok.exe`, jeton configuré). Pour une URL permanente, réserver le
-  domaine statique gratuit sur <https://dashboard.ngrok.com/domains> puis :
+- Tunnel **Cloudflare Quick** : pas de compte, pas de page d'avertissement, pas de
+  limite de 60 minutes. Pour (re)lancer :
 
   ```bash
-  NGROK_DOMAIN=mon-assistant.ngrok-free.app bash scripts/tunnel-ngrok.sh
+  bash scripts/tunnel-cloudflare.sh   # crée le tunnel et écrit .run/tunnel.url
+  bash scripts/serve-public.sh        # superviseur : relance si cloudflared tombe
   ```
 
-  Le plan gratuit ngrok n'a pas de limite de 60 minutes (quota mensuel et page
-  d'avertissement). Alternatives permanentes : Cloudflare Tunnel nommé, Tailscale
-  Funnel, zrok réservé ou VM Oracle Always Free (voir README §11).
+- L'URL `*.trycloudflare.com` change si le tunnel est recréé ; `serve-public.sh` met
+  `.run/tunnel.url` à jour. Elle reste valide tant que la machine est allumée et
+  cloudflared lancé ; pour un lien fixe, utiliser un tunnel Cloudflare nommé avec un
+  domaine (README §11.4) ou une VM Oracle Always Free (§11.5).
+- L'ancienne URL ngrok renvoyait **404 « endpoint offline »** : le processus ngrok
+  n'était plus lancé et l'URL gratuite change à chaque démarrage.
 
 - Toutes les routes `/api/...` sont servies sous le même domaine : c'est le proxy Vite
   qui les redirige vers le gateway local. La démo n'expose que le frontend ; les ports
@@ -238,6 +230,12 @@ hit@1 **38 % → 100 %**, hit@5 **88 % → 100 %**, MRR **0,625 → 1,000**, pr�
 **0,450 → 0,675**. La réécriture coûte ~14 s tant que le LLM local ne peut pas se
 charger (4 Go de RAM) ; avec un modèle disponible ou une clé API, ce coût tombe à
 quelques centaines de ms.
+
+DeepEval (`scripts/eval_deepeval.py --no-judge`, 15 questions) : **15/15 citations
+`[S1]`, 100 % de mots-clés métier, 100 % de réponses ≥ 80 caractères**, seuils
+respectés (rapport `.run/deepeval.json`). Le juge LLM (`Faithfulness`,
+`AnswerRelevancy`, `ContextualRelevancy`) est optionnel et n'a pas tourné ici :
+qwen 2,3 Go est OOM avec les 5 JVM sur 4 Go de RAM et aucune clé API n'est configurée.
 
 Observabilité et résilience (mesurées sur cette session) :
 

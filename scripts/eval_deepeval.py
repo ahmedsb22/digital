@@ -58,9 +58,11 @@ KEYWORDS: dict[str, str] = {
     "Procédure de réinitialisation du mot de passe": r"mot de passe|verrouill|réinitial",
 }
 
-CITATION = PatternMatchMetric(pattern=r"\[S\d+\]")
+# PatternMatchMetric applique ``re.fullmatch`` : chaque motif doit couvrir toute la
+# réponse, d'où l'encadrement par ``(?s).*….*``.
+CITATION = PatternMatchMetric(pattern=r"(?s).*\[S\d+\].*")
 MIN_LENGTH = PatternMatchMetric(pattern=r"(?s).{80,}")
-KEYWORD_METRICS = {title: PatternMatchMetric(pattern=pattern, ignore_case=True)
+KEYWORD_METRICS = {title: PatternMatchMetric(pattern=rf"(?s).*(?:{pattern}).*", ignore_case=True)
                    for title, pattern in KEYWORDS.items()}
 
 if hasattr(sys.stdout, "reconfigure"):

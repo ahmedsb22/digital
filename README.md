@@ -336,6 +336,28 @@ Variables : `RAG_STRATEGY=advanced|baseline`, `RAG_QUERY_REWRITE=true|false`,
 
 Le rapport détaillé est écrit dans `.run/rag_eval.json`.
 
+### Évaluation DeepEval (`scripts/eval_deepeval.py`)
+
+RAGAS n'est pas utilisé : l'évaluation de la génération repose sur **DeepEval 4.3.4**.
+Deux niveaux :
+
+- **déterministe** (toujours disponible) : `PatternMatchMetric` sur la citation
+  `[S1]`/`[S2]`, la longueur minimale et le mot-clé métier attendu ; seuils 100 % de
+  citations et 80 % de mots-clés ;
+- **juge LLM** (optionnel) : `Faithfulness`, `AnswerRelevancy`, `ContextualRelevancy`,
+  avec `--judge ollama` (modèle local) ou `--judge openai` (Groq/OpenAI).
+
+```bash
+.venv/Scripts/python.exe scripts/eval_deepeval.py --no-judge
+.venv/Scripts/python.exe scripts/eval_deepeval.py --judge openai   # OPENAI_API_KEY + OPENAI_BASE_URL
+```
+
+Résultat mesuré (15 questions, stratégie advanced) : **15/15 citations, 100 % de
+mots-clés, 100 % de réponses ≥ 80 caractères**, rapport dans `.run/deepeval.json`.
+Le juge LLM n'a pas pu tourner sur ce poste (qwen 2,3 Go OOM avec 4 Go de RAM, aucune
+clé API) : les trois métriques affichent alors `juge indisponible` sans faire échouer
+les seuils déterministes.
+
 ---
 
 ## 8. Tests
@@ -409,16 +431,18 @@ comptes, les scénarios par rôle et les commandes `curl` de vérification.
 ## 9. Démo publique gratuite (sans compte)
 
 La stack tourne en natif sur le poste (PostgreSQL, 5 services Spring Boot, FastAPI,
-Ollama) et le frontend est exposé par un tunnel SSH Pinggy gratuit :
+Ollama) et le frontend est exposé par un **Cloudflare Quick Tunnel**, sans compte ni
+limite de session :
 
 ```bash
-bash scripts/run-local.sh     # stack locale : 3000 / 8085 / 8000
-bash scripts/tunnel.sh        # affiche https://<id>.free.pinggy.net
+bash scripts/run-local.sh          # stack locale : 3000 / 8085 / 8000
+bash scripts/tunnel-cloudflare.sh  # affiche https://<mots>.trycloudflare.com
+bash scripts/serve-public.sh       # superviseur : surveillance + relance du tunnel
 ```
 
-URL de la session : <https://osbkg-2c0f-4280-6011-95b8-5d9a-ffd9-202d-b90b.free.pinggy.net>.
-Pinggy affiche un avertissement unique (« Enter site ») ; le même visiteur ne le revoit
-pas. Alternative sans page intercalaire : `npx -y tunnelmole 3000`.
+URL courante : <https://shaved-muscle-shuttle-peoples.trycloudflare.com> (publiée aussi
+dans `.run/tunnel.url`). Elle change si le tunnel est recréé ; `serve-public.sh` réécrit
+le fichier et maintient cloudflared en vie.
 
 | Compte | Email | Mot de passe |
 |---|---|---|
@@ -426,10 +450,16 @@ pas. Alternative sans page intercalaire : `npx -y tunnelmole 3000`.
 | AGENT | agent@smartdesk.io | Agent@12345 |
 | COLLABORATEUR | sara.benali@smartdesk.io | User@12345 |
 
-La session gratuite expire après 60 min ; relancer `scripts/tunnel.sh` donne une nouvelle
-URL. Pour une démo qui reste en ligne sans intervention, `bash scripts/tunnel-watch.sh`
-relance automatiquement la session à chaque expiration et publie l'URL courante dans
-`.run/tunnel.url`. Pour un lien **stable**, voir la section 11.
+**Pourquoi l'ancienne URL ngrok renvoyait 404** : la page « endpoint offline » signifie
+que le processus ngrok n'était plus lancé. En offre gratuite, ngrok attribue une URL
+aléatoire à chaque démarrage ; l'ancien lien ne peut pas être réutilisé.
+
+**24 h/24 gratuitement** : cloudflared + `serve-public.sh` n'expirent pas, mais la
+machine doit rester allumée et le tunnel lancé (sinon 404/502). Pour survivre à un
+redémarrage, ajouter `bash scripts/serve-public.sh` au démarrage de Windows
+(Planificateur de tâches → « Au démarrage ») ; pour ne plus dépendre du poste, héberger
+la stack sur une VM Oracle Cloud Always Free (section 11.5). Un lien **stable** exige un
+domaine Cloudflare (tunnel nommé, section 11.4).
 
 Guide de test complet (toutes les URLs locales/Docker/publiques, comptes, scénarios par
 rôle, exemples `curl`, dépannage) : [`TESTING.md`](TESTING.md).
@@ -500,10 +530,11 @@ Deux réponses possibles :
 > avant une soutenance. Une URL stable **sans domaine payant** est possible avec ngrok
 > (domaine statique gratuit), Tailscale Funnel, zrok ou une VM Oracle Always Free.
 
-### 11.3 ngrok — prêt à l'emploi sur ce poste
+### 11.3 ngrok — écarté (URL instable)
 
-Le binaire officiel est dans `.run/bin/ngrok.exe` (v3.39) et un jeton d'authentification
-est déjà configuré (`%LOCALAPPDATA%\ngrok\ngrok.yml`). Aucune coupure à 60 min :
+ngrok reste utilisable (binaire dans `.run/bin/ngrok.exe`), mais l'URL gratuite change à
+chaque redémarrage et le processus doit tourner : c'est la cause du 404 « endpoint
+offline » observé. La solution retenue est le tunnel Cloudflare ci-dessous.
 
 ```bash
 bash scripts/tunnel-ngrok.sh                                    # URL aléatoire, stable tant que le process tourne

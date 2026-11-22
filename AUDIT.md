@@ -206,15 +206,15 @@ complet **sans consommer de quota**. Avec Groq/OpenRouter/Mistral/Gemini, seul
 | 7 | Testcontainers | ❌ **non appliqué** | Les tests d'intégration existants utilisent `pgserver` (PostgreSQL embarqué). Le Docker de cette machine vit dans WSL et n'est pas joignable par la JVM Windows sans Docker Desktop. |
 | 8 | Kubernetes / Helm / Argo CD | ❌ **non appliqué** | Déploiement actuel : Docker Compose + mode natif. Aucun cluster, `kubectl`/`helm` absents. |
 | 9 | Cross-encoder de reranking | ❌ **non appliqué** | Le reranking existe mais est **hybride** (BM25 + similarité + titre), ou listwise via LLM (`RAG_RERANK_MODE=llm`). Un cross-encoder exigerait un modèle ONNX/PyTorch (~90 Mo à 2 Go) et de la RAM supplémentaire. |
-| 10 | RAGAS | ❌ **non appliqué (équivalent maison)** | `scripts/eval_rag.py` mesure hit@1/hit@5, MRR, précision@5 et latence. Résultats jeu difficile : baseline hit@1 38 %, advanced **100 %** (MRR 1.000). Ce n'est pas RAGAS (pas de faithfulness/answer-relevancy par juge LLM). |
+| 10 | Évaluation RAG (RAGAS → **DeepEval**) | ✅ **appliqué et vérifié (métriques déterministes)** | `scripts/eval_deepeval.py` : 15 questions (`CASES` + `HARD_CASES`), stratégie advanced. `PatternMatchMetric` vérifie la citation `[S1]`, la longueur minimale et le mot-clé métier : **15/15, 100 % citations, 100 % mots-clés**, seuils respectés. Les métriques jugées (`Faithfulness`, `AnswerRelevancy`, `ContextualRelevancy`) sont branchées sur Ollama/OpenAI mais **non exécutées ici** (qwen 2,3 Go OOM sur 4 Go, aucune clé API configurée). `eval_rag.py` reste le banc retrieval (hit@1 38 % → 100 %, MRR 0,625 → 1,000). |
 | 11 | Streaming des réponses LLM | ✅ **appliqué et vérifié** | SSE `/api/ai/chat/stream` : `meta` → N × `token` → `done`. 25 tokens mesurés, `used_llm: true`, également à travers le gateway. Frontend React : lecture `ReadableStream`, curseur, repli en cas d'erreur. |
 | 12 | CI/CD GitHub Actions | ✅ **workflow fourni, non exécuté** | `.github/workflows/ci.yml` : `mvn verify`, `compileall`, build Vite, `pip-audit`, `npm audit`, SBOM, Trivy → SARIF. Non exécuté faute de push/runner ; les commandes équivalentes ont été lancées localement. |
 | 13 | Scan de vulnérabilités / SBOM | ✅ **appliqué** | SBOM CycloneDX 1.6 réel : `target/bom.json`, **156 composants**. `npm audit` : **0 vulnérabilité**. `pip-audit` : pypdf 5.1.0 vulnérable → **corrigé en 6.21.4** ; starlette 0.41.3 (via fastapi 0.115.6) encore signalé — correction reportée (montée FastAPI 0.16x/Starlette 1.x à valider séparément). Le scan Trivy du workflow n'a pas tourné localement. |
 
-**Bilan** : 6 briques pleinement appliquées et vérifiées (tracing, Redis, Resilience4j,
-streaming, SBOM/audits, métriques) ; 2 appliquées mais non exécutées ici (Prometheus/
-Grafana, CI) ; 5 non appliquées (Kafka/RabbitMQ, Keycloak, Testcontainers, K8s/Helm/
-Argo CD, cross-encoder, RAGAS), principalement pour des contraintes de RAM (4 Go) et
+**Bilan** : 7 briques pleinement appliquées et vérifiées (tracing, Redis, Resilience4j,
+streaming, SBOM/audits, métriques, DeepEval) ; 2 appliquées mais non exécutées ici
+(Prometheus/Grafana, CI) ; 5 non appliquées (Kafka/RabbitMQ, Keycloak, Testcontainers,
+K8s/Helm/Argo CD, cross-encoder), principalement pour des contraintes de RAM (4 Go) et
 d'infrastructure. Les ajouter sans pouvoir les tester produirait une configuration
 « décorative », ce qui a été écarté.
 
@@ -243,8 +243,9 @@ d'infrastructure. Les ajouter sans pouvoir les tester produirait une configurati
    remplacer `JwtService` par la validation OIDC.
 4. **Cross-encoder** (`ms-marco-MiniLM-L-6-v2`) en mode optionnel, avec mesure
    avant/après via `eval_rag.py`.
-5. **RAGAS** : juge local qwen2.5:3b ou API gratuite, sur les jeux `CASES`/`HARD_CASES`
-   existants.
+5. **DeepEval — juge LLM** : lancer `scripts/eval_deepeval.py --judge openai` avec une
+   clé Groq (ou `--judge ollama` avec un modèle ≤ 1,5 B hors des 5 JVM) pour activer
+   `Faithfulness`, `AnswerRelevancy` et `ContextualRelevancy` sur les 15 questions.
 6. **K8s/Helm/Argo CD** : chart avec 6 Deployments, ConfigMaps/Secrets, probes sur
    `/actuator/health` et `/api/ai/health`.
 7. **Testcontainers** : remplacer `pgserver` par `PostgreSQLContainer` dans les tests
