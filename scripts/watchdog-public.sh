@@ -29,7 +29,9 @@ while true; do
   fi
 
   # 2. Stack locale indisponible ? Le tunnel n'est pas en cause.
-  if ! curl -sf -m 5 -o /dev/null http://127.0.0.1:3000; then
+  # 127.0.0.1 explicite : sous Windows « localhost » peut résoudre en ::1 et expirer.
+  if ! curl -sf -m 5 -o /dev/null http://127.0.0.1:3000 && \
+     ! curl -sf -m 5 -o /dev/null http://localhost:3000; then
     echo "$(date '+%Y-%m-%d %H:%M:%S') stack locale indisponible — tunnel conservé" >> "$LOG"
     fails=0
     sleep 60
