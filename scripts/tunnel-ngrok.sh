@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Tunnel ngrok gratuit : pas de coupure à 60 min (contrairement à Pinggy).
 #
-# - URL stable entre deux redémarrages si un domaine statique gratuit a été
-#   réservé sur https://dashboard.ngrok.com/domains : exporter NGROK_DOMAIN.
+# - URL stable entre deux redémarrages si le domaine statique **attribué** par
+#   ngrok est utilisé (https://dashboard.ngrok.com/domains). En gratuit, ngrok
+#   ne permet PAS de choisir un sous-domaine personnalisé (ERR_NGROK_313).
 # - Le jeton d'authentification doit être configuré une fois :
 #       ngrok config add-authtoken <TOKEN>
 #   (ce dépôt utilise .run/bin/ngrok.exe si présent, sinon `ngrok` du PATH).
 #
 # Usage : bash scripts/tunnel-ngrok.sh
-#         NGROK_DOMAIN=mon-assistant.ngrok-free.app bash scripts/tunnel-ngrok.sh
+#         NGROK_DOMAIN=<domaine-attribué>.ngrok-free.app bash scripts/tunnel-ngrok.sh
 set -uo pipefail
 
 PORT="${PORT:-3000}"

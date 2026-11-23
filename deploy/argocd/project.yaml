@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: smartdesk
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: SmartDesk — plateforme de support IT (microservices + RAG)
+  sourceRepos:
+    - https://github.com/ahmedsb22/digital.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: smartdesk
+  # Le manifeste contient le Namespace, qui est une ressource de cluster.
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  orphanedResources:
+    warn: true

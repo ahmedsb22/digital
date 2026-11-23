@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-assistant-service
+  namespace: smartdesk
+  labels:
+    app: ai-assistant-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-assistant-service
+  template:
+    metadata:
+      labels:
+        app: ai-assistant-service
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: ai-assistant-service
+          image: ghcr.io/ahmedsb22/digital/ai-service:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: smartdesk-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: smartdesk-secrets
+                  key: DATABASE_URL
+            - name: LLM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: smartdesk-secrets
+                  key: LLM_API_KEY
+            - name: OLLAMA_URL
+              value: http://ollama:11434
+            - name: LLM_TIMEOUT_SECONDS
+              value: "180"
+          startupProbe:
+            httpGet:
+              path: /api/ai/health
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /api/ai/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /api/ai/health
+              port: http
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-assistant-service
+  namespace: smartdesk
+  labels:
+    app: ai-assistant-service
+spec:
+  selector:
+    app: ai-assistant-service
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

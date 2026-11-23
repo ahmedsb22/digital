@@ -1,5 +1,11 @@
 # SmartDesk — audit fonctionnel et technique
 
+> **Mise à jour du 23/11/2026** : la stack Docker tourne avec 13 conteneurs ; Kafka est
+> actif et une notification consommée depuis `ticket-events` a été vérifiée. Redis,
+> Zipkin, Prometheus et Grafana sont opérationnels ; le scénario `scripts/full_check.py`
+> passe 44/44 et DeepEval 15/15. Les sections ci-dessous décrivent l'audit initial ;
+> l'état détaillé et les commandes sont dans [doc](doc).
+
 Ce document répond à trois questions :
 
 1. quel est le concept du projet et quelles fonctionnalités sont réellement en place ;

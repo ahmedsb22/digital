@@ -9,7 +9,7 @@ de la plateforme, en local, en Docker et via la démo publique.
 
 | Élément | URL |
 |---|---|
-| Application (frontend + API via proxy) | <https://shaved-muscle-shuttle-peoples.trycloudflare.com> |
+| Application (frontend + API via proxy) | URL courante : `cat .run/tunnel.url` (actuellement <https://code-minus-frequent-artwork.trycloudflare.com>) |
 | URL courante du tunnel | lue dans `.run/tunnel.url` |
 
 - Tunnel **Cloudflare Quick** : pas de compte, pas de page d'avertissement, pas de
@@ -20,6 +20,9 @@ de la plateforme, en local, en Docker et via la démo publique.
   bash scripts/serve-public.sh        # superviseur : relance si cloudflared tombe
   ```
 
+- Un **Quick Tunnel** Cloudflare n'offre aucune garantie de disponibilité : si
+  cloudflared s'arrête, l'URL est perdue. Pour un lien stable, utiliser ngrok avec un
+  domaine statique ou un tunnel Cloudflare nommé.
 - L'URL `*.trycloudflare.com` change si le tunnel est recréé ; `serve-public.sh` met
   `.run/tunnel.url` à jour. Elle reste valide tant que la machine est allumée et
   cloudflared lancé ; pour un lien fixe, utiliser un tunnel Cloudflare nommé avec un

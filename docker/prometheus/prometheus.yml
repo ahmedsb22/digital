@@ -22,3 +22,9 @@ scrape_configs:
       - targets: ["api-gateway:8080"]
         labels:
           application: api-gateway
+  - job_name: ai-assistant
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["ai-assistant-service:8000"]
+        labels:
+          application: ai-assistant-service

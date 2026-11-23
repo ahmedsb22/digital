@@ -49,6 +49,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Metriques Prometheus exposees sur /metrics (scrapees par Prometheus)
+from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator().instrument(app).expose(app)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -188,3 +193,7 @@ def delete_document(doc_id: str) -> Response:
 @app.get("/api/ai/stats")
 def service_stats() -> dict:
     return rag.stats()
+
+# --- IA Agentique (Function Calling) ---
+from .chat_agent import router as agent_router
+app.include_router(agent_router, prefix="/api/ai", tags=["Agent"])

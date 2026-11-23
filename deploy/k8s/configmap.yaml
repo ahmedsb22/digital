@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: smartdesk-config
+  namespace: smartdesk
+data:
+  TZ: UTC
+  JWT_ISSUER: smartdesk
+  JWT_TTL_SECONDS: "86400"
+  TRACING_SAMPLE_RATE: "1.0"
+  # Messagerie événementielle : ticket-service publie, notification-service consomme.
+  KAFKA_ENABLED: "true"
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  KAFKA_TOPIC: ticket-events
+  # Appels internes entre services (DNS Kubernetes).
+  AUTH_SERVICE_URL: http://auth-service:8081
+  TICKET_SERVICE_URL: http://ticket-service:8082
+  KB_SERVICE_URL: http://knowledge-base-service:8083
+  NOTIFICATION_SERVICE_URL: http://notification-service:8084
+  AI_SERVICE_URL: http://ai-assistant-service:8000
+  # Base de connaissances / assistant.
+  KB_STORAGE_DIR: /data/kb
+  CACHE_TYPE: simple
+  RAG_STRATEGY: advanced
+  RAG_QUERY_REWRITE: "true"
+  RAG_RERANK: "true"
+  EMBED_MODEL: mxbai-embed-large
+  EMBED_DIM: "1024"
+  LLM_PROVIDER: auto
+  LLM_API_MODEL: llama-3.1-8b-instant

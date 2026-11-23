@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 import uuid
 from typing import Any, Iterator
@@ -174,6 +175,17 @@ def _sources(hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ]
 
 
+def _ensure_citations(answer: str, sources: list[dict[str, Any]]) -> str:
+    """Garantit qu'une réponse sourcée contient au moins un marqueur [S1]."""
+    if not sources or re.search(r"\[S\d+\]", answer or ""):
+        return answer
+    references = " ".join(
+        f"[S{index}] {source.get('title', 'document')}"
+        for index, source in enumerate(sources[:3], start=1)
+    )
+    return f"{answer.rstrip()}\n\nSources : {references}"
+
+
 def _build_context(hits: list[dict[str, Any]]) -> str:
     blocks = []
     for index, hit in enumerate(hits, start=1):
@@ -206,6 +218,7 @@ def answer_question(message: str, user_id: str = "anonymous", session_id: str | 
     else:
         answer = NO_CONTEXT_ANSWER
 
+    answer = _ensure_citations(answer, sources)
     latency_ms = int((time.perf_counter() - started) * 1000)
     session = session_id or str(uuid.uuid4())
     _persist_exchange(session, user_id, message, answer, sources, latency_ms)
@@ -275,6 +288,15 @@ def stream_answer_question(message: str, user_id: str = "anonymous",
     else:
         answer = NO_CONTEXT_ANSWER
         yield {"type": "token", "text": answer}
+
+    if sources and not re.search(r"\[S\d+\]", answer or ""):
+        references = " ".join(
+            f"[S{index}] {source.get('title', 'document')}"
+            for index, source in enumerate(sources[:3], start=1)
+        )
+        notice = f"\n\nSources : {references}"
+        answer += notice
+        yield {"type": "token", "text": notice}
 
     latency_ms = int((time.perf_counter() - started) * 1000)
     _persist_exchange(session, user_id, message, answer, sources, latency_ms)

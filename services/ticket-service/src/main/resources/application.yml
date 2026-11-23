@@ -22,6 +22,12 @@ spring:
     enabled: true
     baseline-on-migrate: true
     validate-on-migrate: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
 
 app:
   ai:
@@ -29,6 +35,11 @@ app:
   notification:
     url: ${NOTIFICATION_SERVICE_URL:http://localhost:8084}
   internal-token: ${INTERNAL_TOKEN:internal-dev-token}
+  # Kafka désactivé par défaut : le mode local sans broker continue d'utiliser
+  # l'appel HTTP interne. Docker Compose et Kubernetes activent Kafka.
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}
+    topic: ${KAFKA_TOPIC:ticket-events}
 
 # Résilience des appels sortants (IA et notifications) : le service continue de
 # fonctionner en mode dégradé si une dépendance tombe.

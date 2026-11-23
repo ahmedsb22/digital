@@ -12,6 +12,10 @@ x-java-service: &java-service
     JWT_ISSUER: smartdesk
     JWT_TTL_SECONDS: "86400"
     INTERNAL_TOKEN: ${INTERNAL_TOKEN:-internal-dev-token}
+    # Notifications événementielles : ticket-service publie, notification-service consomme.
+    KAFKA_ENABLED: ${KAFKA_ENABLED:-true}
+    KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    KAFKA_TOPIC: ${KAFKA_TOPIC:-ticket-events}
     TZ: UTC
     # Traces distribuées : Zipkin du profil "observability".
     ZIPKIN_URL: ${ZIPKIN_URL:-http://zipkin:9411/api/v2/spans}
@@ -38,6 +42,51 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+
+  # Broker KRaft mono-nœud : aucun ZooKeeper, adapté à une démonstration et à un
+  # cluster Kubernetes de test (voir deploy/k8s/kafka.yaml pour l'équivalent).
+  kafka:
+    # Image officielle Apache Kafka (KRaft). Bitnami n'expose plus ses images
+    # gratuites sur Docker Hub depuis mi-2025 : ne pas revenir à bitnami/kafka.
+    image: apache/kafka:3.9.1
+    restart: unless-stopped
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: "0"
+      KAFKA_PROCESS_ROLES: controller,broker
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 0@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    ports:
+      - "${KAFKA_HOST_PORT:-9092}:9092"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  kafka-init:
+    image: apache/kafka:3.9.1
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists
+        --topic ${KAFKA_TOPIC:-ticket-events} --partitions 3 --replication-factor 1
 
   # Ollama conteneurisé : optionnel (profil "ollama"). Par défaut, le service
   # IA utilise l'Ollama de l'hôte via host.docker.internal (voir OLLAMA_URL).
@@ -67,6 +116,8 @@ services:
         -d '{"name":"mxbai-embed-large","stream":false}' >/dev/null;
         curl -sf -X POST http://ollama:11434/api/pull -H 'Content-Type: application/json'
         -d '{"name":"qwen:latest","stream":false}' >/dev/null;
+        curl -sf -X POST http://ollama:11434/api/pull -H 'Content-Type: application/json'
+        -d '{"name":"qwen2.5-coder:1.5b","stream":false}' >/dev/null;
         echo 'Modèles prêts.'
 
   auth-service:
@@ -189,6 +240,10 @@ services:
       EMBED_MODEL: mxbai-embed-large
       EMBED_DIM: "1024"
       LLM_TIMEOUT_SECONDS: "180"
+      # Agent : modèle et cible internes (ticket-service n'est pas exposé via le gateway).
+      # Modèle avec capacité "tools" (qwen:latest ne l'expose pas sur ce poste).
+      AGENT_MODEL: ${AGENT_MODEL:-qwen2.5-coder:1.5b}
+      TICKET_SERVICE_URL: http://ticket-service:8082
       RAG_STRATEGY: ${RAG_STRATEGY:-advanced}
       RAG_QUERY_REWRITE: "true"
       RAG_RERANK: "true"
@@ -300,3 +355,4 @@ volumes:
   pgdata:
   ollama:
   kb-storage:
+  kafka-data:

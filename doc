@@ -1,0 +1,503 @@
+# SmartDesk — guide de validation complet (WSL / Docker)
+
+> Dernière vérification : **23/11/2026** sur la stack Docker de ce poste.
+> URL publique courante : lire `cat .run/tunnel.url` (dernier tunnel observé :
+> <https://code-minus-frequent-artwork.trycloudflare.com>). Cette URL est éphémère :
+> voir la section 4 pour une URL stable.
+
+## 1. Résultat de la vérification
+
+| Élément | Résultat |
+|---|---|
+| Conteneurs Docker | **13 démarrés**, services applicatifs `healthy` |
+| Healthchecks HTTP | frontend, gateway, auth, tickets, KB, notifications, IA, Zipkin, Prometheus, Grafana : **200** |
+| PostgreSQL | **5 bases** : `auth_db`, `ticket_db`, `kb_db`, `notification_db`, `ai_db` |
+| Redis | `PONG` |
+| Kafka | topic `ticket-events` présent ; notification créée depuis Kafka vérifiée |
+| Zipkin | services `api-gateway`, `auth-service`, `knowledge-base-service`, `notification-service`, `ticket-service` |
+| Prometheus | **6 cibles UP** (5 services Java + service IA) |
+| E2E existant | **30/30** vérifications (`scripts/e2e_test.py`) |
+| Scénario complet | **44/44** vérifications (`scripts/full_check.py`) : CRUD, RAG, agent, notifications |
+| DeepEval | **15/15** : 100 % citations, 100 % longueur, 100 % mots-clés (`--no-judge`) |
+| Compilation Maven | `mvn -DskipTests ... compile` : **OK** |
+| Tunnel | HTTP **200** au moment du contrôle |
+
+Non exécuté dans cette validation :
+
+- la suite Maven complète (`mvn test`) ;
+- un déploiement Kubernetes/ArgoCD réel (les manifestes existent, mais aucun cluster) ;
+- le juge LLM DeepEval (`--judge openai`/`ollama`) ;
+- un test navigateur exhaustif. Le frontend répond en HTTP 200.
+
+## 2. Prérequis et chemins
+
+```bash
+cd /mnt/c/Users/user/Desktop/futur1
+
+# Ports de ce poste (lus dans .env)
+# frontend 3000 | gateway 8088 | IA 8001 | PostgreSQL 5433
+# Ollama hôte 11434 | Redis 6379 | Kafka 9092 | Zipkin 9411
+# Prometheus 9090 | Grafana 3001
+```
+
+Le client Docker tourne dans WSL. Depuis Git Bash, préfixer les commandes qui contiennent
+des chemins Linux par `MSYS_NO_PATHCONV=1` :
+
+```bash
+MSYS_NO_PATHCONV=1 wsl -e bash -c 'cd /mnt/c/Users/user/Desktop/futur1 && docker compose ps'
+```
+
+Depuis un terminal WSL, `docker compose ...` fonctionne directement.
+
+## 3. Démarrage, arrêt et vérification rapide
+
+```bash
+# Démarrer la stack principale
+wsl -e bash -c 'cd /mnt/c/Users/user/Desktop/futur1 && docker compose up -d --build'
+
+# Ajouter l'observabilité et Redis si les profils ne sont pas déjà lancés
+wsl -e bash -c 'cd /mnt/c/Users/user/Desktop/futur1 && docker compose \
+  --profile observability --profile cache up -d'
+
+# État et logs
+wsl -e bash -c 'cd /mnt/c/Users/user/Desktop/futur1 && docker compose ps'
+wsl -e bash -c 'cd /mnt/c/Users/user/Desktop/futur1 && docker compose logs -f ai-assistant-service'
+
+# Vérification complète (infra + API + CRUD + RAG + agent)
+bash scripts/wsl_full_check.sh
+```
+
+`scripts/wsl_full_check.sh` détecte WSL/Git Bash, vérifie les 13 conteneurs, Redis,
+Kafka, Zipkin, Prometheus, les 5 bases, puis lance `scripts/full_check.py`.
+
+## 4. Tunnel public : commandes, coupures et URL stable
+
+### 4.1 URL courante et relance
+
+```bash
+cd /mnt/c/Users/user/Desktop/futur1
+cat .run/tunnel.url
+
+# Relancer un Quick Tunnel Cloudflare (URL aléatoire)
+bash scripts/tunnel-cloudflare.sh
+
+# Superviseur : relance cloudflared s'il tombe, mais avec une NOUVELLE URL
+bash scripts/serve-public.sh
+```
+
+Pourquoi l'URL change : un **Cloudflare Quick Tunnel** est lié au processus
+`cloudflared`. Si le terminal se ferme, si le PC se met en veille, si WSL s'arrête ou si
+le réseau change, le processus meurt et l'URL est perdue. Cloudflare ne garantit pas la
+disponibilité d'un Quick Tunnel ; chaque redémarrage crée une URL `*.trycloudflare.com`
+différente.
+
+### 4.2 URL stable gratuite avec ngrok : le domaine **attribué**
+
+L'erreur suivante :
+
+```text
+Only paid plans may create endpoints with custom subdomains.
+ERR_NGROK_313
+```
+
+signifie que `mon-assistant.ngrok-free.app` est un **sous-domaine personnalisé**, réservé
+aux offres payantes. En gratuit, ngrok attribue **un domaine statique aléatoire**, par
+exemple `abc-12-34-56-78.ngrok-free.app`. Il faut utiliser ce domaine, pas en inventer un.
+
+1. Ouvrir <https://dashboard.ngrok.com/domains>.
+2. Copier le domaine statique gratuit affiché (un seul par compte).
+3. Lancer :
+
+```bash
+NGROK_DOMAIN=<domaine-copié>.ngrok-free.app bash scripts/tunnel-ngrok.sh
+
+# Superviseur : relance avec le même domaine après un arrêt
+NGROK_DOMAIN=<domaine-copié>.ngrok-free.app bash scripts/serve-ngrok.sh
+```
+
+Le domaine reste le même après relance, mais le processus et la machine doivent rester
+allumés. Le plan gratuit ngrok a des quotas et peut afficher une page d'avertissement :
+ce n'est pas une garantie d'uptime à 100 %.
+
+### 4.3 Autres options gratuites
+
+| Option | URL stable | Compte | Remarque |
+|---|---|---|---|
+| ngrok domaine statique + `serve-ngrok.sh` | oui | oui | le plus simple ; quota gratuit |
+| Tailscale Funnel | oui, `machine.tailnet.ts.net` | oui | HTTPS public, nécessite Tailscale |
+| Cloudflare tunnel nommé | oui | oui + domaine | le plus propre, mais domaine payant |
+| Quick Tunnel Cloudflare | non | non | pratique pour une démo, aucune garantie |
+| Oracle Cloud Always Free | oui | oui (carte de vérification) | VM 24/7, la stack complète peut y tourner |
+
+Pour survivre à un redémarrage, ajouter le superviseur au démarrage de Windows
+(Planificateur de tâches → « Au démarrage ») ou au démarrage WSL. Exemple de tâche
+Windows (adapter le nom de la distribution et le domaine) :
+
+```powershell
+schtasks /Create /TN "SmartDesk ngrok" /SC ONLOGON /RL HIGHEST /F /TR ^
+"wsl -d Ubuntu -e bash -lc 'cd /mnt/c/Users/user/Desktop/futur1 && NGROK_DOMAIN=<domaine> bash scripts/serve-ngrok.sh'"
+```
+
+Aucune solution gratuite ne garantit **100 % de disponibilité sans coupure** : le PC,
+WSL, le réseau et le fournisseur de tunnel restent des points de panne. Pour une
+disponibilité réelle 24/7, héberger la stack sur une VM (Oracle Always Free) ou un
+serveur dédié.
+
+## 5. Vérifications d'infrastructure
+
+```bash
+# Conteneurs
+wsl -e bash -c 'cd /mnt/c/Users/user/Desktop/futur1 && docker compose ps'
+
+# Redis
+wsl -e bash -c 'docker exec smartdesk-redis-1 redis-cli ping'          # PONG
+
+# Kafka : topic
+wsl -e bash -c 'docker exec smartdesk-kafka-1 /opt/kafka/bin/kafka-topics.sh \
+  --bootstrap-server localhost:9092 --list'                            # ticket-events
+
+# PostgreSQL : 5 bases
+wsl -e bash -c 'docker exec smartdesk-postgres-1 psql -U support -d postgres \
+  -c "select datname from pg_database order by 1;"'
+
+# Tables d'une base
+wsl -e bash -c 'docker exec smartdesk-postgres-1 psql -U support -d ticket_db -c "\dt"'
+
+# Zipkin
+curl -s http://127.0.0.1:9411/api/v2/services
+curl -s 'http://127.0.0.1:9411/api/v2/traces?serviceName=ticket-service&limit=1'
+
+# Prometheus : toutes les cibles doivent être UP
+curl -s http://127.0.0.1:9090/api/v1/targets
+
+# Grafana
+curl -s http://127.0.0.1:3001/api/health
+
+# Frontend
+curl -I http://127.0.0.1:3000/
+```
+
+Depuis Git Bash, utiliser `MSYS_NO_PATHCONV=1` devant `wsl` pour les chemins
+`/mnt/c/...` ou `/opt/...`.
+
+## 6. Authentification et utilisateurs
+
+```bash
+export BASE=http://127.0.0.1:8088
+export PY=.venv/Scripts/python.exe
+
+TOKEN=$(curl -s -X POST "$BASE/api/auth/login" \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"admin@smartdesk.io","password":"Admin@12345"}' \
+  | "$PY" -c "import sys,json; print(json.load(sys.stdin)['token'])")
+
+ME=$(curl -s "$BASE/api/auth/me" -H "Authorization: Bearer $TOKEN")
+USERS=$(curl -s "$BASE/api/auth/users" -H "Authorization: Bearer $TOKEN")
+```
+
+Créer un utilisateur temporaire :
+
+```bash
+EMAIL="test.$(date +%s)@smartdesk.io"
+REGISTER=$(curl -s -X POST "$BASE/api/auth/register" \
+  -H 'Content-Type: application/json' \
+  -d "{\"email\":\"$EMAIL\",\"password\":\"Test@12345\",\"fullName\":\"Test CRUD\",\"department\":\"Qualité\"}")
+USER_ID=$(printf '%s' "$REGISTER" | "$PY" -c "import sys,json; print(json.load(sys.stdin)['user']['id'])")
+```
+
+Mettre à jour le rôle / désactiver (ADMIN) :
+
+```bash
+curl -s -X PATCH "$BASE/api/auth/users/$USER_ID/role" \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"role":"AGENT"}'
+
+curl -s -X PATCH "$BASE/api/auth/users/$USER_ID/active" \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"active":false}'
+```
+
+Il n'existe **pas** de `DELETE /api/auth/users/{id}` : la désactivation est le mécanisme
+prévu. Il n'y a pas non plus d'édition de profil ni de réinitialisation de mot de passe
+par e-mail exposée par l'API.
+
+## 7. Tickets : CRUD complet
+
+```bash
+# Collaborateur
+COLLAB=$(curl -s -X POST "$BASE/api/auth/login" -H 'Content-Type: application/json' \
+  -d '{"email":"sara.benali@smartdesk.io","password":"User@12345"}')
+COLLAB_TOKEN=$(printf '%s' "$COLLAB" | "$PY" -c "import sys,json; print(json.load(sys.stdin)['token'])")
+
+# Agent
+AGENT=$(curl -s -X POST "$BASE/api/auth/login" -H 'Content-Type: application/json' \
+  -d '{"email":"agent@smartdesk.io","password":"Agent@12345"}')
+AGENT_TOKEN=$(printf '%s' "$AGENT" | "$PY" -c "import sys,json; print(json.load(sys.stdin)['token'])")
+AGENT_ID=$(printf '%s' "$AGENT" | "$PY" -c "import sys,json; print(json.load(sys.stdin)['user']['id'])")
+
+# Create
+TICKET=$(curl -s -X POST "$BASE/api/tickets" \
+  -H "Authorization: Bearer $COLLAB_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"title":"Test CRUD","description":"Ticket de validation.","category":"SOFTWARE","priority":"HIGH"}')
+TICKET_ID=$(printf '%s' "$TICKET" | "$PY" -c "import sys,json; print(json.load(sys.stdin)['id'])")
+
+# Read
+curl -s "$BASE/api/tickets" -H "Authorization: Bearer $COLLAB_TOKEN"
+curl -s "$BASE/api/tickets/$TICKET_ID" -H "Authorization: Bearer $COLLAB_TOKEN"
+curl -s "$BASE/api/tickets/stats" -H "Authorization: Bearer $AGENT_TOKEN"
+
+# Update + commentaires
+curl -s -X PATCH "$BASE/api/tickets/$TICKET_ID" \
+  -H "Authorization: Bearer $AGENT_TOKEN" -H 'Content-Type: application/json' \
+  -d "{\"status\":\"IN_PROGRESS\",\"assignedToId\":\"$AGENT_ID\",\"assignedToName\":\"Agent Support\"}"
+
+curl -s -X POST "$BASE/api/tickets/$TICKET_ID/comments" \
+  -H "Authorization: Bearer $AGENT_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"content":"Commentaire de validation."}'
+curl -s "$BASE/api/tickets/$TICKET_ID/comments" -H "Authorization: Bearer $COLLAB_TOKEN"
+
+# Delete (ADMIN uniquement)
+ADMIN=$(curl -s -X POST "$BASE/api/auth/login" -H 'Content-Type: application/json' \
+  -d '{"email":"admin@smartdesk.io","password":"Admin@12345"}')
+ADMIN_TOKEN=$(printf '%s' "$ADMIN" | "$PY" -c "import sys,json; print(json.load(sys.stdin)['token'])")
+curl -s -o /dev/null -w '%{http_code}\n' -X DELETE "$BASE/api/tickets/$TICKET_ID" \
+  -H "Authorization: Bearer $ADMIN_TOKEN"    # 204
+```
+
+Les commentaires sont **append-only** : création et lecture, pas de modification ni de
+suppression via l'API.
+
+## 8. Base de connaissances
+
+```bash
+printf '# Test KB\n\nPour redémarrer le VPN, relancer le client.\n' > /tmp/smartdesk-test.md
+
+DOC=$(curl -s -X POST "$BASE/api/kb/documents" \
+  -H "Authorization: Bearer $AGENT_TOKEN" \
+  -F "file=@/tmp/smartdesk-test.md;type=text/markdown" \
+  -F "title=Test KB $(date +%s)" -F "category=NETWORK")
+DOC_ID=$(printf '%s' "$DOC" | "$PY" -c "import sys,json; print(json.load(sys.stdin)['id'])")
+
+curl -s "$BASE/api/kb/documents" -H "Authorization: Bearer $AGENT_TOKEN"
+curl -s "$BASE/api/kb/documents/$DOC_ID" -H "Authorization: Bearer $AGENT_TOKEN"
+curl -s "$BASE/api/kb/documents/$DOC_ID/download" -H "Authorization: Bearer $AGENT_TOKEN" -o /tmp/doc.bin
+curl -s -X POST "$BASE/api/kb/documents/$DOC_ID/reindex" -H "Authorization: Bearer $AGENT_TOKEN"
+curl -s "$BASE/api/kb/stats" -H "Authorization: Bearer $AGENT_TOKEN"
+curl -s -o /dev/null -w '%{http_code}\n' -X DELETE "$BASE/api/kb/documents/$DOC_ID" \
+  -H "Authorization: Bearer $ADMIN_TOKEN"    # 204
+```
+
+Pas de `PATCH` des métadonnées : pour changer un titre/catégorie, il faut réimporter.
+
+## 9. Notifications
+
+```bash
+curl -s "$BASE/api/notifications" -H "Authorization: Bearer $COLLAB_TOKEN"
+curl -s "$BASE/api/notifications/unread-count" -H "Authorization: Bearer $COLLAB_TOKEN"
+
+# Remplacer NOTIFICATION_ID par l'id renvoyé par la liste
+curl -s -X PATCH "$BASE/api/notifications/NOTIFICATION_ID/read" \
+  -H "Authorization: Bearer $COLLAB_TOKEN"
+curl -s -X PATCH "$BASE/api/notifications/read-all" \
+  -H "Authorization: Bearer $COLLAB_TOKEN"
+```
+
+La création est interne : `ticket-service` publie un `TicketEvent` sur Kafka
+(`ticket-events`), `notification-service` le consomme et enregistre la notification. Pas
+de suppression via l'API (historique conservé).
+
+## 10. RAG et DeepEval
+
+```bash
+# Question RAG (sources + historique)
+curl -s -X POST "$BASE/api/ai/chat" \
+  -H "Authorization: Bearer $COLLAB_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"message":"Comment réinitialiser mon mot de passe oublié ?","user_id":"demo"}'
+
+# Recherche sémantique seule
+curl -s -X POST "$BASE/api/ai/search" \
+  -H "Authorization: Bearer $COLLAB_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"query":"Comment se connecter au VPN ?","top_k":5}'
+
+# Streaming SSE
+curl -N -X POST "$BASE/api/ai/chat/stream" \
+  -H "Authorization: Bearer $COLLAB_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"message":"Comment configurer Outlook ?"}'
+```
+
+Évaluations :
+
+```bash
+# Retrieval baseline vs advanced
+.venv/Scripts/python.exe scripts/eval_rag.py --compare
+
+# DeepEval déterministe (le port IA de ce poste est 8001)
+AI_URL=http://127.0.0.1:8001 .venv/Scripts/python.exe scripts/eval_deepeval.py --no-judge
+```
+
+Résultat mesuré le 23/11/2026 : **15/15 citations, 100 % de mots-clés, 100 % de réponses
+≥ 80 caractères**. Le juge LLM n'a pas été lancé.
+
+> Si le RAG ne renvoie aucune source après un changement de modèle d'embedding, les
+> vecteurs de l'index ne correspondent plus. Réindexer les documents :
+>
+> ```bash
+> # via l'API, pour chaque document de GET /api/kb/documents
+> curl -s -X POST "$BASE/api/kb/documents/<id>/reindex" -H "Authorization: Bearer $ADMIN_TOKEN"
+> ```
+>
+> C'est exactement ce qui avait produit 27 chunks sans résultats : ils étaient indexés en
+> `hash:1024`, puis interrogés en `mxbai-embed-large`. Après réindexation, 5 hits.
+
+## 11. Agent IA (function calling)
+
+```bash
+curl -s -X POST "$BASE/api/ai/agent/chat" \
+  -H "Authorization: Bearer $AGENT_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"message":"Crée un ticket urgent pour un écran bleu."}'
+```
+
+Réponse attendue :
+
+```json
+{
+  "action_taken": "create_ticket",
+  "tool_result": "✅ SUCCÈS : ticket TCK-XXXXXX créé (priorité URGENT).",
+  "model": "qwen2.5-coder:1.5b"
+}
+```
+
+L'agent appelle réellement `ticket-service` en interne. Il n'a **qu'un seul outil**
+(`create_ticket`), pas de mémoire de session ni de planification multi-étapes. Le petit
+modèle peut produire un appel textuel ; le service le normalise et refuse de présenter un
+échec d'outil comme un succès.
+
+## 12. Matrice CRUD : le CRUD est-il complet ?
+
+Légende : ✅ complet et vérifié · ⚠️ partiel · ❌ absent.
+
+| Domaine | Create | Read | Update | Delete | Verdict |
+|---|---|---|---|---|---|
+| Utilisateurs | inscription | `me`, liste, interne | rôle, actif | ❌ (désactivation) | **⚠️ partiel** |
+| Tickets | ✅ | ✅ liste/détail | ✅ statut/priorité/assignation | ✅ ADMIN | **✅ complet** |
+| Commentaires | ✅ | ✅ | ❌ | ❌ | **⚠️ append-only** |
+| Base de connaissances | ✅ upload | ✅ liste/détail/download | ❌ métadonnées (réindexation seulement) | ✅ ADMIN | **⚠️ presque complet** |
+| Notifications | interne (Kafka/HTTP) | ✅ liste/compteur | ✅ lu/tout lu | ❌ | **⚠️ partiel** |
+| Conversations IA | ✅ chat | ✅ historique | — | ❌ liste/suppression | **⚠️ partiel** |
+| Agent | ✅ crée un ticket | — | — | — | **⚠️ un seul outil** |
+
+**Conclusion honnête** : le CRUD est **complet pour les tickets**, qui sont le cœur
+métier. Il ne l'est pas pour les utilisateurs (pas de suppression physique, pas d'édition
+de profil/reset), les commentaires (pas de modification/suppression), les documents (pas
+d'édition des métadonnées), les notifications (pas de suppression) et les conversations.
+Ce sont des choix/limites à assumer devant le jury, pas des bugs de la démonstration.
+
+## 13. Stack technique et rôles
+
+| Brique | Rôle | Techno / port |
+|---|---|---|
+| Frontend | interface | React 18 + Vite, nginx conteneur, **3000** |
+| API Gateway | point d'entrée, JWT, CORS, routage | Spring Cloud Gateway, **8088** |
+| Auth | comptes, rôles, BCrypt, JWT | Spring Boot + JPA/Flyway, **8081**, `auth_db` |
+| Tickets | cycle de vie, commentaires, stats | Spring Boot, **8082**, `ticket_db` |
+| Knowledge Base | documents, stockage, indexation | Spring Boot, **8083**, `kb_db` |
+| Notifications | notifications, compteur | Spring Boot + Kafka, **8084**, `notification_db` |
+| Assistant IA | RAG, recherche, agent | FastAPI, pgvector, **8001**, `ai_db` |
+| PostgreSQL | 5 bases, pgvector/HNSW | `pgvector/pgvector:pg16`, **5433** |
+| Ollama | embeddings + LLM | hôte **11434** : `mxbai-embed-large`, `qwen:latest`, `qwen2.5-coder:1.5b` |
+| Kafka | événements de tickets | Apache Kafka KRaft, **9092**, `ticket-events` |
+| Redis | cache KB | Redis 7, **6379** |
+| Zipkin | traces distribuées | **9411** |
+| Prometheus / Grafana | métriques / dashboards | **9090** / **3001** |
+| CI/CD | build, tests, scans | GitHub Actions, Trivy, SBOM CycloneDX, GHCR |
+| Orchestration | manifestes K8s + ArgoCD | `deploy/` (non déployé ici) |
+
+### Pourquoi ces choix
+
+- **Microservices + une base par service** : chaque domaine évolue indépendamment
+  (auth, tickets, KB, notifications, IA) et les données restent cloisonnées.
+- **Gateway + JWT** : un seul point de contrôle ; le gateway transmet `X-User-Id`,
+  `X-User-Name`, `X-User-Role`. Les services internes ne sont pas exposés.
+- **PostgreSQL + pgvector** : transactions relationnelles pour les tickets et recherche
+  vectorielle pour le RAG dans le même moteur, sans base vectorielle séparée.
+- **RAG** : le LLM ne répond qu'à partir des documents indexés et cite `[S1]` ; cela
+  limite les hallucinations et rend la réponse vérifiable. Si le LLM omet la citation,
+  le service ajoute les références des sources réellement utilisées.
+- **Ollama local** : aucune clé payante, données internes conservées sur le poste. Le
+  compromis est la lenteur CPU (20–60 s par réponse) et la RAM.
+- **Kafka** : découple la création du ticket de la notification ; le consommateur est
+  idempotent (`eventId`). Le mode HTTP reste disponible si Kafka est désactivé.
+- **Redis** : cache court (TTL 60 s) des listes/stats KB, invalidé à l'import, la
+  réindexation et la suppression.
+- **Zipkin/Prometheus/Grafana** : traces et métriques pour diagnostiquer les appels
+  gateway → services et la santé des circuits.
+- **Docker Compose** : reproductibilité locale ; **K8s/ArgoCD** sont fournis comme
+  cible de déploiement, mais n'ont pas été exécutés sur un cluster réel ici.
+
+## 14. Scénarios fonctionnels de bout en bout
+
+1. **Collaborateur** : inscription/connexion → pose une question RAG → consulte les
+   sources → crée un ticket → reçoit une notification.
+2. **Agent** : voit les tickets → commente → prend en charge (statut/assignation) →
+   consulte les statistiques.
+3. **Admin** : liste les utilisateurs → change un rôle/désactive → supprime un ticket ou
+   un document → consulte les statistiques.
+4. **Base de connaissances** : import PDF/DOCX/TXT/MD/HTML → découpage → embeddings →
+   index HNSW → recherche → réindexation → suppression.
+5. **RAG** : réécriture de requête → recherche vectorielle + lexicale → rerank →
+   contexte `[S1..Sn]` → réponse citée → historique persisté.
+6. **Agent** : le LLM choisit `create_ticket` → appel interne `ticket-service` → ticket
+   réel → reformulation. En cas d'échec de l'outil, l'erreur est renvoyée telle quelle.
+7. **Notification** : ticket créé → événement Kafka → notification-service → notification
+   visible pour l'utilisateur.
+8. **Observabilité** : requête gateway → spans Zipkin ; métriques Prometheus ; dashboard
+   Grafana.
+
+## 15. Dépannage
+
+| Symptôme | Cause probable | Action |
+|---|---|---|
+| `401` | jeton absent/expiré | se reconnecter, vérifier `Authorization: Bearer` |
+| `403` | rôle insuffisant | utiliser ADMIN pour supprimer, AGENT pour prendre en charge |
+| `404` sur `/api/ai/agent/chat` | ancienne image IA | rebuild `ai-assistant-service` |
+| `502` sur le chat | Ollama injoignable ou réponse invalide | `curl localhost:8001/api/ai/health`, vérifier `OLLAMA_URL` |
+| RAG sans sources | embeddings incompatibles | réindexer les documents (section 10) |
+| `ERR_NGROK_313` | sous-domaine personnalisé | utiliser le domaine **attribué** du dashboard |
+| tunnel mort | processus arrêté / PC en veille | `serve-public.sh` ou `serve-ngrok.sh` |
+| Kafka sans notification | topic/consumer arrêté | `docker compose logs kafka notification-service` |
+| Redis indisponible | profil `cache` non lancé | `docker compose --profile cache up -d` |
+| commande Docker avec chemins Linux | conversion Git Bash | `MSYS_NO_PATHCONV=1` |
+
+## 16. Limites assumées
+
+- Pas de suppression de compte, d'édition de profil ni de reset de mot de passe par
+  e-mail exposés.
+- Commentaires non modifiables/supprimables ; pièces jointes non gérées.
+- Pas d'édition des métadonnées d'un document (réimport nécessaire).
+- Notifications non supprimables ; conversations non listables/supprimables.
+- Agent limité à un outil, sans mémoire longue ni plan multi-étapes.
+- Pas de pagination globale, pas de SLA/escalade, pas de multi-langue.
+- DeepEval juge LLM non exécuté ; les métriques déterministes passent 15/15.
+- K8s/ArgoCD fournis mais non déployés ; CI non exécutée sur GitHub dans cette session.
+- URL publique gratuite non garantie 24/7 ; voir section 4.
+
+## 17. Commandes essentielles
+
+```bash
+# Tout vérifier
+bash scripts/wsl_full_check.sh
+
+# E2E existant
+GATEWAY_URL=http://127.0.0.1:8088 .venv/Scripts/python.exe scripts/e2e_test.py
+
+# DeepEval
+AI_URL=http://127.0.0.1:8001 .venv/Scripts/python.exe scripts/eval_deepeval.py --no-judge
+
+# Tunnel actuel
+cat .run/tunnel.url
+bash scripts/tunnel-cloudflare.sh
+bash scripts/serve-public.sh
+
+# Tunnel ngrok stable (domaine attribué)
+NGROK_DOMAIN=<domaine>.ngrok-free.app bash scripts/serve-ngrok.sh
+```

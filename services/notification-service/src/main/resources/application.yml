@@ -22,9 +22,24 @@ spring:
     enabled: true
     baseline-on-migrate: true
     validate-on-migrate: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${KAFKA_GROUP_ID:notification-service}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.smartdesk.common.events
+        spring.json.value.default.type: com.smartdesk.common.events.TicketEvent
 
 app:
   internal-token: ${INTERNAL_TOKEN:internal-dev-token}
+  # Kafka désactivé par défaut : l'API HTTP interne reste la voie d'écriture.
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}
+    topic: ${KAFKA_TOPIC:ticket-events}
+    group-id: ${KAFKA_GROUP_ID:notification-service}
 
 management:
   endpoints:

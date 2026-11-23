@@ -5,7 +5,7 @@ import com.smartdesk.ticket.api.CreateTicketRequest;
 import com.smartdesk.ticket.api.TicketResponse;
 import com.smartdesk.ticket.api.UpdateTicketRequest;
 import com.smartdesk.ticket.client.AiClient;
-import com.smartdesk.ticket.client.NotificationClient;
+import com.smartdesk.ticket.notification.TicketNotifier;
 import com.smartdesk.ticket.domain.Ticket;
 import com.smartdesk.ticket.domain.TicketComment;
 import com.smartdesk.ticket.domain.TicketCommentRepository;
@@ -34,14 +34,14 @@ public class TicketService {
     private final TicketRepository tickets;
     private final TicketCommentRepository comments;
     private final AiClient aiClient;
-    private final NotificationClient notificationClient;
+    private final TicketNotifier notifier;
 
     public TicketService(TicketRepository tickets, TicketCommentRepository comments,
-                         AiClient aiClient, NotificationClient notificationClient) {
+                         AiClient aiClient, TicketNotifier notifier) {
         this.tickets = tickets;
         this.comments = comments;
         this.aiClient = aiClient;
-        this.notificationClient = notificationClient;
+        this.notifier = notifier;
     }
 
     @Transactional
@@ -66,9 +66,9 @@ public class TicketService {
 
         tickets.save(ticket);
 
-        notificationClient.notifyUser(actor.id(), "TICKET_CREATED", "Ticket " + ticket.getReference() + " créé",
+        notifier.notify(actor.id(), "TICKET_CREATED", "Ticket " + ticket.getReference() + " créé",
                 "Votre demande a bien été enregistrée. L'assistant IA a préparé une piste de résolution.",
-                ticket.getId());
+                ticket.getId(), ticket.getReference());
 
         return toResponse(ticket);
     }
@@ -140,10 +140,10 @@ public class TicketService {
                 ticket.setResolvedAt(null);
             }
             if (previous != request.status()) {
-                notificationClient.notifyUser(ticket.getCreatedById(), "TICKET_STATUS",
+                notifier.notify(ticket.getCreatedById(), "TICKET_STATUS",
                         "Ticket " + ticket.getReference() + " : " + request.status().name(),
                         "Le statut de votre ticket a évolué de " + previous.name() + " vers "
-                                + request.status().name() + ".", ticket.getId());
+                                + request.status().name() + ".", ticket.getId(), ticket.getReference());
             }
         }
         if (request.priority() != null) {
@@ -152,9 +152,9 @@ public class TicketService {
         if (request.assignedToId() != null) {
             ticket.setAssignedToId(request.assignedToId());
             ticket.setAssignedToName(request.assignedToName());
-            notificationClient.notifyUser(request.assignedToId(), "TICKET_ASSIGNED",
+            notifier.notify(request.assignedToId(), "TICKET_ASSIGNED",
                     "Nouveau ticket assigné : " + ticket.getReference(),
-                    ticket.getTitle(), ticket.getId());
+                    ticket.getTitle(), ticket.getId(), ticket.getReference());
         }
         if (request.resolutionNote() != null) {
             ticket.setResolutionNote(request.resolutionNote());
@@ -181,9 +181,9 @@ public class TicketService {
                 ? ticket.getAssignedToId()
                 : ticket.getCreatedById();
         if (notifyTarget != null) {
-            notificationClient.notifyUser(notifyTarget, "TICKET_COMMENT",
+            notifier.notify(notifyTarget, "TICKET_COMMENT",
                     "Nouveau commentaire sur " + ticket.getReference(),
-                    actor.name() + " a répondu au ticket.", ticketId);
+                    actor.name() + " a répondu au ticket.", ticketId, ticket.getReference());
         }
         return CommentResponse.from(comment);
     }
@@ -245,4 +245,5 @@ public class TicketService {
             throw ApiException.forbidden("Accès non autorisé à ce ticket");
         }
     }
+
 }

@@ -89,3 +89,24 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: trivy-results.sarif
+
+  manifests:
+    name: Manifestes Kubernetes et ArgoCD
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer kubeconform
+        run: |
+          curl -sSLo kubeconform.tar.gz \
+            https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz
+          tar -xzf kubeconform.tar.gz kubeconform
+          sudo mv kubeconform /usr/local/bin/
+      - name: Valider les manifestes (schémas Kubernetes)
+        run: kubeconform -strict -summary -ignore-missing-schemas deploy/
+      - name: Rendre la kustomization puis la valider
+        run: |
+          curl -sSLo kubectl \
+            "https://dl.k8s.io/release/$(curl -sL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod +x kubectl
+          ./kubectl kustomize deploy/k8s > /tmp/rendered.yaml
+          kubeconform -strict -summary -ignore-missing-schemas /tmp/rendered.yaml

@@ -9,11 +9,15 @@ PostgreSQL/pgvector, frontend React, le tout dockerisable.
 
 > **Audit détaillé** (concept, matrice CRUD, application des clés API, statut des
 > briques avancées) : [AUDIT.md](AUDIT.md).
+>
+> **Guide de validation complet** (commandes WSL, CRUD, RAG, agent, tunnel) : [doc](doc).
+> **État validé le 23/11/2026** : 13 conteneurs, 44/44 vérifications API, DeepEval 15/15.
 
-> **Démo publique gratuite** : <https://osbkg-2c0f-4280-6011-95b8-5d9a-ffd9-202d-b90b.free.pinggy.net>
-> — accepter une fois l'avertissement Pinggy (« Enter site »), puis se connecter avec un
-> compte de démonstration ci-dessous. Session gratuite de 60 min, relançable avec
-> `bash scripts/tunnel.sh`.
+> **Démo publique gratuite** : <https://code-minus-frequent-artwork.trycloudflare.com>
+> — se connecter avec un compte de démonstration ci-dessous. L'URL courante est toujours
+> dans `.run/tunnel.url` ; la relancer avec `bash scripts/tunnel-cloudflare.sh`.
+> Un Quick Tunnel n'a pas de garantie de disponibilité : voir la section 11 pour une URL
+> stable (ngrok avec le domaine gratuit **attribué**, Tailscale Funnel ou VM Oracle).
 
 ---
 
@@ -28,6 +32,9 @@ PostgreSQL/pgvector, frontend React, le tout dockerisable.
 - **Assistant RAG** : réponse générée par LLM à partir des fragments pertinents,
   sources citées (`[S1]`, `[S2]`…), historique de conversation persisté, suggestion de
   réponse pour un ticket.
+- **IA agentique** : `POST /api/ai/agent/chat` laisse le LLM choisir un outil
+  (`create_ticket`), exécute l'action réelle via `ticket-service`, puis reformule le
+  résultat. Modèle dédié : `qwen2.5-coder:1.5b` (capacité `tools`).
 - **Notifications** : création automatique à la création/prise en charge d'un ticket,
   compteur de non-lues, marquage lu / tout lu.
 - **Frontend React** : tableau de bord, tickets, base de connaissances, assistant,
@@ -71,7 +78,7 @@ PostgreSQL/pgvector, frontend React, le tout dockerisable.
 | ai-assistant-service | 8000 | FastAPI, psycopg, pgvector | `ai_db` |
 | frontend | 3000 | React 18 + Vite | — |
 | PostgreSQL | 5432 (Docker) / aléatoire (local) | pgvector | 5 bases |
-| Ollama | 11434 | `mxbai-embed-large` (1024 dim), `qwen:latest` | — |
+| Ollama | 11434 | `mxbai-embed-large` (1024 dim), `qwen:latest`, `qwen2.5-coder:1.5b` (agent) | — |
 
 **Choix structurants**
 
@@ -120,7 +127,7 @@ PostgreSQL/pgvector, frontend React, le tout dockerisable.
 ## 4. Démarrage local (sans Docker)
 
 Prérequis : JDK 21, Maven 3.9+, Node 20+, Python 3.11+, Ollama avec
-`mxbai-embed-large` et `qwen:latest`.
+`mxbai-embed-large`, `qwen:latest` et `qwen2.5-coder:1.5b` (agent).
 
 ```bash
 # 1. Postgres local + création des bases (écrit .run/db.env)
@@ -173,14 +180,16 @@ docker compose logs -f ollama-pull   # attendre « Modèles prêts. »
 docker compose ps
 ```
 
-Premier démarrage : images + `qwen` (~2,3 Go) + `mxbai-embed-large` (~0,7 Go). Prévoir
-~6 Go de disque libre, 8 Go de RAM minimum (16 Go conseillés) et une connexion internet.
+Premier démarrage : images + `qwen` (~2,3 Go) + `mxbai-embed-large` (~0,7 Go) +
+`qwen2.5-coder:1.5b` (~1 Go, agent). Prévoir ~7 Go de disque libre, 8 Go de RAM minimum
+(16 Go conseillés) et une connexion internet.
 
 ### Option B — Ollama déjà installé sur l'hôte
 
 ```bash
 ollama pull qwen:latest
 ollama pull mxbai-embed-large
+ollama pull qwen2.5-coder:1.5b   # agent (function calling)
 docker compose up -d --build
 ```
 
@@ -274,6 +283,7 @@ Toutes les routes passent par le gateway. Sauf mention contraire, un jeton
 | GET | `/api/notifications` · `/unread-count` | authentifié |
 | PATCH | `/api/notifications/{id}/read` · `/read-all` | authentifié |
 | POST | `/api/ai/chat` | via gateway |
+| POST | `/api/ai/agent/chat` | via gateway (function calling) |
 | POST | `/api/ai/chat/stream` (SSE) | via gateway |
 | POST | `/api/ai/search` | via gateway |
 | GET | `/api/ai/health` | public (service) |
@@ -391,7 +401,9 @@ profil, chat RAG sourcé + historique, création de ticket + commentaire + prise
 statistiques KB, refus de suppression pour un agent, suppression admin, liste des
 utilisateurs, 403 collaborateur, santé IA.
 
-**30 vérifications réussies.**
+**30 vérifications réussies.** Le scénario étendu `scripts/full_check.py` couvre en plus
+le CRUD tickets complet, le téléchargement/réindexation KB, les notifications lues et
+l'agent : **44/44** vérifications réussies le 23/11/2026.
 
 ### Validation Docker (WSL2)
 
@@ -440,9 +452,9 @@ bash scripts/tunnel-cloudflare.sh  # affiche https://<mots>.trycloudflare.com
 bash scripts/serve-public.sh       # superviseur : surveillance + relance du tunnel
 ```
 
-URL courante : <https://shaved-muscle-shuttle-peoples.trycloudflare.com> (publiée aussi
-dans `.run/tunnel.url`). Elle change si le tunnel est recréé ; `serve-public.sh` réécrit
-le fichier et maintient cloudflared en vie.
+URL courante : lue avec `cat .run/tunnel.url` (actuellement
+<https://code-minus-frequent-artwork.trycloudflare.com>). Elle change si le tunnel est
+recréé ; `serve-public.sh` réécrit le fichier et maintient cloudflared en vie.
 
 | Compte | Email | Mot de passe |
 |---|---|---|
@@ -455,7 +467,10 @@ que le processus ngrok n'était plus lancé. En offre gratuite, ngrok attribue u
 aléatoire à chaque démarrage ; l'ancien lien ne peut pas être réutilisé.
 
 **24 h/24 gratuitement** : cloudflared + `serve-public.sh` n'expirent pas, mais la
-machine doit rester allumée et le tunnel lancé (sinon 404/502). Pour survivre à un
+machine doit rester allumée et le tunnel lancé (sinon 404/502). Pour une URL fixe avec
+ngrok, utiliser le domaine statique **attribué** (section 11.3) et `serve-ngrok.sh`. Cloudflare ne garantit
+pas la disponibilité d'un **Quick Tunnel** : chaque redémarrage du processus crée une
+nouvelle URL. Pour un lien fixe, utiliser un tunnel nommé ou un domaine statique ngrok. Pour survivre à un
 redémarrage, ajouter `bash scripts/serve-public.sh` au démarrage de Windows
 (Planificateur de tâches → « Au démarrage ») ; pour ne plus dépendre du poste, héberger
 la stack sur une VM Oracle Cloud Always Free (section 11.5). Un lien **stable** exige un
@@ -497,7 +512,10 @@ rôle, exemples `curl`, dépannage) : [`TESTING.md`](TESTING.md).
   `127.0.0.1`, car le port `127.0.0.1:11434` peut être capté par le relais WSL, dont les
   modèles diffèrent. Dans ce cas le service IA bascule sur l'embedding `hash:1024`, ne
   retrouve plus les chunks indexés avec `mxbai-embed-large` et renvoie des réponses sans
-  source.
+  source. Avec un Docker Engine exécuté **dans WSL2**, `host.docker.internal` peut pointer
+  vers `172.17.0.1` et refuser la connexion : utiliser l'IP de l'hôte Windows
+  (`ip route | awk '/default/ {print $3}'`) dans `OLLAMA_URL`, ou lancer Ollama dans le
+  même réseau Docker (`--profile ollama`).
 
 ---
 
@@ -520,7 +538,7 @@ Deux réponses possibles :
 |---|---|---|---|
 | **ngrok** (déjà installé ici) | oui, **1 domaine statique gratuit** par compte | oui | pas de coupure à 60 min ; quota mensuel et page d'avertissement sur le plan gratuit |
 | **Cloudflare Tunnel** (nommé) | oui | oui + un domaine | le plus « production » ; le tunnel rapide (`trycloudflare.com`) donne une URL aléatoire à chaque démarrage |
-| **Cloudflare Tunnel** (rapide) | non | non | aucun compte, mais URL aléatoire |
+| **Cloudflare Tunnel** (rapide) | non | non | aucun compte, URL aléatoire, aucune garantie de disponibilité |
 | **Tailscale Funnel** | oui (`machine.tailnet.ts.net`) | oui | gratuit, HTTPS public sur 443/8443/10000 |
 | **zrok** (share réservé) | oui | oui | quota gratuit, réservation d'un nom |
 | **Oracle Cloud Always Free** | oui (IP publique) | oui (carte pour vérification, non débitée) | la stack **complète** tourne en permanence : 4 vCPU ARM + 24 Go de RAM |
@@ -530,21 +548,30 @@ Deux réponses possibles :
 > avant une soutenance. Une URL stable **sans domaine payant** est possible avec ngrok
 > (domaine statique gratuit), Tailscale Funnel, zrok ou une VM Oracle Always Free.
 
-### 11.3 ngrok — écarté (URL instable)
+### 11.3 ngrok — URL stable avec le domaine gratuit attribué
 
-ngrok reste utilisable (binaire dans `.run/bin/ngrok.exe`), mais l'URL gratuite change à
-chaque redémarrage et le processus doit tourner : c'est la cause du 404 « endpoint
-offline » observé. La solution retenue est le tunnel Cloudflare ci-dessous.
+ngrok est installé (`.run/bin/ngrok.exe`). En offre gratuite, ngrok attribue **un seul
+domaine statique**, avec un nom aléatoire du type `abc-12-34-56-78.ngrok-free.app`.
+Il ne permet **pas** de choisir un sous-domaine personnalisé : utiliser
+`mon-assistant.ngrok-free.app` renvoie `ERR_NGROK_313` (« Only paid plans may create
+endpoints with custom subdomains »).
+
+1. Ouvrir <https://dashboard.ngrok.com/domains> et copier le domaine affiché.
+2. Lancer le tunnel avec **ce domaine exact** :
 
 ```bash
-bash scripts/tunnel-ngrok.sh                                    # URL aléatoire, stable tant que le process tourne
-NGROK_DOMAIN=mon-assistant.ngrok-free.app bash scripts/tunnel-ngrok.sh   # URL permanente
+# Une fois : URL écrite dans .run/tunnel.url
+NGROK_DOMAIN=<domaine-copié>.ngrok-free.app bash scripts/tunnel-ngrok.sh
+
+# Superviseur : relance ngrok avec le même domaine après un arrêt
+NGROK_DOMAIN=<domaine-copié>.ngrok-free.app bash scripts/serve-ngrok.sh
 ```
 
-Pour l'URL permanente : copier le **domaine statique gratuit** affiché dans
-<https://dashboard.ngrok.com/domains> (un par compte) et le passer dans `NGROK_DOMAIN`.
-Le script écrit l'URL dans `.run/tunnel.url` et les domaines `*.ngrok-free.app` /
-`*.ngrok-free.dev` sont déjà autorisés par Vite (`allowedHosts`).
+Sans domaine, `bash scripts/tunnel-ngrok.sh` fonctionne mais donne une URL aléatoire à
+chaque démarrage. Le domaine statique gratuit reste soumis aux quotas ngrok et à la
+machine allumée : ce n'est pas une garantie de disponibilité à 100 %. Pour un lien
+réellement permanent sans dépendre du poste, utiliser une VM Oracle Always Free
+(section 11.5).
 
 ### 11.4 Cloudflare Tunnel
 

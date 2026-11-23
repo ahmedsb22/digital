@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+metadata:
+  name: smartdesk
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secret.yaml
+  - postgres.yaml
+  - kafka.yaml
+  - auth-service.yaml
+  - ticket-service.yaml
+  - knowledge-base-service.yaml
+  - notification-service.yaml
+  - api-gateway.yaml
+  - ai-service.yaml
+  - frontend.yaml
+  - ingress.yaml
+commonLabels:
+  app.kubernetes.io/part-of: smartdesk
