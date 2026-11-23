@@ -13,7 +13,7 @@ PostgreSQL/pgvector, frontend React, le tout dockerisable.
 > **Guide de validation complet** (commandes WSL, CRUD, RAG, agent, tunnel) : [doc](doc).
 > **État validé le 23/11/2026** : 13 conteneurs, 44/44 vérifications API, DeepEval 15/15.
 
-> **Démo publique gratuite** : <https://sudden-seller-locking-workforce.trycloudflare.com>
+> **Démo publique gratuite** : <https://bush-paradise-unlock-discipline.trycloudflare.com>
 > — se connecter avec un compte de démonstration ci-dessous. L'URL courante est toujours
 > dans `.run/tunnel.url`. Le tunnel est supervisé (`serve-public.sh`), surveillé par un
 > chien de garde (`watchdog-public.sh`) et relancé automatiquement à l'ouverture de
@@ -456,7 +456,7 @@ bash scripts/serve-public.sh       # superviseur : surveillance + relance du tun
 ```
 
 URL courante : lue avec `cat .run/tunnel.url` (actuellement
-<https://sudden-seller-locking-workforce.trycloudflare.com>). Elle ne change que si le tunnel est
+<https://bush-paradise-unlock-discipline.trycloudflare.com>). Elle ne change que si le tunnel est
 recréé ; `serve-public.sh` réécrit le fichier et maintient cloudflared en vie,
 `watchdog-public.sh` vérifie l'URL chaque minute et force la relance si elle ne répond
 plus, et `SmartDesk-AutoStart.vbs` (dossier Démarrage de Windows) relance stack + tunnel
