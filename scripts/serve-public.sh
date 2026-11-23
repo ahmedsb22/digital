@@ -10,6 +10,7 @@
 set -uo pipefail
 
 mkdir -p .run
+echo $$ > .run/serve-public.pid
 echo "=== superviseur public démarré $(date '+%Y-%m-%d %H:%M:%S') ===" >> .run/public.log
 
 while true; do

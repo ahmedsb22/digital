@@ -5,6 +5,7 @@ import com.smartdesk.common.web.SecurityHeaders;
 import com.smartdesk.kb.domain.DocumentItem;
 import com.smartdesk.kb.service.Actor;
 import com.smartdesk.kb.service.KnowledgeBaseService;
+import jakarta.validation.Valid;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -12,9 +13,11 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -55,6 +58,15 @@ public class KnowledgeBaseController {
     @GetMapping("/documents/{id}")
     public DocumentResponse get(@PathVariable UUID id) {
         return service.get(id);
+    }
+
+    @PatchMapping("/documents/{id}")
+    public DocumentResponse updateMetadata(@PathVariable UUID id,
+                                           @Valid @RequestBody UpdateDocumentRequest request,
+                                           @RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                                           @RequestHeader(SecurityHeaders.USER_NAME) String name,
+                                           @RequestHeader(SecurityHeaders.USER_ROLE) Role role) {
+        return service.updateMetadata(id, request, new Actor(userId, name, role));
     }
 
     @GetMapping("/documents/{id}/download")

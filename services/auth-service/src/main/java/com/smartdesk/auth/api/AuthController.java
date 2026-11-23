@@ -6,6 +6,7 @@ import com.smartdesk.common.security.Role;
 import com.smartdesk.common.web.SecurityHeaders;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -46,6 +47,21 @@ public class AuthController {
     @GetMapping("/me")
     public UserResponse me(@RequestHeader(SecurityHeaders.USER_ID) UUID userId) {
         return userService.get(userId);
+    }
+
+    @PatchMapping("/me")
+    public UserResponse updateMe(@RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                                 @Valid @RequestBody UpdateProfileRequest request) {
+        return userService.updateProfile(userId, request);
+    }
+
+    @DeleteMapping("/users/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteUser(@RequestHeader(SecurityHeaders.USER_ROLE) Role role,
+                           @RequestHeader(SecurityHeaders.USER_ID) UUID actorId,
+                           @PathVariable UUID id) {
+        requireAdmin(role);
+        userService.delete(id, actorId);
     }
 
     @GetMapping("/users")

@@ -12,6 +12,7 @@ export default function KnowledgePage({ user }) {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [search, setSearch] = useState('')
+  const [editingDocument, setEditingDocument] = useState(null)
   const staff = isSupport(user)
   const admin = user.role === 'ADMIN'
 
@@ -143,6 +144,10 @@ export default function KnowledgePage({ user }) {
                           <button className="btn-icon" title="Télécharger" aria-label={`Télécharger ${document.title}`}
                                   onClick={() => download(document)}>⤓</button>
                           {staff && (
+                            <button className="btn-icon" title="Modifier" aria-label={`Modifier ${document.title}`}
+                                    onClick={() => setEditingDocument(document)}>✎</button>
+                          )}
+                          {staff && (
                             <button className="btn-icon" title="Réindexer" aria-label={`Réindexer ${document.title}`}
                                     onClick={() => reindex(document)}>↻</button>
                           )}
@@ -168,6 +173,72 @@ export default function KnowledgePage({ user }) {
         }}
                               onError={setError} />}
       </div>
+
+      {editingDocument && (
+        <EditDocumentModal document={editingDocument}
+                           onClose={() => setEditingDocument(null)}
+                           onSaved={() => {
+                             setNotice('Métadonnées mises à jour.')
+                             notify('Document mis à jour.', 'info')
+                             setEditingDocument(null)
+                             load()
+                           }} />
+      )}
+    </div>
+  )
+}
+
+function EditDocumentModal({ document, onClose, onSaved }) {
+  const [form, setForm] = useState({ title: document.title, category: document.category })
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function submit(event) {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await api(`/kb/documents/${document.id}`, {
+        method: 'PATCH', body: JSON.stringify(form),
+      })
+      onSaved()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <form className="modal" onClick={(event) => event.stopPropagation()} onSubmit={submit}>
+        <div className="modal-head">
+          <div>
+            <h3>Modifier le document</h3>
+            <div style={{ color: '#64748b', fontSize: 12, marginTop: 4 }}>{document.originalFilename}</div>
+          </div>
+          <button type="button" className="icon-btn" onClick={onClose}>✕</button>
+        </div>
+        <div className="modal-body">
+          {error && <div className="alert">{error}</div>}
+          <div className="field">
+            <label>Titre</label>
+            <input className="input" required maxLength={250} value={form.title}
+                   onChange={(event) => setForm({ ...form, title: event.target.value })} />
+          </div>
+          <div className="field">
+            <label>Catégorie</label>
+            <select className="select" value={form.category}
+                    onChange={(event) => setForm({ ...form, category: event.target.value })}>
+              {CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
+            </select>
+          </div>
+        </div>
+        <div className="modal-foot">
+          <button type="button" className="btn btn-ghost" onClick={onClose}>Annuler</button>
+          <button className="btn btn-primary" disabled={busy}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
+        </div>
+      </form>
     </div>
   )
 }

@@ -342,15 +342,71 @@ def conversation_messages(session_id: str) -> list[dict[str, Any]]:
     with connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "SELECT role, content, created_at FROM chat_messages "
+                "SELECT role, content, sources, created_at FROM chat_messages "
                 "WHERE session_id = %s ORDER BY created_at ASC",
                 (session_id,),
             )
             rows = cur.fetchall()
     return [
-        {"role": role, "content": content, "created_at": created_at.isoformat()}
-        for role, content, created_at in rows
+        {"role": role, "content": content, "sources": sources or None,
+         "created_at": created_at.isoformat()}
+        for role, content, sources, created_at in rows
     ]
+
+
+def list_conversations(user_id: str, limit: int = 50) -> list[dict[str, Any]]:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT s.id, s.title, s.created_at, MAX(m.created_at) AS last_message_at,
+                       COUNT(m.id) AS message_count
+                FROM chat_sessions s
+                LEFT JOIN chat_messages m ON m.session_id = s.id
+                WHERE s.user_id = %s
+                GROUP BY s.id, s.title, s.created_at
+                ORDER BY COALESCE(MAX(m.created_at), s.created_at) DESC
+                LIMIT %s
+                """,
+                (user_id, max(1, min(limit, 100))),
+            )
+            rows = cur.fetchall()
+    return [
+        {
+            "id": str(session_id),
+            "title": title,
+            "created_at": created_at.isoformat(),
+            "last_message_at": last_message_at.isoformat() if last_message_at else None,
+            "message_count": int(count),
+        }
+        for session_id, title, created_at, last_message_at, count in rows
+    ]
+
+
+def delete_conversation(session_id: str, user_id: str) -> bool:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM chat_sessions WHERE id = %s::uuid AND user_id = %s RETURNING id",
+                (session_id, user_id),
+            )
+            return cur.fetchone() is not None
+
+
+def update_document_metadata(doc_id: str, title: str, category: str) -> bool:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "UPDATE documents SET title = %s, category = %s WHERE doc_id = %s",
+                (title, category, doc_id),
+            )
+            if cur.rowcount == 0:
+                return False
+            cur.execute(
+                "UPDATE chunks SET title = %s, category = %s WHERE doc_id = %s",
+                (title, category, doc_id),
+            )
+    return True
 
 
 def suggest_for_ticket(title: str, description: str) -> dict[str, Any]:

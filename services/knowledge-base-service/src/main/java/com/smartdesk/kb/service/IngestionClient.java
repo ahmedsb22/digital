@@ -62,6 +62,19 @@ public class IngestionClient {
         return new IngestionResult(chunks, provider);
     }
 
+    public void updateMetadata(UUID docId, String title, String category) {
+        try {
+            client.patch()
+                    .uri("/api/ai/documents/{id}", docId)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(Map.of("title", title, "category", category))
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (Exception ex) {
+            log.warn("Mise à jour des métadonnées IA impossible pour {} : {}", docId, ex.getMessage());
+        }
+    }
+
     public void deleteDocument(UUID docId) {
         try {
             client.delete().uri("/api/ai/documents/{id}", docId).retrieve().toBodilessEntity();

@@ -13,11 +13,14 @@ PostgreSQL/pgvector, frontend React, le tout dockerisable.
 > **Guide de validation complet** (commandes WSL, CRUD, RAG, agent, tunnel) : [doc](doc).
 > **État validé le 23/11/2026** : 13 conteneurs, 44/44 vérifications API, DeepEval 15/15.
 
-> **Démo publique gratuite** : <https://code-minus-frequent-artwork.trycloudflare.com>
+> **Démo publique gratuite** : <https://sudden-seller-locking-workforce.trycloudflare.com>
 > — se connecter avec un compte de démonstration ci-dessous. L'URL courante est toujours
-> dans `.run/tunnel.url` ; la relancer avec `bash scripts/tunnel-cloudflare.sh`.
-> Un Quick Tunnel n'a pas de garantie de disponibilité : voir la section 11 pour une URL
-> stable (ngrok avec le domaine gratuit **attribué**, Tailscale Funnel ou VM Oracle).
+> dans `.run/tunnel.url`. Le tunnel est supervisé (`serve-public.sh`), surveillé par un
+> chien de garde (`watchdog-public.sh`) et relancé automatiquement à l'ouverture de
+> session Windows (`SmartDesk-AutoStart.vbs` dans le dossier Démarrage) : l'URL ne
+> change plus toutes les heures, elle ne change que si le tunnel doit être recréé.
+> Pour un lien **définitivement fixe**, voir la section 11 (ngrok avec le domaine
+> gratuit **attribué**, tunnel Cloudflare nommé ou VM Oracle).
 
 ---
 
@@ -453,8 +456,11 @@ bash scripts/serve-public.sh       # superviseur : surveillance + relance du tun
 ```
 
 URL courante : lue avec `cat .run/tunnel.url` (actuellement
-<https://code-minus-frequent-artwork.trycloudflare.com>). Elle change si le tunnel est
-recréé ; `serve-public.sh` réécrit le fichier et maintient cloudflared en vie.
+<https://sudden-seller-locking-workforce.trycloudflare.com>). Elle ne change que si le tunnel est
+recréé ; `serve-public.sh` réécrit le fichier et maintient cloudflared en vie,
+`watchdog-public.sh` vérifie l'URL chaque minute et force la relance si elle ne répond
+plus, et `SmartDesk-AutoStart.vbs` (dossier Démarrage de Windows) relance stack + tunnel
++ chien de garde à chaque ouverture de session.
 
 | Compte | Email | Mot de passe |
 |---|---|---|

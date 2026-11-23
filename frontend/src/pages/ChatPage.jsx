@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { streamApi } from '../api.js'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { api, streamApi } from '../api.js'
 import { timeAgo } from '../utils.js'
 
 const STORAGE_KEY = 'smartdesk.chat'
@@ -34,6 +34,7 @@ export default function ChatPage({ user, onNavigate }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [detail, setDetail] = useState(null)
+  const [sessions, setSessions] = useState([])
   const bodyRef = useRef(null)
 
   const messages = conversation.messages
@@ -41,9 +42,19 @@ export default function ChatPage({ user, onNavigate }) {
   const lastMessage = messages[messages.length - 1]
   const awaitingFirstToken = busy && lastMessage?.role === 'assistant' && !lastMessage.content
 
+  const loadSessions = useCallback(async () => {
+    try {
+      setSessions(await api(`/ai/conversations?user_id=${encodeURIComponent(user.id)}`))
+    } catch {
+      setSessions([])
+    }
+  }, [user.id])
+
   useEffect(() => {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(conversation))
   }, [conversation])
+
+  useEffect(() => { loadSessions() }, [loadSessions])
 
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight
@@ -103,6 +114,7 @@ export default function ChatPage({ user, onNavigate }) {
               at: new Date().toISOString(),
             },
           })
+          loadSessions()
         } else if (event === 'error') {
           throw new Error(payload.detail || 'Assistant indisponible')
         }
@@ -124,6 +136,34 @@ export default function ChatPage({ user, onNavigate }) {
     setConversation(loadConversation())
     setError('')
     setDetail(null)
+  }
+
+  async function openSession(session) {
+    try {
+      const messages = await api(`/ai/conversations/${session.id}/messages`)
+      setConversation({
+        sessionId: session.id,
+        messages: messages.map((message) => ({
+          role: message.role,
+          content: message.content,
+          sources: message.sources || [],
+        })),
+      })
+      setError('')
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  async function deleteSession(session) {
+    if (!window.confirm('Supprimer cette conversation ?')) return
+    try {
+      await api(`/ai/conversations/${session.id}?user_id=${encodeURIComponent(user.id)}`, { method: 'DELETE' })
+      if (conversation.sessionId === session.id) resetConversation()
+      loadSessions()
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   function escalate() {
@@ -219,6 +259,23 @@ export default function ChatPage({ user, onNavigate }) {
       </section>
 
       <aside className="side-panel">
+        <div className="card card-pad">
+          <h3>Historique</h3>
+          {sessions.length === 0 && <p style={{ color: '#64748b', fontSize: 12.5, margin: 0 }}>Vos conversations enregistrées apparaîtront ici.</p>}
+          <div style={{ display: 'grid', gap: 6 }}>
+            {sessions.map((session) => (
+              <div key={session.id} style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                <button className="source-chip" style={{ flex: 1, textAlign: 'left' }}
+                        onClick={() => openSession(session)}>
+                  <div className="src-title">{session.title || 'Conversation'}</div>
+                  <div>{session.message_count} message(s) · {timeAgo(session.last_message_at || session.created_at)}</div>
+                </button>
+                <button className="icon-btn" title="Supprimer la conversation"
+                        onClick={() => deleteSession(session)}>✕</button>
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="card card-pad">
           <h3>Sources de la dernière réponse</h3>
           {latestSources.length === 0 && <p style={{ color: '#64748b', fontSize: 12.5, margin: 0 }}>Les extraits utilisés pour répondre apparaîtront ici.</p>}

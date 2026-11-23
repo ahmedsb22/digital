@@ -251,6 +251,8 @@ function TicketDetailModal({ ticketId, user, onClose, onChanged }) {
   const [resolution, setResolution] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [editingCommentId, setEditingCommentId] = useState(null)
+  const [commentDraft, setCommentDraft] = useState('')
   const staff = isSupport(user)
 
   const load = useCallback(async () => {
@@ -315,6 +317,43 @@ function TicketDetailModal({ ticketId, user, onClose, onChanged }) {
       })
       setComments((current) => [...current, created])
       setComment('')
+      onChanged?.()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function startEditComment(item) {
+    setEditingCommentId(item.id)
+    setCommentDraft(item.content)
+  }
+
+  async function saveComment(item) {
+    if (!commentDraft.trim()) return
+    setBusy(true)
+    try {
+      const updated = await api(`/tickets/${ticketId}/comments/${item.id}`, {
+        method: 'PATCH', body: JSON.stringify({ content: commentDraft.trim() }),
+      })
+      setComments((current) => current.map((value) => value.id === item.id ? updated : value))
+      setEditingCommentId(null)
+      setCommentDraft('')
+      onChanged?.()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function removeComment(item) {
+    if (!window.confirm('Supprimer ce commentaire ?')) return
+    setBusy(true)
+    try {
+      await api(`/tickets/${ticketId}/comments/${item.id}`, { method: 'DELETE' })
+      setComments((current) => current.filter((value) => value.id !== item.id))
       onChanged?.()
     } catch (err) {
       setError(err.message)
@@ -418,7 +457,27 @@ function TicketDetailModal({ ticketId, user, onClose, onChanged }) {
                     <span className="c-author">{item.authorName}</span>
                     <span>{formatDate(item.createdAt)}</span>
                   </div>
-                  <div style={{ fontSize: 13, whiteSpace: 'pre-wrap' }}>{item.content}</div>
+                  {editingCommentId === item.id ? (
+                    <div style={{ display: 'grid', gap: 6 }}>
+                      <textarea className="textarea" style={{ minHeight: 60 }} value={commentDraft}
+                                onChange={(event) => setCommentDraft(event.target.value)} />
+                      <div style={{ display: 'flex', gap: 6 }}>
+                        <button className="btn btn-primary btn-sm" disabled={busy || !commentDraft.trim()}
+                                onClick={() => saveComment(item)}>Enregistrer</button>
+                        <button className="btn btn-ghost btn-sm" onClick={() => setEditingCommentId(null)}>Annuler</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div style={{ fontSize: 13, whiteSpace: 'pre-wrap' }}>{item.content}</div>
+                      {(item.authorId === user.id || user.role === 'ADMIN') && (
+                        <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>
+                          <button className="btn btn-ghost btn-sm" onClick={() => startEditComment(item)}>Modifier</button>
+                          <button className="btn btn-ghost btn-sm" onClick={() => removeComment(item)}>Supprimer</button>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
               ))}
 

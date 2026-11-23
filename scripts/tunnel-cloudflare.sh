@@ -29,8 +29,15 @@ fi
 mkdir -p "$(dirname "$LOG")" .run
 : > "$LOG"
 
+# Évite les tunnels orphelins : tuer un éventuel précédent cloudflared.
+if [ -f .run/cloudflared.pid ]; then
+  kill "$(cat .run/cloudflared.pid)" 2>/dev/null || true
+  sleep 1
+fi
+
 echo "→ Tunnel Cloudflare vers http://localhost:${PORT}…"
 "$BIN" tunnel --url "http://localhost:${PORT}" --no-autoupdate \
+  --protocol http2 --edge-ip-version 4 \
   --loglevel info --logfile "$LOG" >/dev/null 2>&1 &
 CF_PID=$!
 echo "$CF_PID" > .run/cloudflared.pid

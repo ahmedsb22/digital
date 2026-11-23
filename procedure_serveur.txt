@@ -1,0 +1,4 @@
+Titre: Procédure de redémarrage du serveur principal
+Contenu: Pour redémarrer le serveur core, utilisez la commande 'sudo systemctl restart smartdesk-core'. 
+Assurez-vous d'avoir les droits ADMIN. En cas d'échec, consultez les logs dans /var/log/smartdesk/error.log.
+Ne jamais éteindre le serveur brutalement sans sauvegarder la base PostgreSQL.

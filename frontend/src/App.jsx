@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, clearSession, getStoredUser, getToken } from './api.js'
+import { api, clearSession, getStoredUser, getToken, storeUser } from './api.js'
 import LoginPage from './LoginPage.jsx'
 import NotificationsBell from './NotificationsBell.jsx'
 import Toaster from './Toaster.jsx'
@@ -55,6 +55,7 @@ export default function App() {
   const [ticketFocus, setTicketFocus] = useState(null)
   const [ticketPrefill, setTicketPrefill] = useState(null)
   const [checking, setChecking] = useState(Boolean(getToken()))
+  const [profileOpen, setProfileOpen] = useState(false)
 
   useEffect(() => {
     function onHashChange() { setRoute(currentRoute()) }
@@ -146,6 +147,7 @@ export default function App() {
               <div className="role">{user.department || 'SmartDesk'}</div>
             </div>
           </div>
+          <button className="logout" onClick={() => setProfileOpen(true)} style={{ width: '100%' }}>✎ <span>Mon profil</span></button>
           <button className="logout" onClick={logout} style={{ width: '100%' }}>⎋ <span>Se déconnecter</span></button>
         </div>
       </aside>
@@ -175,6 +177,70 @@ export default function App() {
           {route === 'users' && user.role === 'ADMIN' && <UsersPage currentUser={user} />}
         </div>
       </main>
+      {profileOpen && (
+        <ProfileModal user={user}
+                      onClose={() => setProfileOpen(false)}
+                      onUpdated={(updated) => setUser(updated)} />
+      )}
+    </div>
+  )
+}
+
+function ProfileModal({ user, onClose, onUpdated }) {
+  const [form, setForm] = useState({
+    fullName: user.fullName || '',
+    department: user.department || '',
+  })
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function submit(event) {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      const updated = await api('/auth/me', {
+        method: 'PATCH',
+        body: JSON.stringify(form),
+      })
+      storeUser(updated)
+      onUpdated(updated)
+      onClose()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <form className="modal" onClick={(event) => event.stopPropagation()} onSubmit={submit}>
+        <div className="modal-head">
+          <div>
+            <h3>Mon profil</h3>
+            <div style={{ color: '#64748b', fontSize: 12, marginTop: 4 }}>{user.email}</div>
+          </div>
+          <button type="button" className="icon-btn" onClick={onClose}>✕</button>
+        </div>
+        <div className="modal-body">
+          {error && <div className="alert">{error}</div>}
+          <div className="field">
+            <label>Nom complet</label>
+            <input className="input" required maxLength={150} value={form.fullName}
+                   onChange={(event) => setForm({ ...form, fullName: event.target.value })} />
+          </div>
+          <div className="field">
+            <label>Département</label>
+            <input className="input" maxLength={120} value={form.department}
+                   onChange={(event) => setForm({ ...form, department: event.target.value })} />
+          </div>
+        </div>
+        <div className="modal-foot">
+          <button type="button" className="btn btn-ghost" onClick={onClose}>Annuler</button>
+          <button className="btn btn-primary" disabled={busy}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
+        </div>
+      </form>
     </div>
   )
 }

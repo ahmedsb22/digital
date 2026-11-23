@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -93,5 +94,25 @@ public class NotificationController {
         List<Notification> unread = repository.findByUserIdAndReadFalseOrderByCreatedAtDesc(userId);
         unread.forEach(n -> n.setRead(true));
         return Map.of("updated", unread.size());
+    }
+
+    @DeleteMapping("/{id}")
+    @Transactional
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                       @PathVariable UUID id) {
+        Notification notification = repository.findById(id)
+                .orElseThrow(() -> ApiException.notFound("Notification introuvable"));
+        if (!notification.getUserId().equals(userId)) {
+            throw ApiException.forbidden("Accès non autorisé à cette notification");
+        }
+        repository.delete(notification);
+    }
+
+    @DeleteMapping
+    @Transactional
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteAll(@RequestHeader(SecurityHeaders.USER_ID) UUID userId) {
+        repository.deleteByUserId(userId);
     }
 }

@@ -120,6 +120,11 @@ class TicketEventKafkaIT {
                 new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(producerProps));
 
         AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext();
+        // TicketEventListener est @ConditionalOnProperty(app.kafka.enabled=true) :
+        // la propriété doit être posée AVANT registerBean (la condition est évaluée
+        // à l'enregistrement), sinon le bean n'est pas créé et rien n'est consommé.
+        ctx.getEnvironment().getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource(
+                "kafka-it", Map.of("app.kafka.enabled", "true")));
         ctx.registerBean(NotificationRepository.class, () -> repository);
         ctx.registerBean(ConsumerFactory.class, () -> consumers);
         ctx.registerBean("kafkaListenerContainerFactory",

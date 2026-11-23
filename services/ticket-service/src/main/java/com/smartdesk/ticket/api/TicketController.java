@@ -103,6 +103,30 @@ public class TicketController {
         return ticketService.addComment(id, request.content(), new Actor(userId, email, name, role));
     }
 
+    @PatchMapping("/{ticketId}/comments/{commentId}")
+    public CommentResponse updateComment(@PathVariable UUID ticketId,
+                                         @PathVariable UUID commentId,
+                                         @Valid @RequestBody UpdateCommentRequest request,
+                                         @RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                                         @RequestHeader(SecurityHeaders.USER_EMAIL) String email,
+                                         @RequestHeader(SecurityHeaders.USER_NAME) String name,
+                                         @RequestHeader(SecurityHeaders.USER_ROLE) Role role) {
+        return ticketService.updateComment(ticketId, commentId, request,
+                new Actor(userId, email, name, role));
+    }
+
+    @DeleteMapping("/{ticketId}/comments/{commentId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteComment(@PathVariable UUID ticketId,
+                              @PathVariable UUID commentId,
+                              @RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                              @RequestHeader(SecurityHeaders.USER_EMAIL) String email,
+                              @RequestHeader(SecurityHeaders.USER_NAME) String name,
+                              @RequestHeader(SecurityHeaders.USER_ROLE) Role role) {
+        ticketService.deleteComment(ticketId, commentId,
+                new Actor(userId, email, name, role));
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable UUID id,

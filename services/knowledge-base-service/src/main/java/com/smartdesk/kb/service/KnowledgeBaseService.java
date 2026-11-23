@@ -2,6 +2,7 @@ package com.smartdesk.kb.service;
 
 import com.smartdesk.common.security.Role;
 import com.smartdesk.kb.api.DocumentResponse;
+import com.smartdesk.kb.api.UpdateDocumentRequest;
 import com.smartdesk.kb.domain.DocumentItem;
 import com.smartdesk.kb.domain.DocumentRepository;
 import com.smartdesk.kb.domain.DocumentStatus;
@@ -119,6 +120,20 @@ public class KnowledgeBaseService {
     @Transactional(readOnly = true)
     public DocumentResponse get(UUID id) {
         return DocumentResponse.from(require(id));
+    }
+
+    @Transactional
+    @CacheEvict(cacheNames = {"kbDocuments", "kbStats"}, allEntries = true)
+    public DocumentResponse updateMetadata(UUID id, UpdateDocumentRequest request, Actor actor) {
+        if (actor.role() != Role.ADMIN && actor.role() != Role.AGENT) {
+            throw ApiException.forbidden("Action réservée au support");
+        }
+        DocumentItem document = require(id);
+        document.setTitle(request.title().trim());
+        document.setCategory(request.category().trim().toUpperCase(Locale.ROOT));
+        document.setUpdatedAt(Instant.now());
+        ingestionClient.updateMetadata(document.getId(), document.getTitle(), document.getCategory());
+        return DocumentResponse.from(document);
     }
 
     @Transactional(readOnly = true)

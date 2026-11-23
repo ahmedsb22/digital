@@ -74,7 +74,21 @@ class SuggestResponse(BaseModel):
 class MessageResponse(BaseModel):
     role: Literal["user", "assistant"]
     content: str
+    sources: list[Source] | None = None
     created_at: str
+
+
+class ConversationSummary(BaseModel):
+    id: str
+    title: str | None = None
+    created_at: str
+    last_message_at: str | None = None
+    message_count: int = 0
+
+
+class DocumentMetadataRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=250)
+    category: str = Field(min_length=1, max_length=80)
 
 
 class HealthResponse(BaseModel):

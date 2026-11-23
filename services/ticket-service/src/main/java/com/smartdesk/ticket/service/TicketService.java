@@ -3,6 +3,7 @@ package com.smartdesk.ticket.service;
 import com.smartdesk.ticket.api.CommentResponse;
 import com.smartdesk.ticket.api.CreateTicketRequest;
 import com.smartdesk.ticket.api.TicketResponse;
+import com.smartdesk.ticket.api.UpdateCommentRequest;
 import com.smartdesk.ticket.api.UpdateTicketRequest;
 import com.smartdesk.ticket.client.AiClient;
 import com.smartdesk.ticket.notification.TicketNotifier;
@@ -188,6 +189,28 @@ public class TicketService {
         return CommentResponse.from(comment);
     }
 
+    @Transactional
+    public CommentResponse updateComment(UUID ticketId, UUID commentId,
+                                         UpdateCommentRequest request, Actor actor) {
+        Ticket ticket = requireTicket(ticketId);
+        assertCanRead(ticket, actor);
+        TicketComment comment = requireComment(ticketId, commentId);
+        assertCanManageComment(comment, actor);
+        comment.setContent(request.content().trim());
+        ticket.touch();
+        return CommentResponse.from(comment);
+    }
+
+    @Transactional
+    public void deleteComment(UUID ticketId, UUID commentId, Actor actor) {
+        Ticket ticket = requireTicket(ticketId);
+        assertCanRead(ticket, actor);
+        TicketComment comment = requireComment(ticketId, commentId);
+        assertCanManageComment(comment, actor);
+        comments.delete(comment);
+        ticket.touch();
+    }
+
     @Transactional(readOnly = true)
     public List<CommentResponse> comments(UUID ticketId, Actor actor) {
         Ticket ticket = requireTicket(ticketId);
@@ -238,6 +261,19 @@ public class TicketService {
 
     private Ticket requireTicket(UUID id) {
         return tickets.findById(id).orElseThrow(() -> ApiException.notFound("Ticket introuvable"));
+    }
+
+    private TicketComment requireComment(UUID ticketId, UUID commentId) {
+        return comments.findById(commentId)
+                .filter(comment -> comment.getTicketId().equals(ticketId))
+                .orElseThrow(() -> ApiException.notFound("Commentaire introuvable"));
+    }
+
+    private void assertCanManageComment(TicketComment comment, Actor actor) {
+        if (!comment.getAuthorId().equals(actor.id())
+                && actor.role() != com.smartdesk.common.security.Role.ADMIN) {
+            throw ApiException.forbidden("Seul l'auteur ou un administrateur peut modifier ce commentaire");
+        }
     }
 
     private void assertCanRead(Ticket ticket, Actor actor) {

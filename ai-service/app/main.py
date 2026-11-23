@@ -17,6 +17,8 @@ from .llm import llm
 from .schemas import (
     ChatRequest,
     ChatResponse,
+    ConversationSummary,
+    DocumentMetadataRequest,
     HealthResponse,
     IngestResponse,
     MessageResponse,
@@ -179,9 +181,28 @@ def suggest(request: SuggestRequest) -> SuggestResponse:
     return SuggestResponse(**result)
 
 
+@app.get("/api/ai/conversations", response_model=list[ConversationSummary])
+def conversations(user_id: str, limit: int = 50) -> list[ConversationSummary]:
+    return [ConversationSummary(**item) for item in rag.list_conversations(user_id, limit)]
+
+
+@app.delete("/api/ai/conversations/{session_id}", status_code=204, response_class=Response)
+def delete_conversation(session_id: str, user_id: str) -> Response:
+    if not rag.delete_conversation(session_id, user_id):
+        raise HTTPException(status_code=404, detail="Conversation introuvable")
+    return Response(status_code=204)
+
+
 @app.get("/api/ai/conversations/{session_id}/messages", response_model=list[MessageResponse])
 def messages(session_id: str) -> list[MessageResponse]:
     return [MessageResponse(**message) for message in rag.conversation_messages(session_id)]
+
+
+@app.patch("/api/ai/documents/{doc_id}", status_code=204, response_class=Response)
+def update_document_metadata(doc_id: str, request: DocumentMetadataRequest) -> Response:
+    if not rag.update_document_metadata(doc_id, request.title, request.category):
+        raise HTTPException(status_code=404, detail="Document introuvable")
+    return Response(status_code=204)
 
 
 @app.delete("/api/ai/documents/{doc_id}", status_code=204, response_class=Response)

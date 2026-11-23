@@ -9,7 +9,7 @@ de la plateforme, en local, en Docker et via la démo publique.
 
 | Élément | URL |
 |---|---|
-| Application (frontend + API via proxy) | URL courante : `cat .run/tunnel.url` (actuellement <https://code-minus-frequent-artwork.trycloudflare.com>) |
+| Application (frontend + API via proxy) | URL courante : `cat .run/tunnel.url` (actuellement <https://sudden-seller-locking-workforce.trycloudflare.com>) |
 | URL courante du tunnel | lue dans `.run/tunnel.url` |
 
 - Tunnel **Cloudflare Quick** : pas de compte, pas de page d'avertissement, pas de

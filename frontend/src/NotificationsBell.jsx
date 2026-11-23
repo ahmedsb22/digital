@@ -56,6 +56,28 @@ export default function NotificationsBell({ onOpenTicket }) {
     }
   }
 
+  async function remove(notification, event) {
+    event.stopPropagation()
+    try {
+      await api(`/notifications/${notification.id}`, { method: 'DELETE' })
+      setItems((current) => current.filter((item) => item.id !== notification.id))
+      if (!notification.read) setUnread((count) => Math.max(0, count - 1))
+    } catch {
+      /* ignore */
+    }
+  }
+
+  async function clearAll() {
+    if (!window.confirm('Supprimer toutes vos notifications ?')) return
+    try {
+      await api('/notifications', { method: 'DELETE' })
+      setItems([])
+      setUnread(0)
+    } catch {
+      /* ignore */
+    }
+  }
+
   function openNotification(notification) {
     markRead(notification)
     if (notification.ticketId && onOpenTicket) {
@@ -74,16 +96,23 @@ export default function NotificationsBell({ onOpenTicket }) {
         <div className="dropdown">
           <div className="dropdown-head">
             <h4>Notifications</h4>
-            {unread > 0 && <button onClick={markAll}>Tout marquer comme lu</button>}
+            <div style={{ display: 'flex', gap: 8 }}>
+              {unread > 0 && <button onClick={markAll}>Tout lire</button>}
+              {items.length > 0 && <button onClick={clearAll}>Tout supprimer</button>}
+            </div>
           </div>
           {items.length === 0 && <div className="empty">Aucune notification pour le moment.</div>}
           {items.map((notification) => (
             <div key={notification.id}
                  className={`notif ${notification.read ? '' : 'unread'}`}
+                 style={{ position: 'relative' }}
                  onClick={() => openNotification(notification)}>
               <div className="n-title">{notification.title}</div>
               <div className="n-msg">{notification.message}</div>
               <div className="n-time">{timeAgo(notification.createdAt)}</div>
+              <button className="icon-btn" title="Supprimer" aria-label="Supprimer la notification"
+                      style={{ position: 'absolute', top: 8, right: 8 }}
+                      onClick={(event) => remove(notification, event)}>✕</button>
             </div>
           ))}
         </div>

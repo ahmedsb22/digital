@@ -47,6 +47,16 @@ export default function UsersPage({ currentUser }) {
     }
   }
 
+  async function removeUser(user) {
+    if (!window.confirm(`Supprimer définitivement le compte de ${user.fullName} ?`)) return
+    try {
+      await api(`/auth/users/${user.id}`, { method: 'DELETE' })
+      load()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
   const visible = users.filter((user) =>
     !search.trim() || `${user.fullName} ${user.email} ${user.department || ''}`
       .toLowerCase().includes(search.trim().toLowerCase()))
@@ -115,11 +125,18 @@ export default function UsersPage({ currentUser }) {
                     <td><span className={`badge badge-${user.active ? 'ACTIVE' : 'INACTIVE'}`}>{user.active ? 'Actif' : 'Désactivé'}</span></td>
                     <td style={{ color: '#64748b', fontSize: 12 }}>{formatDate(user.createdAt)}</td>
                     <td>
-                      <button className={`btn btn-sm ${user.active ? 'btn-danger' : 'btn-ghost'}`}
-                              disabled={user.id === currentUser.id}
-                              onClick={() => toggleActive(user)}>
-                        {user.active ? 'Désactiver' : 'Réactiver'}
-                      </button>
+                      <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end' }}>
+                        <button className={`btn btn-sm ${user.active ? 'btn-danger' : 'btn-ghost'}`}
+                                disabled={user.id === currentUser.id}
+                                onClick={() => toggleActive(user)}>
+                          {user.active ? 'Désactiver' : 'Réactiver'}
+                        </button>
+                        <button className="btn btn-sm btn-danger"
+                                disabled={user.id === currentUser.id}
+                                onClick={() => removeUser(user)}>
+                          Supprimer
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

@@ -18,6 +18,10 @@ export function storeSession(auth) {
   localStorage.setItem(USER_KEY, JSON.stringify(auth.user))
 }
 
+export function storeUser(user) {
+  localStorage.setItem(USER_KEY, JSON.stringify(user))
+}
+
 export function clearSession() {
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(USER_KEY)

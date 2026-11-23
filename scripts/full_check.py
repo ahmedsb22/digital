@@ -79,9 +79,12 @@ def cleanup(client: httpx.Client, admin: str, ticket_id: str | None,
             response = client.delete(path.format(identifier), headers=headers(admin))
             print(f"    - suppression {label}: HTTP {response.status_code}")
     if user_id:
-        response = client.patch(f"/api/auth/users/{user_id}/active",
-                                headers=headers(admin), json={"active": False})
-        print(f"    - désactivation utilisateur: HTTP {response.status_code}")
+        response = client.delete(f"/api/auth/users/{user_id}", headers=headers(admin))
+        print(f"    - suppression utilisateur: HTTP {response.status_code}")
+        if response.status_code != 204:
+            response = client.patch(f"/api/auth/users/{user_id}/active",
+                                    headers=headers(admin), json={"active": False})
+            print(f"    - repli désactivation utilisateur: HTTP {response.status_code}")
 
 
 def main() -> int:
@@ -116,6 +119,12 @@ def main() -> int:
 
             me = client.get("/api/auth/me", headers=headers(user_token))
             check(me.status_code == 200 and me.json()["email"] == email, "lecture du profil /me", me.text)
+            profile = client.patch("/api/auth/me", headers=headers(user_token),
+                                   json={"fullName": "Utilisateur Check Modifié",
+                                         "department": "Support"})
+            check(profile.status_code == 200
+                  and profile.json()["fullName"] == "Utilisateur Check Modifié",
+                  "mise à jour du profil /me", profile.text)
 
             users = client.get("/api/auth/users", headers=headers(admin_token))
             check(users.status_code == 200 and any(u["id"] == user_id for u in users.json()),
@@ -153,9 +162,22 @@ def main() -> int:
             comment = client.post(f"/api/tickets/{ticket_id}/comments", headers=headers(agent_token),
                                   json={"content": "Commentaire de vérification."})
             check(comment.status_code == 201, "ajout d'un commentaire", comment.text)
+            comment_id = comment.json()["id"]
             comments = client.get(f"/api/tickets/{ticket_id}/comments", headers=headers(user_token))
             check(comments.status_code == 200 and len(comments.json()) >= 1,
                   "lecture des commentaires", comments.text)
+            edited = client.patch(f"/api/tickets/{ticket_id}/comments/{comment_id}",
+                                  headers=headers(agent_token),
+                                  json={"content": "Commentaire modifié."})
+            check(edited.status_code == 200 and edited.json()["content"] == "Commentaire modifié.",
+                  "modification d'un commentaire", edited.text)
+            forbidden_comment = client.delete(f"/api/tickets/{ticket_id}/comments/{comment_id}",
+                                              headers=headers(user_token))
+            check(forbidden_comment.status_code == 403,
+                  "suppression commentaire refusée au non-auteur", str(forbidden_comment.status_code))
+            deleted_comment = client.delete(f"/api/tickets/{ticket_id}/comments/{comment_id}",
+                                            headers=headers(agent_token))
+            check(deleted_comment.status_code == 204, "suppression de son commentaire", deleted_comment.text)
 
             updated = client.patch(f"/api/tickets/{ticket_id}", headers=headers(agent_token), json={
                 "status": "IN_PROGRESS", "priority": "MEDIUM",
@@ -179,6 +201,14 @@ def main() -> int:
                   "marquage d'une notification lue", read_one.text)
             read_all = client.patch("/api/notifications/read-all", headers=headers(user_token))
             check(read_all.status_code == 200, "marquage de toutes les notifications lues", read_all.text)
+            deleted_notification = client.delete(f"/api/notifications/{notification['id']}",
+                                                 headers=headers(user_token))
+            check(deleted_notification.status_code == 204, "suppression d'une notification", deleted_notification.text)
+            deleted_all = client.delete("/api/notifications", headers=headers(user_token))
+            check(deleted_all.status_code == 204, "suppression de toutes les notifications", deleted_all.text)
+            empty_notifications = client.get("/api/notifications", headers=headers(user_token))
+            check(empty_notifications.status_code == 200 and empty_notifications.json() == [],
+                  "liste de notifications vidée", empty_notifications.text)
 
             # --- Base de connaissances : C, R, download, reindex, D ---
             content = (
@@ -207,6 +237,14 @@ def main() -> int:
             reindexed = client.post(f"/api/kb/documents/{document_id}/reindex",
                                     headers=headers(agent_token))
             check(reindexed.status_code == 200, "réindexation du document", reindexed.text)
+            metadata = client.patch(f"/api/kb/documents/{document_id}",
+                                    headers=headers(agent_token),
+                                    json={"title": f"Document Check {suffix} v2",
+                                          "category": "SOFTWARE"})
+            check(metadata.status_code == 200
+                  and metadata.json()["title"].endswith("v2")
+                  and metadata.json()["category"] == "SOFTWARE",
+                  "modification des métadonnées KB", metadata.text)
             kb_stats = client.get("/api/kb/stats", headers=headers(agent_token))
             check(kb_stats.status_code == 200 and kb_stats.json()["totalDocuments"] >= 1,
                   "statistiques KB", kb_stats.text)
@@ -224,6 +262,20 @@ def main() -> int:
                                  headers=headers(user_token))
             check(history.status_code == 200 and len(history.json()) == 2,
                   "historique de conversation persisté", history.text)
+            conversations = client.get("/api/ai/conversations", headers=headers(user_token),
+                                       params={"user_id": user_id})
+            check(conversations.status_code == 200
+                  and any(item["id"] == rag_body["session_id"] for item in conversations.json()),
+                  "liste des conversations IA", conversations.text)
+            deleted_conversation = client.delete(
+                f"/api/ai/conversations/{rag_body['session_id']}",
+                headers=headers(user_token), params={"user_id": user_id})
+            check(deleted_conversation.status_code == 204, "suppression de la conversation", deleted_conversation.text)
+            conversations = client.get("/api/ai/conversations", headers=headers(user_token),
+                                       params={"user_id": user_id})
+            check(conversations.status_code == 200
+                  and all(item["id"] != rag_body["session_id"] for item in conversations.json()),
+                  "conversation supprimée absente", conversations.text)
 
             search = client.post("/api/ai/search", headers=headers(agent_token),
                                  json={"query": "Comment redémarrer le client VPN ?", "top_k": 3})
@@ -257,6 +309,14 @@ def main() -> int:
             gone_doc = client.get(f"/api/kb/documents/{document_id}", headers=headers(admin_token))
             check(gone_doc.status_code == 404, "document supprimé absent (404)", str(gone_doc.status_code))
             document_id = None
+
+            deleted_user = client.delete(f"/api/auth/users/{user_id}", headers=headers(admin_token))
+            check(deleted_user.status_code == 204, "suppression de l'utilisateur (ADMIN)", deleted_user.text)
+            login_deleted = client.post("/api/auth/login", json={
+                "email": email, "password": "Check@12345",
+            })
+            check(login_deleted.status_code == 401, "connexion refusée après suppression", str(login_deleted.status_code))
+            user_id = None
 
             print(f"\n{CHECKED} vérifications réussies, {FAILED} échec(s).")
             return 0
