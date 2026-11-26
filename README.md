@@ -178,7 +178,7 @@ le service IA : les documents de démonstration sont ainsi indexés avec les vra
 embeddings, pas avec le repli `hash:1024`.
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.ollama.yml --profile ollama up -d --build
+docker compose -f docker-compose.yml -f docker-compose.ollama.yml --profile core --profile ollama up -d --build
 docker compose logs -f ollama-pull   # attendre « Modèles prêts. »
 docker compose ps
 ```
@@ -609,7 +609,7 @@ PostgreSQL : une VM ARM « Always Free » (4 cœurs, 24 Go de RAM, 200 Go de dis
 1. Créer une instance Ubuntu 24.04 ARM (Always Free) et ouvrir les ports 3000 et 8080
    dans la Security List + `ufw`.
 2. Installer Docker et Compose, puis cloner le dépôt.
-3. `docker compose -f docker-compose.yml -f docker-compose.ollama.yml --profile ollama up -d --build`
+3. `docker compose -f docker-compose.yml -f docker-compose.ollama.yml --profile core --profile ollama up -d --build`
    (24 Go de RAM suffisent largement, Ollama inclus).
 4. L'URL publique est `http://<ip-publique>:3000` ; ajouter un nom de domaine et
    Cloudflare/Nginx pour le HTTPS.

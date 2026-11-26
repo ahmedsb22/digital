@@ -1,0 +1,12 @@
+smartdesk:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: support
+      password: support_pass
+      port: 5432
+      dbname: smartdesk_dw
+      schema: marts
+      threads: 4

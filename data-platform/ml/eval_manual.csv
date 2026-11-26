@@ -1,0 +1,11 @@
+text,category,is_synthetic
+Je travaille de chez moi et rien ne s'ouvre,RESEAU,False
+Impossible de me reconnecter après 3 tentatives,ACCES,False
+Le papier se coince dans le bac 2,MATERIEL,False
+Je dois ajouter un logiciel de visioconférence,LOGICIEL,False
+Mes courriels restent bloqués en envoi,EMAIL,False
+Le réseau sans fil rame en salle de réunion,RESEAU,False
+Mon badge n'ouvre plus la porte du 2e,ACCES,False
+L'ordinateur portable ne s'allume plus,MATERIEL,False
+La messagerie affiche une erreur de serveur,EMAIL,False
+Demande d'installation d'un éditeur PDF,LOGICIEL,False

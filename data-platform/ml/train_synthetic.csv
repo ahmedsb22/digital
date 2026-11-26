@@ -1,0 +1,301 @@
+text,category,is_synthetic
+accès distant impossible (cas 0),RESEAU,True
+vpn ne se connecte plus (cas 1),RESEAU,True
+vpn ne se connecte plus (cas 2),RESEAU,True
+accès distant impossible (cas 3),RESEAU,True
+wifi lent au bureau (cas 4),RESEAU,True
+vpn ne se connecte plus (cas 5),RESEAU,True
+vpn ne se connecte plus (cas 6),RESEAU,True
+vpn ne se connecte plus (cas 7),RESEAU,True
+accès distant impossible (cas 8),RESEAU,True
+vpn ne se connecte plus (cas 9),RESEAU,True
+accès distant impossible (cas 10),RESEAU,True
+accès distant impossible (cas 11),RESEAU,True
+accès distant impossible (cas 12),RESEAU,True
+vpn ne se connecte plus (cas 13),RESEAU,True
+accès distant impossible (cas 14),RESEAU,True
+wifi lent au bureau (cas 15),RESEAU,True
+vpn ne se connecte plus (cas 16),RESEAU,True
+vpn ne se connecte plus (cas 17),RESEAU,True
+vpn ne se connecte plus (cas 18),RESEAU,True
+vpn ne se connecte plus (cas 19),RESEAU,True
+vpn ne se connecte plus (cas 20),RESEAU,True
+accès distant impossible (cas 21),RESEAU,True
+accès distant impossible (cas 22),RESEAU,True
+vpn ne se connecte plus (cas 23),RESEAU,True
+accès distant impossible (cas 24),RESEAU,True
+vpn ne se connecte plus (cas 25),RESEAU,True
+accès distant impossible (cas 26),RESEAU,True
+accès distant impossible (cas 27),RESEAU,True
+accès distant impossible (cas 28),RESEAU,True
+accès distant impossible (cas 29),RESEAU,True
+wifi lent au bureau (cas 30),RESEAU,True
+vpn ne se connecte plus (cas 31),RESEAU,True
+wifi lent au bureau (cas 32),RESEAU,True
+accès distant impossible (cas 33),RESEAU,True
+wifi lent au bureau (cas 34),RESEAU,True
+vpn ne se connecte plus (cas 35),RESEAU,True
+vpn ne se connecte plus (cas 36),RESEAU,True
+accès distant impossible (cas 37),RESEAU,True
+wifi lent au bureau (cas 38),RESEAU,True
+wifi lent au bureau (cas 39),RESEAU,True
+wifi lent au bureau (cas 40),RESEAU,True
+vpn ne se connecte plus (cas 41),RESEAU,True
+vpn ne se connecte plus (cas 42),RESEAU,True
+wifi lent au bureau (cas 43),RESEAU,True
+vpn ne se connecte plus (cas 44),RESEAU,True
+vpn ne se connecte plus (cas 45),RESEAU,True
+wifi lent au bureau (cas 46),RESEAU,True
+vpn ne se connecte plus (cas 47),RESEAU,True
+wifi lent au bureau (cas 48),RESEAU,True
+wifi lent au bureau (cas 49),RESEAU,True
+accès distant impossible (cas 50),RESEAU,True
+wifi lent au bureau (cas 51),RESEAU,True
+vpn ne se connecte plus (cas 52),RESEAU,True
+accès distant impossible (cas 53),RESEAU,True
+wifi lent au bureau (cas 54),RESEAU,True
+accès distant impossible (cas 55),RESEAU,True
+vpn ne se connecte plus (cas 56),RESEAU,True
+wifi lent au bureau (cas 57),RESEAU,True
+vpn ne se connecte plus (cas 58),RESEAU,True
+accès distant impossible (cas 59),RESEAU,True
+compte verrouillé après essais (cas 0),ACCES,True
+badge refusé (cas 1),ACCES,True
+badge refusé (cas 2),ACCES,True
+compte verrouillé après essais (cas 3),ACCES,True
+badge refusé (cas 4),ACCES,True
+mot de passe oublié (cas 5),ACCES,True
+badge refusé (cas 6),ACCES,True
+mot de passe oublié (cas 7),ACCES,True
+mot de passe oublié (cas 8),ACCES,True
+badge refusé (cas 9),ACCES,True
+mot de passe oublié (cas 10),ACCES,True
+compte verrouillé après essais (cas 11),ACCES,True
+mot de passe oublié (cas 12),ACCES,True
+mot de passe oublié (cas 13),ACCES,True
+mot de passe oublié (cas 14),ACCES,True
+compte verrouillé après essais (cas 15),ACCES,True
+compte verrouillé après essais (cas 16),ACCES,True
+compte verrouillé après essais (cas 17),ACCES,True
+badge refusé (cas 18),ACCES,True
+compte verrouillé après essais (cas 19),ACCES,True
+mot de passe oublié (cas 20),ACCES,True
+compte verrouillé après essais (cas 21),ACCES,True
+compte verrouillé après essais (cas 22),ACCES,True
+mot de passe oublié (cas 23),ACCES,True
+badge refusé (cas 24),ACCES,True
+compte verrouillé après essais (cas 25),ACCES,True
+badge refusé (cas 26),ACCES,True
+badge refusé (cas 27),ACCES,True
+badge refusé (cas 28),ACCES,True
+mot de passe oublié (cas 29),ACCES,True
+badge refusé (cas 30),ACCES,True
+badge refusé (cas 31),ACCES,True
+mot de passe oublié (cas 32),ACCES,True
+badge refusé (cas 33),ACCES,True
+badge refusé (cas 34),ACCES,True
+mot de passe oublié (cas 35),ACCES,True
+mot de passe oublié (cas 36),ACCES,True
+compte verrouillé après essais (cas 37),ACCES,True
+compte verrouillé après essais (cas 38),ACCES,True
+compte verrouillé après essais (cas 39),ACCES,True
+badge refusé (cas 40),ACCES,True
+badge refusé (cas 41),ACCES,True
+badge refusé (cas 42),ACCES,True
+mot de passe oublié (cas 43),ACCES,True
+badge refusé (cas 44),ACCES,True
+compte verrouillé après essais (cas 45),ACCES,True
+mot de passe oublié (cas 46),ACCES,True
+mot de passe oublié (cas 47),ACCES,True
+mot de passe oublié (cas 48),ACCES,True
+compte verrouillé après essais (cas 49),ACCES,True
+compte verrouillé après essais (cas 50),ACCES,True
+compte verrouillé après essais (cas 51),ACCES,True
+mot de passe oublié (cas 52),ACCES,True
+mot de passe oublié (cas 53),ACCES,True
+badge refusé (cas 54),ACCES,True
+badge refusé (cas 55),ACCES,True
+compte verrouillé après essais (cas 56),ACCES,True
+mot de passe oublié (cas 57),ACCES,True
+badge refusé (cas 58),ACCES,True
+compte verrouillé après essais (cas 59),ACCES,True
+écran noir au démarrage (cas 0),MATERIEL,True
+clavier HS (cas 1),MATERIEL,True
+écran noir au démarrage (cas 2),MATERIEL,True
+imprimante bourrage papier (cas 3),MATERIEL,True
+écran noir au démarrage (cas 4),MATERIEL,True
+imprimante bourrage papier (cas 5),MATERIEL,True
+imprimante bourrage papier (cas 6),MATERIEL,True
+clavier HS (cas 7),MATERIEL,True
+clavier HS (cas 8),MATERIEL,True
+clavier HS (cas 9),MATERIEL,True
+écran noir au démarrage (cas 10),MATERIEL,True
+clavier HS (cas 11),MATERIEL,True
+clavier HS (cas 12),MATERIEL,True
+écran noir au démarrage (cas 13),MATERIEL,True
+clavier HS (cas 14),MATERIEL,True
+écran noir au démarrage (cas 15),MATERIEL,True
+écran noir au démarrage (cas 16),MATERIEL,True
+imprimante bourrage papier (cas 17),MATERIEL,True
+imprimante bourrage papier (cas 18),MATERIEL,True
+clavier HS (cas 19),MATERIEL,True
+écran noir au démarrage (cas 20),MATERIEL,True
+imprimante bourrage papier (cas 21),MATERIEL,True
+imprimante bourrage papier (cas 22),MATERIEL,True
+imprimante bourrage papier (cas 23),MATERIEL,True
+imprimante bourrage papier (cas 24),MATERIEL,True
+clavier HS (cas 25),MATERIEL,True
+imprimante bourrage papier (cas 26),MATERIEL,True
+clavier HS (cas 27),MATERIEL,True
+écran noir au démarrage (cas 28),MATERIEL,True
+clavier HS (cas 29),MATERIEL,True
+imprimante bourrage papier (cas 30),MATERIEL,True
+écran noir au démarrage (cas 31),MATERIEL,True
+écran noir au démarrage (cas 32),MATERIEL,True
+clavier HS (cas 33),MATERIEL,True
+écran noir au démarrage (cas 34),MATERIEL,True
+clavier HS (cas 35),MATERIEL,True
+écran noir au démarrage (cas 36),MATERIEL,True
+clavier HS (cas 37),MATERIEL,True
+imprimante bourrage papier (cas 38),MATERIEL,True
+clavier HS (cas 39),MATERIEL,True
+clavier HS (cas 40),MATERIEL,True
+imprimante bourrage papier (cas 41),MATERIEL,True
+clavier HS (cas 42),MATERIEL,True
+clavier HS (cas 43),MATERIEL,True
+écran noir au démarrage (cas 44),MATERIEL,True
+clavier HS (cas 45),MATERIEL,True
+écran noir au démarrage (cas 46),MATERIEL,True
+imprimante bourrage papier (cas 47),MATERIEL,True
+écran noir au démarrage (cas 48),MATERIEL,True
+écran noir au démarrage (cas 49),MATERIEL,True
+imprimante bourrage papier (cas 50),MATERIEL,True
+écran noir au démarrage (cas 51),MATERIEL,True
+imprimante bourrage papier (cas 52),MATERIEL,True
+clavier HS (cas 53),MATERIEL,True
+clavier HS (cas 54),MATERIEL,True
+écran noir au démarrage (cas 55),MATERIEL,True
+clavier HS (cas 56),MATERIEL,True
+imprimante bourrage papier (cas 57),MATERIEL,True
+clavier HS (cas 58),MATERIEL,True
+imprimante bourrage papier (cas 59),MATERIEL,True
+licence expirée (cas 0),LOGICIEL,True
+outlook ne synchronise plus (cas 1),LOGICIEL,True
+licence expirée (cas 2),LOGICIEL,True
+licence expirée (cas 3),LOGICIEL,True
+licence expirée (cas 4),LOGICIEL,True
+installer teams (cas 5),LOGICIEL,True
+installer teams (cas 6),LOGICIEL,True
+outlook ne synchronise plus (cas 7),LOGICIEL,True
+installer teams (cas 8),LOGICIEL,True
+licence expirée (cas 9),LOGICIEL,True
+licence expirée (cas 10),LOGICIEL,True
+installer teams (cas 11),LOGICIEL,True
+licence expirée (cas 12),LOGICIEL,True
+outlook ne synchronise plus (cas 13),LOGICIEL,True
+outlook ne synchronise plus (cas 14),LOGICIEL,True
+installer teams (cas 15),LOGICIEL,True
+installer teams (cas 16),LOGICIEL,True
+outlook ne synchronise plus (cas 17),LOGICIEL,True
+outlook ne synchronise plus (cas 18),LOGICIEL,True
+installer teams (cas 19),LOGICIEL,True
+installer teams (cas 20),LOGICIEL,True
+installer teams (cas 21),LOGICIEL,True
+licence expirée (cas 22),LOGICIEL,True
+installer teams (cas 23),LOGICIEL,True
+installer teams (cas 24),LOGICIEL,True
+licence expirée (cas 25),LOGICIEL,True
+outlook ne synchronise plus (cas 26),LOGICIEL,True
+installer teams (cas 27),LOGICIEL,True
+licence expirée (cas 28),LOGICIEL,True
+installer teams (cas 29),LOGICIEL,True
+installer teams (cas 30),LOGICIEL,True
+licence expirée (cas 31),LOGICIEL,True
+outlook ne synchronise plus (cas 32),LOGICIEL,True
+licence expirée (cas 33),LOGICIEL,True
+installer teams (cas 34),LOGICIEL,True
+outlook ne synchronise plus (cas 35),LOGICIEL,True
+licence expirée (cas 36),LOGICIEL,True
+licence expirée (cas 37),LOGICIEL,True
+outlook ne synchronise plus (cas 38),LOGICIEL,True
+installer teams (cas 39),LOGICIEL,True
+licence expirée (cas 40),LOGICIEL,True
+licence expirée (cas 41),LOGICIEL,True
+licence expirée (cas 42),LOGICIEL,True
+installer teams (cas 43),LOGICIEL,True
+licence expirée (cas 44),LOGICIEL,True
+outlook ne synchronise plus (cas 45),LOGICIEL,True
+outlook ne synchronise plus (cas 46),LOGICIEL,True
+licence expirée (cas 47),LOGICIEL,True
+licence expirée (cas 48),LOGICIEL,True
+outlook ne synchronise plus (cas 49),LOGICIEL,True
+outlook ne synchronise plus (cas 50),LOGICIEL,True
+licence expirée (cas 51),LOGICIEL,True
+outlook ne synchronise plus (cas 52),LOGICIEL,True
+installer teams (cas 53),LOGICIEL,True
+installer teams (cas 54),LOGICIEL,True
+installer teams (cas 55),LOGICIEL,True
+installer teams (cas 56),LOGICIEL,True
+outlook ne synchronise plus (cas 57),LOGICIEL,True
+installer teams (cas 58),LOGICIEL,True
+licence expirée (cas 59),LOGICIEL,True
+certificat ssl invalide (cas 0),EMAIL,True
+smtp refusé (cas 1),EMAIL,True
+certificat ssl invalide (cas 2),EMAIL,True
+smtp refusé (cas 3),EMAIL,True
+smtp refusé (cas 4),EMAIL,True
+smtp refusé (cas 5),EMAIL,True
+certificat ssl invalide (cas 6),EMAIL,True
+certificat ssl invalide (cas 7),EMAIL,True
+smtp refusé (cas 8),EMAIL,True
+smtp refusé (cas 9),EMAIL,True
+smtp refusé (cas 10),EMAIL,True
+smtp refusé (cas 11),EMAIL,True
+boîte pleine (cas 12),EMAIL,True
+smtp refusé (cas 13),EMAIL,True
+certificat ssl invalide (cas 14),EMAIL,True
+smtp refusé (cas 15),EMAIL,True
+boîte pleine (cas 16),EMAIL,True
+certificat ssl invalide (cas 17),EMAIL,True
+boîte pleine (cas 18),EMAIL,True
+smtp refusé (cas 19),EMAIL,True
+certificat ssl invalide (cas 20),EMAIL,True
+smtp refusé (cas 21),EMAIL,True
+certificat ssl invalide (cas 22),EMAIL,True
+certificat ssl invalide (cas 23),EMAIL,True
+certificat ssl invalide (cas 24),EMAIL,True
+boîte pleine (cas 25),EMAIL,True
+smtp refusé (cas 26),EMAIL,True
+boîte pleine (cas 27),EMAIL,True
+boîte pleine (cas 28),EMAIL,True
+smtp refusé (cas 29),EMAIL,True
+smtp refusé (cas 30),EMAIL,True
+smtp refusé (cas 31),EMAIL,True
+certificat ssl invalide (cas 32),EMAIL,True
+boîte pleine (cas 33),EMAIL,True
+boîte pleine (cas 34),EMAIL,True
+boîte pleine (cas 35),EMAIL,True
+boîte pleine (cas 36),EMAIL,True
+boîte pleine (cas 37),EMAIL,True
+certificat ssl invalide (cas 38),EMAIL,True
+smtp refusé (cas 39),EMAIL,True
+certificat ssl invalide (cas 40),EMAIL,True
+certificat ssl invalide (cas 41),EMAIL,True
+certificat ssl invalide (cas 42),EMAIL,True
+smtp refusé (cas 43),EMAIL,True
+smtp refusé (cas 44),EMAIL,True
+boîte pleine (cas 45),EMAIL,True
+certificat ssl invalide (cas 46),EMAIL,True
+boîte pleine (cas 47),EMAIL,True
+smtp refusé (cas 48),EMAIL,True
+smtp refusé (cas 49),EMAIL,True
+smtp refusé (cas 50),EMAIL,True
+smtp refusé (cas 51),EMAIL,True
+certificat ssl invalide (cas 52),EMAIL,True
+boîte pleine (cas 53),EMAIL,True
+smtp refusé (cas 54),EMAIL,True
+boîte pleine (cas 55),EMAIL,True
+smtp refusé (cas 56),EMAIL,True
+boîte pleine (cas 57),EMAIL,True
+boîte pleine (cas 58),EMAIL,True
+smtp refusé (cas 59),EMAIL,True
