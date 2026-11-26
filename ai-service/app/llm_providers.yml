@@ -1,0 +1,38 @@
+# Registre des fournisseurs LLM.
+# Les valeurs `base_url` / `model` sont surchargées par l'environnement :
+#   - type openai  : LLM_API_BASE, LLM_API_MODEL, LLM_API_TIMEOUT_SECONDS
+#   - type ollama  : OLLAMA_URL, LLM_MODEL, LLM_TIMEOUT_SECONDS
+# La clé du fournisseur openai est lue dans la variable nommée par `api_key_env`.
+
+providers:
+  - name: deepinfra
+    type: openai
+    base_url: https://api.deepinfra.com/v1/openai
+    model: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
+    api_key_env: LLM_API_KEY
+    supports_tools: true
+    supports_json: true
+    supports_stream: true
+    timeout_s: 60
+    priority: 10
+
+  - name: ollama
+    type: ollama
+    base_url: http://localhost:11434
+    model: qwen2.5-coder:1.5b
+    supports_tools: true
+    supports_json: true
+    supports_stream: true
+    timeout_s: 180
+    priority: 50
+
+routing:
+  default: [deepinfra, ollama]
+  tools: [deepinfra, ollama]
+  rewrite: [deepinfra, ollama]
+  rerank: [deepinfra, ollama]
+
+breaker:
+  failure_threshold: 3
+  open_seconds: 30
+  half_open_probes: 1

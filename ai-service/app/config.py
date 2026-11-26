@@ -35,10 +35,13 @@ class Settings:
     llm_model: str = os.getenv("LLM_MODEL", "qwen:latest")
     # Fournisseur de génération : ``auto`` (API si clé, sinon Ollama), ``ollama`` ou ``api``.
     llm_provider: str = os.getenv("LLM_PROVIDER", "auto").strip().lower()
-    # Endpoint compatible OpenAI, gratuit : Groq par défaut, OpenRouter/Mistral possible.
-    llm_api_base: str = os.getenv("LLM_API_BASE", "https://api.groq.com/openai/v1").strip()
+    # Endpoint compatible OpenAI : DeepInfra par défaut, Groq/OpenRouter/Mistral possible.
+    # La clé n'est jamais écrite dans le code : elle vient de l'environnement (.env).
+    llm_api_base: str = os.getenv("LLM_API_BASE", "https://api.deepinfra.com/v1/openai").strip()
     llm_api_key: str = os.getenv("LLM_API_KEY", "").strip()
-    llm_api_model: str = os.getenv("LLM_API_MODEL", "llama-3.1-8b-instant").strip()
+    llm_api_model: str = os.getenv(
+        "LLM_API_MODEL", "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo"
+    ).strip()
     llm_api_timeout_seconds: float = _float("LLM_API_TIMEOUT_SECONDS", 60.0)
     embed_model: str = os.getenv("EMBED_MODEL", "mxbai-embed-large")
     embed_dim: int = _int("EMBED_DIM", 1024)

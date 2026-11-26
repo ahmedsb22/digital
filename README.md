@@ -519,9 +519,14 @@ rôle, exemples `curl`, dépannage) : [`TESTING.md`](TESTING.md).
   modèles diffèrent. Dans ce cas le service IA bascule sur l'embedding `hash:1024`, ne
   retrouve plus les chunks indexés avec `mxbai-embed-large` et renvoie des réponses sans
   source. Avec un Docker Engine exécuté **dans WSL2**, `host.docker.internal` peut pointer
-  vers `172.17.0.1` et refuser la connexion : utiliser l'IP de l'hôte Windows
-  (`ip route | awk '/default/ {print $3}'`) dans `OLLAMA_URL`, ou lancer Ollama dans le
-  même réseau Docker (`--profile ollama`).
+vers `172.17.0.1` et refuser la connexion : utiliser l'IP de l'hôte Windows
+(`ip route | awk '/default/ {print $3}'`) dans `OLLAMA_URL`, ou lancer Ollama dans le
+même réseau Docker (`--profile ollama`).
+
+Sur le poste de validation (26/11/2026), `127.0.0.1:11434` et `localhost:11434` exposent
+deux magasins différents : `127.0.0.1` sert les modèles du démon Windows, `localhost`
+ceux du relais WSL (`qwen:latest`, `mxbai-embed-large`, `qwen2.5-coder:1.5b`). Toujours
+vérifier avec `curl -s http://localhost:11434/api/tags`.
 
 ---
 
@@ -611,27 +616,34 @@ PostgreSQL : une VM ARM « Always Free » (4 cœurs, 24 Go de RAM, 200 Go de dis
 
 ### 11.6 Clés API IA gratuites — déjà branchées
 
-Le service IA accepte désormais un endpoint **compatible OpenAI** en plus d'Ollama
-(`ai-service/app/llm.py`). Aucune clé n'est nécessaire pour le mode actuel ; si une clé
-gratuite est fournie, l'API passe devant, avec **repli automatique sur Ollama** en cas
+Le service IA accepte un endpoint **compatible OpenAI** en plus d'Ollama
+(`ai-service/app/llm.py`). Aucune clé n'est nécessaire : sans clé, tout passe par Ollama.
+Si une clé est fournie, l'API passe devant, avec **repli automatique sur Ollama** en cas
 d'erreur ou de quota atteint.
 
 | Fournisseur | `LLM_API_BASE` | `LLM_API_MODEL` | Gratuité |
 |---|---|---|---|
+| **DeepInfra** (défaut) | `https://api.deepinfra.com/v1/openai` | `meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo` | paiement à l'usage ; **solde requis** pour inférer |
 | **Groq** (le plus rapide) | `https://api.groq.com/openai/v1` | `llama-3.1-8b-instant` | offre gratuite généreuse, pas de carte |
 | **OpenRouter** | `https://openrouter.ai/api/v1` | `meta-llama/llama-3.1-8b-instruct:free` | modèles suffixés `:free` |
 | **Mistral** | `https://api.mistral.ai/v1` | `mistral-small-latest` | niveau gratuit « Experiment » |
 | **Google Gemini** | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.0-flash` | niveau gratuit avec quotas |
 
-Configuration (mode Docker : dans `.env` à la racine ; mode natif : exporter avant
-`scripts/run-local.sh`) :
+Configuration (mode Docker : dans `.env` à la racine ; mode natif : `scripts/run-local.sh`
+charge automatiquement les variables `LLM_*` depuis `.env`) :
 
 ```bash
 LLM_PROVIDER=auto
-LLM_API_KEY=gsk_...
-LLM_API_BASE=https://api.groq.com/openai/v1
-LLM_API_MODEL=llama-3.1-8b-instant
+LLM_API_BASE=https://api.deepinfra.com/v1/openai
+LLM_API_MODEL=meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
+LLM_API_KEY=<votre-clé>       # uniquement dans .env, jamais dans le dépôt
 ```
+
+> **Clé DeepInfra du 26/11/2026** : authentification valide (`GET /models` → 200,
+> 180 modèles), mais inférence refusée en **HTTP 402** (« You need positive balance »).
+> Le code bascule alors sur Ollama ; il suffit de créditer le compte DeepInfra pour que
+> `LLM_API_MODEL` soit réellement utilisé. `GET /api/ai/health` indique le fournisseur
+> **joignable**, pas le droit d'inférer : un solde nul n'y apparaît pas.
 
 `GET /api/ai/health` indique le fournisseur actif (`llm_provider`) : `api:llama-3.1-8b-instant`
 ou `ollama:qwen:latest`. Effet attendu : génération en ~1 s au lieu de 30–60 s sur CPU.
@@ -739,8 +751,58 @@ Le frontend consomme ce flux (`ReadableStream`) et affiche la réponse au fil de
 
 ### 12.6 CI, SBOM et vulnérabilités
 
-- `.github/workflows/ci.yml` : tests Maven, `compileall`, build Vite, `pip-audit`,
-  `npm audit`, SBOM et scan Trivy (SARIF).
+Deux workflows seulement, et ils ont des rôles complémentaires :
+
+| Workflow | Déclencheur | Ce qu'il produit |
+|---|---|---|
+| `.github/workflows/ci.yml` | `push` sur `main`/`master` et `pull_request` | verdict qualité/sécurité, SBOM en artefacts — **aucune image** |
+| `.github/workflows/images.yml` | `push` sur `main` + `workflow_dispatch` | images Docker poussées dans **GitHub Packages (GHCR)** |
+
+#### 12.6.1 `ci.yml` — un job par brique, aucun déploiement
+
+| Job (nom affiché) | Rôle | Sortie |
+|---|---|---|
+| `backend` — Backend (Spring Boot) | `mvn -B verify` sur le reactor multi-modules : compilation, tests JUnit 5 + MockMvc (PostgreSQL réel), packaging des jars | artefact `sbom-maven` (`target/bom.json`, CycloneDX) |
+| `ai-service` — Service IA (FastAPI) | installation des dépendances, `compileall` (syntaxe), `pip-audit --strict` (CVE Python) | — |
+| `frontend` — Frontend (React/Vite) | `npm ci`, `npm audit --omit=dev`, `npm run build`, `npm sbom` | artefact `sbom-frontend` |
+| `security` — Scan de vulnérabilités (Trivy) | scan du système de fichiers + secrets (CRITICAL/HIGH, `ignore-unfixed`), export SARIF | onglet **Security → Code scanning** |
+| `manifests` — Manifestes Kubernetes et ArgoCD | `kubeconform -strict` sur `deploy/` puis validation du rendu `kubectl kustomize deploy/k8s` | — |
+
+Les jobs sont indépendants : un échec sur le frontend n'empêche pas le backend de
+tourner, ce qui donne le verdict complet en un seul passage. Les SBOM servent à
+tracer les dépendances (fournisseur, version, licence) ; Trivy couvre les CVE
+applicatives, `npm audit` / `pip-audit` couvrent les écosystèmes Node et Python.
+
+#### 12.6.2 `images.yml` — qui publie quoi dans GitHub Packages
+
+`permissions` : `contents: read` + `packages: write`. L'image est toujours nommée
+`ghcr.io/${{ github.repository }}/<service>`, soit **`ghcr.io/ahmedsb22/digital/<service>`**,
+avec deux tags : `1.0.0` (mutable, réécrit à chaque push sur `main`, utilisé par
+`deploy/k8s/*.yaml`) et `${{ github.sha }}` (immuable, pour la traçabilité et les retours arrière).
+
+| Job | Package publié | Rôle du service dans la stack |
+|---|---|---|
+| `java` (matrice ×5) | `api-gateway` | point d'entrée unique (Spring Cloud Gateway), routage vers les services, validation du JWT |
+| `java` | `auth-service` | comptes, émission des JWT, rôles (`COLLABORATOR`/`AGENT`/`ADMIN`) |
+| `java` | `ticket-service` | cycle de vie des tickets (CRUD, statuts, affectation) |
+| `java` | `knowledge-base-service` | articles de la base de connaissances + embeddings pgvector pour le RAG |
+| `java` | `notification-service` | consommation Kafka, notifications issues des événements tickets |
+| `frontend` | `frontend` | build Vite servi par nginx, proxy `/api` vers la gateway |
+| `ai` | `ai-service` | FastAPI : récupération pgvector, appel LLM, streaming SSE, évaluation |
+
+Chaque job Java exécute `mvn -pl services/<service> -am -DskipTests package` (l'image
+réutilise le jar construit), puis `docker/build-push-action` avec
+`docker/java-runtime.Dockerfile` (`JAR_FILE` en build-arg). Frontend et IA utilisent
+respectivement `docker/frontend.Dockerfile` et `docker/ai-service.Dockerfile`.
+Les tests ne sont pas rejoués ici : c'est le rôle de `ci.yml`, ce qui évite de payer
+deux fois la même suite sur le même commit.
+
+C'est pourquoi la colonne **Packages** apparaît à droite de la page du dépôt : ce sont
+les images conteneur rattachées au dépôt, publiques comme lui, consommées par
+Kubernetes/ArgoCD. Un package se supprime depuis sa page (`Package settings → Delete
+package`) ou via l'API `DELETE /user/packages/container/<nom>` ; supprimer le package
+casse le déploiement qui référence encore `:1.0.0`.
+
 - SBOM local : `mvn org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom`
   → `target/bom.json` (CycloneDX 1.6).
 - Audits locaux : `npm audit --omit=dev` (0 vulnérabilité),
