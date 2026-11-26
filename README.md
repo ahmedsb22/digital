@@ -862,3 +862,24 @@ docker image prune -af
 Le profil `observability` ajoute ~500 Mo (Prometheus, Grafana, Zipkin) : ne l'activer
 que si nécessaire. La variante `docker-compose.prebuilt.yml` évite les images de build
 Maven et réduit fortement l'espace utilisé.
+
+## 15. Build Docker prudent (WSL qui se ferme)
+
+Un `docker compose ... up -d --build` lance les builds en parallèle et peut tuer
+WSL par épuisement de RAM/disque (5 images Java + IA + Kafka + PostgreSQL).
+
+```bash
+# 1. Arrêter la stack locale native pour libérer la RAM
+bash scripts/stop-local.sh
+
+# 2. Libérer le disque (minimum ~8 Go libres)
+docker builder prune -af
+docker image prune -af
+docker system df
+
+# 3. Construire un service à la fois, avec les jars déjà compilés
+bash scripts/docker-build-safe.sh
+```
+
+Le script vérifie l'espace libre, impose `COMPOSE_PARALLEL_LIMIT=1`, réutilise
+`docker-compose.prebuilt.yml` et construit les services séquentiellement.

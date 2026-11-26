@@ -1,5 +1,13 @@
 **/node_modules
 **/dist
+**/target
+**/*.dump
+config.json
+infra
+data-platform
+docs
+pfe.md
+wiw.md
 .venv
 .pgdata
 .run
