@@ -75,7 +75,7 @@ Légende : ✅ présent et testé au moins une fois · ⚠️ partiel ou non vé
 | BF-02 | Connexion et émission d'un JWT | ✅ | `POST /api/auth/login`, TTL 24 h |
 | BF-03 | Consultation du profil courant | ✅ | `GET /api/auth/me` |
 | BF-04 | Modification du profil (nom, département) | ✅ | `PATCH /api/auth/me` — vérifié le 26/11 (200) |
-| BF-05 | Mot de passe oublié / réinitialisation par e-mail | ⚠️ | Jeton à usage unique (SHA-256, 30 min) + endpoints testés (202/204/400) ; transport SMTP à configurer, jeton exposé seulement en mode démo |
+| BF-05 | Mot de passe oublié / réinitialisation par e-mail | ✅ | Jeton à usage unique (SHA-256, 30 min), endpoints testés (202/204/400) et envoi SMTP vérifié avec un serveur local (lien reçu, confirmation 204) |
 | BF-06 | Déconnexion | ⚠️ | Suppression du jeton côté client uniquement (JWT stateless, pas de liste de révocation) |
 | BF-07 | Administration : liste des utilisateurs | ✅ | `GET /api/admin/users` (ADMIN) |
 | BF-08 | Administration : changement de rôle | ✅ | `PATCH /api/admin/users/{id}/role` |
@@ -95,7 +95,7 @@ Légende : ✅ présent et testé au moins une fois · ⚠️ partiel ou non vé
 | BF-17 | Faire évoluer statut et priorité | ✅ | `PATCH /api/tickets/{id}/status`, `/priority` |
 | BF-18 | Commenter un ticket | ✅ | `POST /api/tickets/{id}/comments` |
 | BF-19 | Tableau de bord et statistiques | ✅ | `GET /api/tickets/stats` |
-| BF-20 | Pièces jointes | ⚠️ | Colonne `attachment_urls` + stockage KB ; upload côté ticket non exposé |
+| BF-20 | Pièces jointes | ✅ | Upload/liste/téléchargement/suppression par ticket, contrôle d'accès, 10 Mo max, types autorisés — testés (201/200/204) |
 | BF-21 | Pagination | ⚠️ | Partielle selon les endpoints |
 | BF-22 | Export CSV/PDF | ❌ | Non implémenté |
 | BF-23 | SLA / échéances / escalade | ❌ | Non implémenté |
@@ -158,7 +158,7 @@ Légende : ✅ présent et testé au moins une fois · ⚠️ partiel ou non vé
 | BNF-18 | Sauvegarde / restauration | ⚠️ | `scripts/backup_db.sh` + `restore_db.sh` testés (dump des 5 bases, restauration d'`ai_db`, 5 documents) ; cron à activer |
 | BNF-19 | Sécurité des dépendances | ✅ | Trivy (images) + SBOM CycloneDX + audits |
 | BNF-20 | Qualité statique du code | ⚠️ | `sonar-project.properties` + job CI SonarCloud ajoutés ; non exécutés faute de token/serveur |
-| BNF-21 | Protection des données (RGPD) | ❌ | Pas de purge, pas de consentement, données de démonstration |
+| BNF-21 | Protection des données (RGPD) | ⚠️ | `scripts/rgpd_purge.py` (jetons, tickets anciens anonymisés, conversations) testé en simulation ; consentement/bannissement non traités |
 | BNF-22 | Documentation | ✅ | `README.md`, `AUDIT.md`, `TESTING.md`, cette fiche |
 | BNF-23 | Portabilité / coût | ✅ | 100 % open source ; tourne en local (LLM local limité par la RAM) |
 
@@ -241,6 +241,10 @@ Lors de la correction, le disque `C:` était plein (476 Go utilisés / 0 octet l
 | Feedback (`/api/ai/feedback`) | 201 |
 | Audit (`audit_log`) | lignes présentes |
 | Sauvegarde + restauration `ai_db` | 5 documents restaurés |
+| Pièces jointes ticket (upload/téléchargement/suppression) | 201 / contenu identique / 204 |
+| Reset par e-mail (SMTP local) | lien reçu, confirmation 204, login 200 |
+| Groq (`openai/gpt-oss-120b`) | réponse réelle en 6,7 s |
+| Purge RGPD | simulation exit 0 |
 
 ## 9. Procédure de démonstration
 
@@ -277,6 +281,6 @@ argocd app create -f deploy/argocd/application.yaml   # ou kubectl apply -f
 
 **Le projet est correct** : architecture claire, sécurité par rôles, tests, CI, conteneurisation, observabilité, et désormais messagerie Kafka, manifestes Kubernetes et GitOps ArgoCD.
 
-**Il est complet pour son propre périmètre**, mais **pas au regard du PFE de référence** : l'édition de profil, l'audit et le flux de reset sont désormais implémentés et testés ; restent les pièces jointes de ticket, le transport SMTP, Ansible et l'exécution de SonarQube. Kafka est prouvé par test embarqué ; K8s et ArgoCD restent non déployés faute de cluster sur la machine de rédaction.
+**Il est complet pour son propre périmètre**, mais **pas au regard du PFE de référence** : l'édition de profil, l'audit et le flux de reset sont désormais implémentés et testés ; les pièces jointes et le transport SMTP sont désormais opérationnels ; restent Ansible, l'exécution de SonarQube (token/serveur absents) et une internationalisation complète. Kafka est prouvé par test embarqué ; K8s et ArgoCD restent non déployés faute de cluster sur la machine de rédaction.
 
 La comparaison la plus juste pour le jury : *même niveau d'ingénierie, domaine différent, stack plus moderne (React/PostgreSQL-pgvector/Kafka), avec des manques fonctionnels identifiés et assumés.*

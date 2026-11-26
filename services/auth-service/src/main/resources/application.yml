@@ -18,6 +18,16 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+  # SMTP optionnel : sans MAIL_HOST, le reset reste fonctionnel mais aucun
+  # e-mail n'est envoyé (avertissement dans les logs).
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:false}
   flyway:
     enabled: true
     baseline-on-migrate: true
@@ -32,8 +42,10 @@ app:
     enabled: ${APP_SEED_ENABLED:true}
   reset:
     # Démonstration locale uniquement : renvoie le jeton dans la réponse HTTP.
-    # En production, le jeton doit être envoyé par e-mail et jamais exposé.
+    # En production, le jeton est envoyé par e-mail et jamais exposé.
     expose-token: ${PASSWORD_RESET_EXPOSE_TOKEN:false}
+    url-base: ${PASSWORD_RESET_URL_BASE:http://localhost:3000/#/reset}
+    from: ${MAIL_FROM:no-reply@smartdesk.io}
 
 management:
   endpoints:

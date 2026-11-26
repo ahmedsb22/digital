@@ -5,6 +5,19 @@
 # La clé du fournisseur openai est lue dans la variable nommée par `api_key_env`.
 
 providers:
+  - name: groq
+    type: openai
+    base_url: https://api.groq.com/openai/v1
+    model: openai/gpt-oss-120b
+    api_key_env: GROQ_API_KEY
+    base_url_env: GROQ_API_BASE
+    model_env: GROQ_MODEL
+    supports_tools: true
+    supports_json: true
+    supports_stream: true
+    timeout_s: 60
+    priority: 5
+
   - name: deepinfra
     type: openai
     base_url: https://api.deepinfra.com/v1/openai
@@ -14,7 +27,7 @@ providers:
     supports_json: true
     supports_stream: true
     timeout_s: 60
-    priority: 10
+    priority: 20
 
   - name: ollama
     type: ollama
@@ -27,10 +40,10 @@ providers:
     priority: 50
 
 routing:
-  default: [deepinfra, ollama]
-  tools: [deepinfra, ollama]
-  rewrite: [deepinfra, ollama]
-  rerank: [deepinfra, ollama]
+  default: [groq, deepinfra, ollama]
+  tools: [groq, deepinfra, ollama]
+  rewrite: [groq, deepinfra, ollama]
+  rerank: [groq, deepinfra, ollama]
 
 breaker:
   failure_threshold: 3

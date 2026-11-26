@@ -2,12 +2,18 @@ package com.smartdesk.ticket.api;
 
 import com.smartdesk.common.security.Role;
 import com.smartdesk.common.web.SecurityHeaders;
+import com.smartdesk.ticket.service.TicketAttachmentService;
 import com.smartdesk.ticket.domain.TicketPriority;
 import com.smartdesk.ticket.domain.TicketStatus;
 import com.smartdesk.ticket.service.Actor;
 import com.smartdesk.ticket.service.TicketService;
 import jakarta.validation.Valid;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -17,9 +23,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -29,9 +38,12 @@ import java.util.UUID;
 public class TicketController {
 
     private final TicketService ticketService;
+    private final TicketAttachmentService attachments;
 
-    public TicketController(TicketService ticketService) {
+    public TicketController(TicketService ticketService,
+                            TicketAttachmentService attachments) {
         this.ticketService = ticketService;
+        this.attachments = attachments;
     }
 
     @PostMapping
@@ -125,6 +137,62 @@ public class TicketController {
                               @RequestHeader(SecurityHeaders.USER_ROLE) Role role) {
         ticketService.deleteComment(ticketId, commentId,
                 new Actor(userId, email, name, role));
+    }
+
+    @PostMapping("/{id}/attachments")
+    @ResponseStatus(HttpStatus.CREATED)
+    public AttachmentResponse uploadAttachment(@PathVariable UUID id,
+                                               @RequestPart("file") MultipartFile file,
+                                               @RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                                               @RequestHeader(SecurityHeaders.USER_EMAIL) String email,
+                                               @RequestHeader(SecurityHeaders.USER_NAME) String name,
+                                               @RequestHeader(SecurityHeaders.USER_ROLE) Role role) {
+        return attachments.upload(id, file, new Actor(userId, email, name, role));
+    }
+
+    @GetMapping("/{id}/attachments")
+    public List<AttachmentResponse> listAttachments(@PathVariable UUID id,
+                                                    @RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                                                    @RequestHeader(SecurityHeaders.USER_EMAIL) String email,
+                                                    @RequestHeader(SecurityHeaders.USER_NAME) String name,
+                                                    @RequestHeader(SecurityHeaders.USER_ROLE) Role role) {
+        return attachments.list(id, new Actor(userId, email, name, role));
+    }
+
+    @GetMapping("/{id}/attachments/{attachmentId}")
+    public ResponseEntity<Resource> downloadAttachment(@PathVariable UUID id,
+                                                       @PathVariable UUID attachmentId,
+                                                       @RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                                                       @RequestHeader(SecurityHeaders.USER_EMAIL) String email,
+                                                       @RequestHeader(SecurityHeaders.USER_NAME) String name,
+                                                       @RequestHeader(SecurityHeaders.USER_ROLE) Role role) {
+        TicketAttachmentService.Downloaded file = attachments.download(
+                id, attachmentId, new Actor(userId, email, name, role));
+        MediaType type;
+        try {
+            type = MediaType.parseMediaType(file.metadata().contentType());
+        } catch (Exception ignored) {
+            type = MediaType.APPLICATION_OCTET_STREAM;
+        }
+        String disposition = ContentDisposition.attachment()
+                .filename(file.metadata().filename(), StandardCharsets.UTF_8)
+                .build().toString();
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition)
+                .contentType(type)
+                .contentLength(file.metadata().size())
+                .body(file.resource());
+    }
+
+    @DeleteMapping("/{id}/attachments/{attachmentId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteAttachment(@PathVariable UUID id,
+                                 @PathVariable UUID attachmentId,
+                                 @RequestHeader(SecurityHeaders.USER_ID) UUID userId,
+                                 @RequestHeader(SecurityHeaders.USER_EMAIL) String email,
+                                 @RequestHeader(SecurityHeaders.USER_NAME) String name,
+                                 @RequestHeader(SecurityHeaders.USER_ROLE) Role role) {
+        attachments.delete(id, attachmentId, new Actor(userId, email, name, role));
     }
 
     @DeleteMapping("/{id}")

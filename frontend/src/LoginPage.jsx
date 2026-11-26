@@ -115,6 +115,14 @@ export default function LoginPage({ onAuthenticated }) {
           </button>
         </form>
 
+        {mode === 'login' && (
+          <div className="auth-switch">
+            <button type="button" onClick={() => { window.location.hash = '#/reset' }}>
+              Mot de passe oublié ?
+            </button>
+          </div>
+        )}
+
         <div className="auth-switch">
           {mode === 'login' ? 'Pas encore de compte ?' : 'Vous avez déjà un compte ?'}{' '}
           <button type="button" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError('') }}>

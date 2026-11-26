@@ -59,3 +59,18 @@ bash scripts/restore_db.sh .run/backups/ai_db-<horodatage>.dump ai_db_restore
 - **Pièces jointes de ticket** : schéma présent, upload non exposé.
 - DeepEval n'a pas été rejoué sur cette baseline ; les 15/15 précédents restent la
   référence, mais ne couvrent pas les changements du 26/11.
+
+## 6. Compléments du 26/11/2026 (soir)
+
+| Vérification | Résultat |
+|---|---|
+| Groq `openai/gpt-oss-120b` via la passerelle | réponse réelle, provider `groq` |
+| Pièces jointes : upload / download / delete | 201 / octets identiques / 204 |
+| Reset SMTP (serveur local aiosmtpd) | e-mail reçu, jeton extrait, 204, login 200 |
+| Purge RGPD (simulation) | exit 0, 0 élément à purger |
+| Build frontend avec page `#/reset` | exit 0 |
+| Tests passerelle | à rejouer après le changement de fournisseur |
+
+Limites persistantes : SonarQube non exécuté (aucun serveur/token), i18n
+complète non réalisée, déploiement K8s/ArgoCD/Terraform impossible sans les
+binaires correspondants.

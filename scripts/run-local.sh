@@ -21,11 +21,12 @@ if [ -f .env ]; then
   while IFS='=' read -r key value; do
     case "$key" in
       LLM_PROVIDER|LLM_API_BASE|LLM_API_MODEL|LLM_API_KEY|LLM_API_TIMEOUT_SECONDS| \
+      GROQ_API_KEY|GROQ_API_BASE|GROQ_MODEL| \
       LLM_MODEL|AGENT_MODEL|REWRITE_MODEL|RERANK_MODEL|EMBED_MODEL|EMBED_DIM)
         export "$key=$value"
         ;;
     esac
-  done < <(tr -d '\r' < .env | grep -E '^(LLM_|AGENT_MODEL|REWRITE_MODEL|RERANK_MODEL|EMBED_)' || true)
+  done < <(tr -d '\r' < .env | grep -E '^(LLM_|GROQ_|AGENT_MODEL|REWRITE_MODEL|RERANK_MODEL|EMBED_)' || true)
 fi
 
 export JWT_SECRET="${JWT_SECRET:-dev-secret-key-change-me-in-production-0123456789abcdef}"

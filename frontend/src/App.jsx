@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, clearSession, getStoredUser, getToken, storeUser } from './api.js'
 import LoginPage from './LoginPage.jsx'
+import ResetPasswordPage from './ResetPasswordPage.jsx'
 import NotificationsBell from './NotificationsBell.jsx'
 import Toaster from './Toaster.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
@@ -52,13 +53,17 @@ function currentRoute() {
 export default function App() {
   const [user, setUser] = useState(getStoredUser())
   const [route, setRoute] = useState(currentRoute())
+  const [resetMode, setResetMode] = useState(window.location.hash.startsWith('#/reset'))
   const [ticketFocus, setTicketFocus] = useState(null)
   const [ticketPrefill, setTicketPrefill] = useState(null)
   const [checking, setChecking] = useState(Boolean(getToken()))
   const [profileOpen, setProfileOpen] = useState(false)
 
   useEffect(() => {
-    function onHashChange() { setRoute(currentRoute()) }
+    function onHashChange() {
+      setRoute(currentRoute())
+      setResetMode(window.location.hash.startsWith('#/reset'))
+    }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
@@ -99,6 +104,10 @@ export default function App() {
     window.location.hash = ''
   }
 
+  if (resetMode) {
+    return <ResetPasswordPage onDone={() => { window.location.hash = ''; setResetMode(false) }} />
+  }
+
   if (checking) return <div className="loading-screen">Chargement de votre espace…</div>
   if (!user) {
     return (
@@ -114,6 +123,7 @@ export default function App() {
 
   return (
     <div className="shell">
+      <a href="#main-content" className="skip-link">Aller au contenu principal</a>
       <Toaster />
       <aside className="sidebar">
         <div className="brand-mark">
@@ -152,7 +162,7 @@ export default function App() {
         </div>
       </aside>
 
-      <main className="main">
+      <main className="main" id="main-content">
         <header className="topbar">
           <div>
             <h1>{meta.title}</h1>

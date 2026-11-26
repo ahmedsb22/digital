@@ -809,3 +809,18 @@ casse le déploiement qui référence encore `:1.0.0`.
   `.venv/Scripts/python.exe -m pip_audit -r ai-service/requirements.txt`.
 
 Le détail des statuts, mesures et limites est dans [AUDIT.md](AUDIT.md).
+
+## 13. Groq, pièces jointes, e-mail et RGPD (26/11/2026)
+
+- Fournisseur LLM prioritaire : **Groq** (`openai/gpt-oss-120b`), configuré par
+  `GROQ_API_KEY`, `GROQ_API_BASE` et `GROQ_MODEL` ; repli DeepInfra puis Ollama.
+- Pièces jointes : `POST /api/tickets/{id}/attachments` (multipart `file`),
+  `GET .../attachments`, `GET .../attachments/{attachmentId}`,
+  `DELETE .../attachments/{attachmentId}`. 10 Mo maximum, types contrôlés,
+  accès limité au propriétaire et au support. En Docker, volume `attachments-data`.
+- Reset par e-mail : renseigner `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`,
+  `MAIL_PASSWORD`, `MAIL_FROM` et `PASSWORD_RESET_URL_BASE`. Sans `MAIL_HOST`,
+  le jeton est créé mais aucun e-mail n'est envoyé.
+- Page publique : `http://localhost:3000/#/reset?token=...`.
+- RGPD : `python scripts/rgpd_purge.py` (simulation) puis `--apply`.
+- Accessibilité : lien d'évitement, `lang="fr"`, libellés ARIA sur les actions.

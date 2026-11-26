@@ -504,9 +504,19 @@ def _build_provider(entry: dict[str, Any], use_env: bool) -> Provider | None:
     priority = int(entry.get("priority", 100))
 
     if use_env and provider_type == "openai":
-        base_url = os.getenv("LLM_API_BASE", base_url).rstrip("/")
-        model = os.getenv("LLM_API_MODEL", model).strip()
-        timeout = float(os.getenv("LLM_API_TIMEOUT_SECONDS", timeout))
+        # Les variables LLM_API_* restent réservées au fournisseur historique
+        # (deepinfra) pour ne pas écraser Groq ou un autre endpoint OpenAI.
+        legacy = bool(entry.get("legacy_env", name == "deepinfra"))
+        if legacy:
+            base_url = os.getenv("LLM_API_BASE", base_url).rstrip("/")
+            model = os.getenv("LLM_API_MODEL", model).strip()
+            timeout = float(os.getenv("LLM_API_TIMEOUT_SECONDS", timeout))
+        if entry.get("base_url_env"):
+            base_url = os.getenv(entry["base_url_env"], base_url).rstrip("/")
+        if entry.get("model_env"):
+            model = os.getenv(entry["model_env"], model).strip()
+        if entry.get("timeout_env"):
+            timeout = float(os.getenv(entry["timeout_env"], timeout))
     if use_env and provider_type == "ollama":
         base_url = os.getenv("OLLAMA_URL", base_url).rstrip("/")
         model = os.getenv("LLM_MODEL", model).strip()

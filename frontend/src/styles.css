@@ -346,3 +346,18 @@ tbody tr:last-child td { border-bottom: 0; }
   background: #f1f5f9;
   transform: scale(1.1);
 }
+
+/* Accessibilité : lien d'évitement visible au clavier uniquement. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: #4f46e5;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}

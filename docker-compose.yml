@@ -135,6 +135,15 @@ services:
       <<: *java-env
       SERVER_PORT: "8081"
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/auth_db
+      # SMTP optionnel : laisser MAIL_HOST vide désactive l'envoi sans casser le service.
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-true}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-true}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@smartdesk.io}
+      PASSWORD_RESET_URL_BASE: ${PASSWORD_RESET_URL_BASE:-http://localhost:3000/#/reset}
       APP_SEED_ENABLED: "true"
     ports:
       - "8081:8081"
@@ -159,6 +168,9 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ticket_db
       AI_SERVICE_URL: http://ai-assistant-service:8000
       NOTIFICATION_SERVICE_URL: http://notification-service:8084
+      ATTACHMENTS_DIR: /data/attachments
+    volumes:
+      - attachments-data:/data/attachments
     ports:
       - "8082:8082"
     depends_on:
@@ -245,6 +257,9 @@ services:
       LLM_API_BASE: ${LLM_API_BASE:-https://api.deepinfra.com/v1/openai}
       LLM_API_MODEL: ${LLM_API_MODEL:-meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo}
       LLM_API_KEY: ${LLM_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_API_BASE: ${GROQ_API_BASE:-https://api.groq.com/openai/v1}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
       EMBED_MODEL: mxbai-embed-large
       EMBED_DIM: "1024"
       LLM_TIMEOUT_SECONDS: "180"
@@ -362,6 +377,7 @@ services:
         condition: service_healthy
 
 volumes:
+  attachments-data:
   pgdata:
   ollama:
   kb-storage:

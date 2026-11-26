@@ -34,16 +34,19 @@ public class PasswordResetService {
     private final UserRepository users;
     private final PasswordResetTokenRepository tokens;
     private final PasswordEncoder passwordEncoder;
+    private final PasswordResetNotifier notifier;
 
     @Value("${app.reset.expose-token:false}")
     private boolean exposeToken;
 
     public PasswordResetService(UserRepository users,
                                 PasswordResetTokenRepository tokens,
-                                PasswordEncoder passwordEncoder) {
+                                PasswordEncoder passwordEncoder,
+                                PasswordResetNotifier notifier) {
         this.users = users;
         this.tokens = tokens;
         this.passwordEncoder = passwordEncoder;
+        this.notifier = notifier;
     }
 
     @Transactional
@@ -71,11 +74,12 @@ public class PasswordResetService {
         entity.setCreatedAt(Instant.now());
         tokens.save(entity);
 
-        // En production, ce lien doit être envoyé par e-mail (SMTP) et jamais journalisé.
+        boolean sent = notifier.send(email, rawToken);
+        if (!sent) {
+            log.warn("Jeton de réinitialisation généré pour {} mais non envoyé (SMTP absent)", email);
+        }
         if (exposeToken) {
             log.warn("Mode démonstration : jeton de reset pour {} = {}", email, rawToken);
-        } else {
-            log.info("Jeton de réinitialisation généré pour {}", email);
         }
         return new PasswordResetResponse(
                 "Si un compte existe, un lien a été envoyé.",
