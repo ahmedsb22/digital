@@ -23,6 +23,7 @@ class Source(BaseModel):
 
 
 class SearchResponse(BaseModel):
+    request_id: str | None = None
     query: str
     provider: str
     latency_ms: int
@@ -40,6 +41,7 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    request_id: str | None = None
     session_id: str
     answer: str
     sources: list[Source]
@@ -66,6 +68,7 @@ class SuggestRequest(BaseModel):
 
 
 class SuggestResponse(BaseModel):
+    request_id: str | None = None
     suggestion: str
     sources: list[Source]
     provider: str

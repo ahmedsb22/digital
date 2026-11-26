@@ -149,6 +149,8 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=0, help="limiter le nombre de questions")
     parser.add_argument("--json", default=os.path.join(".run", "deepeval.json"))
     parser.add_argument("--min-citations", type=float, default=1.0)
+    parser.add_argument("--fail-under", type=float, default=0.85,
+                        help="Score moyen minimum (0-1). Échec si sous le seuil.")
     parser.add_argument("--min-keywords", type=float, default=0.8)
     args = parser.parse_args()
 
@@ -253,3 +255,11 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+    # T09 : vérification du seuil
+    if hasattr(args, "fail_under") and args.fail_under is not None:
+        avg_score = results.get("avg_score", 0) if isinstance(results, dict) else 0
+        if avg_score < args.fail_under:
+            print(f"❌ ÉCHEC : score {avg_score:.3f} < seuil {args.fail_under}")
+            sys.exit(1)
+        print(f"✅ SUCCÈS : score {avg_score:.3f} >= seuil {args.fail_under}")

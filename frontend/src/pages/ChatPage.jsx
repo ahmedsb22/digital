@@ -112,6 +112,7 @@ export default function ChatPage({ user, onNavigate }) {
               latency: payload.latency_ms,
               usedLlm: payload.used_llm,
               at: new Date().toISOString(),
+        requestId: payload.request_id,
             },
           })
           loadSessions()
@@ -213,7 +214,28 @@ export default function ChatPage({ user, onNavigate }) {
                 {message.meta && (
                   <div className="meta">
                     {message.meta.usedLlm ? 'Réponse générée à partir des sources' : 'Extrait de la base de connaissances'}
-                    {' · '}{message.meta.latency} ms · {timeAgo(message.meta.at)}
+                    {' · '}{message.meta.latency} ms
+                    {message.meta.provider && <> · <span className="provider-badge">{message.meta.provider}</span></>}
+                    {message.requestId && (
+                      <span className="feedback-buttons">
+                        <button
+                          className="icon-btn feedback-btn"
+                          title="Réponse utile"
+                          onClick={() => api('/ai/feedback', {
+                            method: 'POST',
+                            body: JSON.stringify({ request_id: message.requestId, rating: 1, user_id: user.id }),
+                          })}
+                        >👍</button>
+                        <button
+                          className="icon-btn feedback-btn"
+                          title="Réponse non utile"
+                          onClick={() => api('/ai/feedback', {
+                            method: 'POST',
+                            body: JSON.stringify({ request_id: message.requestId, rating: -1, user_id: user.id }),
+                          })}
+                        >👎</button>
+                      </span>
+                    )}
                   </div>
                 )}
               </div>

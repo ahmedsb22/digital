@@ -46,6 +46,11 @@ app:
     enabled: ${APP_KB_SEED_ENABLED:true}
 
 management:
+  health:
+    # Redis n'est requis que si CACHE_TYPE=redis : ne pas déclarer le service
+    # indisponible quand le cache mémoire est utilisé.
+    redis:
+      enabled: ${REDIS_HEALTH_ENABLED:false}
   endpoints:
     web:
       exposure:

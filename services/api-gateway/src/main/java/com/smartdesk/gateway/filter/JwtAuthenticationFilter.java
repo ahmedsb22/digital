@@ -28,6 +28,7 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
     private static final List<String> PUBLIC_PATHS = List.of(
             "/api/auth/login",
             "/api/auth/register",
+            "/api/auth/password-reset/",
             "/actuator/health"
     );
 
@@ -40,6 +41,10 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         String path = exchange.getRequest().getURI().getPath();
+        // T22 : les routes internes ne sont jamais exposées par la passerelle.
+        if (path.startsWith("/api/auth/internal/")) {
+            return unauthorized(exchange, "Route interne bloquée");
+        }
         if (exchange.getRequest().getMethod() == HttpMethod.OPTIONS || isPublic(path)) {
             return chain.filter(exchange);
         }

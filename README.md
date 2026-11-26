@@ -193,7 +193,7 @@ Premier démarrage : images + `qwen` (~2,3 Go) + `mxbai-embed-large` (~0,7 Go) +
 ollama pull qwen:latest
 ollama pull mxbai-embed-large
 ollama pull qwen2.5-coder:1.5b   # agent (function calling)
-docker compose up -d --build
+docker compose --profile core up -d --build
 ```
 
 | URL | Description |

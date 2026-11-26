@@ -1,0 +1,32 @@
+name: Évaluation LLM (DeepEval)
+on:
+  push:
+    branches: [main, master]
+    paths: ['ai-service/app/prompts/**', 'ai-service/app/llm_gateway.py', 'scripts/eval_deepeval.py', 'scripts/corpus_100.json']
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *'
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Installer les dépendances
+        run: pip install -r ai-service/requirements.txt deepeval pytest
+      - name: Démarrer les dépendances
+        run: docker compose --profile core up -d --wait && sleep 10
+      - name: Indexer le corpus
+        run: python3 scripts/index_corpus.py --corpus scripts/corpus_100.json
+      - name: Évaluer avec seuil bloquant
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_PROVIDER: auto
+        run: python3 scripts/eval_deepeval.py --no-judge --fail-under 0.85
+      - name: Arrêter les services
+        if: always()
+        run: docker compose down

@@ -39,6 +39,8 @@ data/kb/*
 *.log
 
 # --- Divers ---
+config.json
+*.bak.*
 .DS_Store
 Thumbs.db
 .idea/

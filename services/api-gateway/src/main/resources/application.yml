@@ -34,7 +34,7 @@ spring:
       globalcors:
         cors-configurations:
           '[/**]':
-            allowed-origins: "*"
+            allowed-origins: ${CORS_ORIGINS:-http://localhost:3000}
             allowed-methods: "*"
             allowed-headers: "*"
             exposed-headers: "*"

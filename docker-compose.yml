@@ -26,6 +26,7 @@ x-java-service: &java-service
 
 services:
   postgres:
+    profiles: ["core"]
     image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
@@ -46,6 +47,7 @@ services:
   # Broker KRaft mono-nœud : aucun ZooKeeper, adapté à une démonstration et à un
   # cluster Kubernetes de test (voir deploy/k8s/kafka.yaml pour l'équivalent).
   kafka:
+    profiles: ["core"]
     # Image officielle Apache Kafka (KRaft). Bitnami n'expose plus ses images
     # gratuites sur Docker Hub depuis mi-2025 : ne pas revenir à bitnami/kafka.
     image: apache/kafka:3.9.1
@@ -77,6 +79,7 @@ services:
       start_period: 20s
 
   kafka-init:
+    profiles: ["core"]
     image: apache/kafka:3.9.1
     depends_on:
       kafka:
@@ -121,6 +124,7 @@ services:
         echo 'Modèles prêts.'
 
   auth-service:
+    profiles: ["core"]
     <<: *java-service
     build:
       context: .
@@ -142,6 +146,7 @@ services:
       retries: 10
 
   ticket-service:
+    profiles: ["core"]
     <<: *java-service
     build:
       context: .
@@ -169,6 +174,7 @@ services:
       retries: 10
 
   knowledge-base-service:
+    profiles: ["core"]
     <<: *java-service
     build:
       context: .
@@ -202,6 +208,7 @@ services:
       retries: 10
 
   notification-service:
+    profiles: ["core"]
     <<: *java-service
     build:
       context: .
@@ -222,6 +229,7 @@ services:
       retries: 10
 
   ai-assistant-service:
+    profiles: ["core"]
     build:
       context: .
       dockerfile: docker/ai-service.Dockerfile
@@ -257,6 +265,7 @@ services:
         condition: service_healthy
 
   api-gateway:
+    profiles: ["core"]
     <<: *java-service
     build:
       context: .
@@ -341,6 +350,7 @@ services:
       retries: 5
 
   frontend:
+    profiles: ["core"]
     build:
       context: .
       dockerfile: docker/frontend.Dockerfile

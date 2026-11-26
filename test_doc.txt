@@ -1,1 +1,0 @@
-Pour redémarrer le serveur, utiliser la commande systemctl restart.

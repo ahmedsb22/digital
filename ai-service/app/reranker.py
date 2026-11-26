@@ -8,17 +8,15 @@ Deux étages, du plus fiable au plus simple :
 """
 from __future__ import annotations
 
-import json
 import logging
 import math
 import re
 from collections import Counter
 from typing import Any
 
-import httpx
-
 from .config import settings
 from .embeddings import tokenize
+from .llm import llm
 
 log = logging.getLogger(__name__)
 
@@ -105,29 +103,14 @@ def hybrid_rerank(query: str, hits: list[dict[str, Any]], top_k: int) -> list[di
     return ranked[:top_k]
 
 
-def _load_ranking(content: str) -> list[int]:
-    content = content.strip()
-    if content.startswith("```"):
-        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE)
-    start, end = content.find("{"), content.rfind("}")
-    if start == -1 or end == -1:
-        raise ValueError(f"réponse non JSON : {content[:120]}")
-    data = json.loads(content[start:end + 1])
-    ranking = data.get("ranking")
-    if not isinstance(ranking, list) or not ranking:
-        raise ValueError("classement absent")
-    return [int(item) for item in ranking]
-
-
 class LLMReranker:
-    """Classe les candidats via Ollama, avec repli lexical."""
-
-    def __init__(self) -> None:
-        self.base_url = settings.ollama_url.rstrip("/")
+    """Classe les candidats via la passerelle LLM, avec repli lexical."""
 
     def rerank(self, query: str, hits: list[dict[str, Any]], top_k: int) -> list[dict[str, Any]]:
         if not settings.rerank_enabled or len(hits) <= 1:
             return lexical_rerank(query, hits, top_k)
+        if settings.rerank_mode == "cross_encoder":
+            return cross_encoder_rerank(query, hits, top_k)
         if settings.rerank_mode != "llm":
             return hybrid_rerank(query, hits, top_k)
 
@@ -171,23 +154,40 @@ class LLMReranker:
             f"Extraits :\n" + "\n".join(lines) +
             "\n\nClassement JSON :"
         )
-        payload = {
-            "model": settings.rerank_model,
-            "stream": False,
-            "format": "json",
-            "messages": [
-                {"role": "system", "content": RERANK_PROMPT},
-                {"role": "user", "content": prompt},
-            ],
-            "options": {"temperature": 0.0, "num_predict": 100, "top_p": 0.8},
-        }
-        with httpx.Client(timeout=settings.rerank_timeout_seconds) as client:
-            response = client.post(f"{self.base_url}/api/chat", json=payload)
-            response.raise_for_status()
-            content = (response.json().get("message") or {}).get("content", "")
-        ranking = _load_ranking(content)
+        data = llm.json_answer(
+            "rerank", RERANK_PROMPT, prompt, temperature=0.0, max_tokens=100
+        )
+        ranking = data.get("ranking")
+        if not isinstance(ranking, list) or not ranking:
+            raise ValueError("classement absent")
         # Le modèle renvoie des numéros 1..n : conversion en index 0..n-1.
-        return [item - 1 for item in ranking]
+        return [int(item) - 1 for item in ranking]
 
 
 reranker = LLMReranker()
+
+
+def cross_encoder_rerank(query, hits, top_k):
+    """Rerank par cross-encoder local, activé par RAG_RERANK_MODE=cross_encoder.
+
+    Sur 4 Go de RAM le modèle (~90 Mo) n'est chargé qu'à la demande ; en cas
+    d'échec (mémoire, dépendance absente) on retombe sur le rerank hybride.
+    """
+    import os
+    try:
+        from sentence_transformers import CrossEncoder
+        name = os.getenv("CROSS_ENCODER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+        model = CrossEncoder(name, max_length=512)
+        scores = model.predict([(query, h["content"][:1500]) for h in hits])
+        ranked = []
+        for hit, score in zip(hits, scores):
+            hit = dict(hit)
+            hit["ce_score"] = float(score)
+            hit["final_score"] = round(float(score), 4)
+            hit["rerank_method"] = "cross_encoder"
+            ranked.append(hit)
+        ranked.sort(key=lambda item: item["final_score"], reverse=True)
+        return ranked[:top_k]
+    except Exception as exc:
+        log.warning("Cross-encoder indisponible (%s) : repli hybride", exc)
+        return hybrid_rerank(query, hits, top_k)

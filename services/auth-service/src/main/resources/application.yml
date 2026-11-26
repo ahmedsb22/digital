@@ -30,6 +30,10 @@ app:
     issuer: ${JWT_ISSUER:smartdesk}
   seed:
     enabled: ${APP_SEED_ENABLED:true}
+  reset:
+    # Démonstration locale uniquement : renvoie le jeton dans la réponse HTTP.
+    # En production, le jeton doit être envoyé par e-mail et jamais exposé.
+    expose-token: ${PASSWORD_RESET_EXPOSE_TOKEN:false}
 
 management:
   endpoints:

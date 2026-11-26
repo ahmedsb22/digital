@@ -149,6 +149,7 @@ def advanced_search(query: str, top_k: int | None = None, category: str | None =
     rerank_ms = int((time.perf_counter() - rerank_started) * 1000)
 
     return {
+        "request_id": str(uuid.uuid4()),
         "hits": hits,
         "strategy": chosen,
         "rewrite": rewrite.as_dict() if rewrite else None,
@@ -224,6 +225,7 @@ def answer_question(message: str, user_id: str = "anonymous", session_id: str | 
     _persist_exchange(session, user_id, message, answer, sources, latency_ms)
 
     return {
+        "request_id": str(uuid.uuid4()),
         "session_id": session,
         "answer": answer,
         "sources": sources,
@@ -415,6 +417,7 @@ def suggest_for_ticket(title: str, description: str) -> dict[str, Any]:
     hits = rerank(query, candidates, 3)
     if not hits:
         return {
+            "request_id": str(uuid.uuid4()),
             "suggestion": "Aucune procédure connue dans la base de connaissances. Une prise en charge par un agent est recommandée.",
             "sources": [],
             "provider": provider.name,
@@ -424,6 +427,7 @@ def suggest_for_ticket(title: str, description: str) -> dict[str, Any]:
     if len(steps) > 1000:
         steps = steps[:1000].rsplit(" ", 1)[0] + "…"
     return {
+        "request_id": str(uuid.uuid4()),
         "suggestion": f"Piste proposée depuis « {best['title']} » :\n\n{steps}",
         "sources": _sources(hits),
         "provider": provider.name,

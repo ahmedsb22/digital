@@ -1,0 +1,882 @@
+[
+  {
+    "question": "Comment me connecter au VPN ?",
+    "keywords": [
+      "VPN",
+      "connexion"
+    ],
+    "category": "RESEAU"
+  },
+  {
+    "question": "Mon VPN ne marche plus",
+    "keywords": [
+      "VPN",
+      "panne"
+    ],
+    "category": "RESEAU"
+  },
+  {
+    "question": "Je travaille de la maison, rien ne fonctionne",
+    "keywords": [
+      "télétravail",
+      "VPN"
+    ],
+    "category": "RESEAU"
+  },
+  {
+    "question": "Comment réinitialiser mon mot de passe ?",
+    "keywords": [
+      "mot de passe",
+      "réinitialisation"
+    ],
+    "category": "ACCES"
+  },
+  {
+    "question": "J'ai oublié mon mot de passe",
+    "keywords": [
+      "oublié",
+      "réinitialisation"
+    ],
+    "category": "ACCES"
+  },
+  {
+    "question": "Mon compte est bloqué",
+    "keywords": [
+      "bloqué",
+      "compte"
+    ],
+    "category": "ACCES"
+  },
+  {
+    "question": "Comment installer un logiciel ?",
+    "keywords": [
+      "installation",
+      "logiciel"
+    ],
+    "category": "LOGICIEL"
+  },
+  {
+    "question": "Je veux ajouter une application",
+    "keywords": [
+      "application",
+      "portail"
+    ],
+    "category": "LOGICIEL"
+  },
+  {
+    "question": "Mon imprimante ne marche pas",
+    "keywords": [
+      "imprimante",
+      "panne"
+    ],
+    "category": "MATERIEL"
+  },
+  {
+    "question": "Problème de bourrage papier",
+    "keywords": [
+      "bourrage",
+      "papier"
+    ],
+    "category": "MATERIEL"
+  },
+  {
+    "question": "Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL"
+  },
+  {
+    "question": "Mes emails ne se synchronisent plus",
+    "keywords": [
+      "synchronisation",
+      "emails"
+    ],
+    "category": "EMAIL"
+  },
+  {
+    "question": "Problème de certificat SSL",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE"
+  },
+  {
+    "question": "Comment demander un nouveau PC ?",
+    "keywords": [
+      "PC",
+      "demande"
+    ],
+    "category": "MATERIEL"
+  },
+  {
+    "question": "Mon écran est noir",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL"
+  },
+  {
+    "question": "Comment accéder au portail RH ?",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES"
+  },
+  {
+    "question": "Je n'ai plus accès à Teams",
+    "keywords": [
+      "Teams",
+      "accès"
+    ],
+    "category": "LOGICIEL"
+  },
+  {
+    "question": "Comment partager un fichier sur OneDrive ?",
+    "keywords": [
+      "OneDrive",
+      "partage"
+    ],
+    "category": "LOGICIEL"
+  },
+  {
+    "question": "Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU"
+  },
+  {
+    "question": "Comment changer ma photo de profil ?",
+    "keywords": [
+      "photo",
+      "profil"
+    ],
+    "category": "ACCES"
+  },
+  {
+    "question": "Comment demander un nouveau PC ? (aide svp)",
+    "keywords": [
+      "PC",
+      "demande"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Je n'ai plus accès à Teams (aide svp)",
+    "keywords": [
+      "Teams",
+      "accès"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon écran est noir",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon écran est noir",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Comment accéder au portail RH ? (aide svp)",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon écran est noir (aide svp)",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mes emails ne se synchronisent plus",
+    "keywords": [
+      "synchronisation",
+      "emails"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 8 : Problème de certificat SSL",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 9 : Comment partager un fichier sur OneDrive ?",
+    "keywords": [
+      "OneDrive",
+      "partage"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon écran est noir",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon écran est noir (aide svp)",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mes emails ne se synchronisent plus",
+    "keywords": [
+      "synchronisation",
+      "emails"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Comment configurer Outlook ? (aide svp)",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 15 : Mon écran est noir",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Problème de certificat SSL",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 17 : Comment demander un nouveau PC ?",
+    "keywords": [
+      "PC",
+      "demande"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Je n'ai plus accès à Teams",
+    "keywords": [
+      "Teams",
+      "accès"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 19 : Comment changer ma photo de profil ?",
+    "keywords": [
+      "photo",
+      "profil"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 20 : Comment partager un fichier sur OneDrive ?",
+    "keywords": [
+      "OneDrive",
+      "partage"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment changer ma photo de profil ?",
+    "keywords": [
+      "photo",
+      "profil"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Comment accéder au portail RH ? (aide svp)",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 23 : Problème de certificat SSL",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 26 : Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 27 : Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Je n'ai plus accès à Teams",
+    "keywords": [
+      "Teams",
+      "accès"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment demander un nouveau PC ?",
+    "keywords": [
+      "PC",
+      "demande"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 32 : Comment changer ma photo de profil ?",
+    "keywords": [
+      "photo",
+      "profil"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Problème de certificat SSL",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 34 : Mon écran est noir",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment demander un nouveau PC ?",
+    "keywords": [
+      "PC",
+      "demande"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 36 : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Comment partager un fichier sur OneDrive ? (aide svp)",
+    "keywords": [
+      "OneDrive",
+      "partage"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon WiFi est lent (aide svp)",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment changer ma photo de profil ?",
+    "keywords": [
+      "photo",
+      "profil"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Problème de certificat SSL (aide svp)",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Problème de certificat SSL",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon écran est noir (aide svp)",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Je n'ai plus accès à Teams (aide svp)",
+    "keywords": [
+      "Teams",
+      "accès"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mes emails ne se synchronisent plus",
+    "keywords": [
+      "synchronisation",
+      "emails"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon WiFi est lent (aide svp)",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 47 : Comment changer ma photo de profil ?",
+    "keywords": [
+      "photo",
+      "profil"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Je n'ai plus accès à Teams",
+    "keywords": [
+      "Teams",
+      "accès"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mes emails ne se synchronisent plus",
+    "keywords": [
+      "synchronisation",
+      "emails"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon écran est noir (aide svp)",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Je n'ai plus accès à Teams",
+    "keywords": [
+      "Teams",
+      "accès"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 53 : Mes emails ne se synchronisent plus",
+    "keywords": [
+      "synchronisation",
+      "emails"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon WiFi est lent (aide svp)",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 55 : Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Comment configurer Outlook ? (aide svp)",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Problème de certificat SSL",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Problème de certificat SSL (aide svp)",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon écran est noir (aide svp)",
+    "keywords": [
+      "écran",
+      "noir"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Mon WiFi est lent (aide svp)",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment partager un fichier sur OneDrive ?",
+    "keywords": [
+      "OneDrive",
+      "partage"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Comment accéder au portail RH ? (aide svp)",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 63 : Comment changer ma photo de profil ?",
+    "keywords": [
+      "photo",
+      "profil"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment accéder au portail RH ?",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Comment accéder au portail RH ? (aide svp)",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Comment accéder au portail RH ? (aide svp)",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 68 : Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 69 : Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 70 : Comment accéder au portail RH ?",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 72 : Comment changer ma photo de profil ?",
+    "keywords": [
+      "photo",
+      "profil"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 73 : Mon WiFi est lent",
+    "keywords": [
+      "WiFi",
+      "lent"
+    ],
+    "category": "RESEAU",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment partager un fichier sur OneDrive ?",
+    "keywords": [
+      "OneDrive",
+      "partage"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 75 : Je n'ai plus accès à Teams",
+    "keywords": [
+      "Teams",
+      "accès"
+    ],
+    "category": "LOGICIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 76 : Comment demander un nouveau PC ?",
+    "keywords": [
+      "PC",
+      "demande"
+    ],
+    "category": "MATERIEL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Problème de certificat SSL (aide svp)",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 78 : Problème de certificat SSL",
+    "keywords": [
+      "certificat",
+      "SSL"
+    ],
+    "category": "SECURITE",
+    "is_synthetic": true
+  },
+  {
+    "question": "Question 79 : Comment configurer Outlook ?",
+    "keywords": [
+      "Outlook",
+      "configuration"
+    ],
+    "category": "EMAIL",
+    "is_synthetic": true
+  },
+  {
+    "question": "Urgent : Comment accéder au portail RH ?",
+    "keywords": [
+      "portail",
+      "RH"
+    ],
+    "category": "ACCES",
+    "is_synthetic": true
+  }
+]

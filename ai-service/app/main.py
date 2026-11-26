@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
@@ -40,6 +41,11 @@ async def lifespan(app: FastAPI):
         init_schema()
     except Exception as exc:
         log.error("Initialisation du schéma impossible : %s", exc)
+    try:
+        from .db import run_governance_migration
+        run_governance_migration()
+    except Exception as exc:
+        log.warning("Migration gouvernance ignorée : %s", exc)
     log.info("Service IA prêt (embeddings=%s, llm=%s)", provider.name, llm.name)
     yield
 
@@ -58,7 +64,7 @@ Instrumentator().instrument(app).expose(app)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:3000").split(","),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -218,3 +224,55 @@ def service_stats() -> dict:
 # --- IA Agentique (Function Calling) ---
 from .chat_agent import router as agent_router
 app.include_router(agent_router, prefix="/api/ai", tags=["Agent"])
+
+# --- T07 : feedback utilisateur ---
+from pydantic import BaseModel, Field
+class FeedbackRequest(BaseModel):
+    request_id: str = Field(..., max_length=36)
+    rating: int = Field(..., ge=-1, le=1)
+    comment: str | None = Field(None, max_length=500)
+    user_id: str = Field(default="anonymous", max_length=100)
+    session_id: str | None = None
+
+@app.post("/api/ai/feedback", status_code=201)
+def submit_feedback(req: FeedbackRequest):
+    from .db import connection
+    session_id = req.session_id or None
+    try:
+        with connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    INSERT INTO feedback (request_id, session_id, user_id, rating, comment)
+                    VALUES (%s::uuid, %s::uuid, %s, %s, %s)
+                    ON CONFLICT (request_id, user_id) DO UPDATE
+                    SET rating = EXCLUDED.rating, comment = EXCLUDED.comment
+                """, (req.request_id, session_id, req.user_id, req.rating, req.comment))
+        return {"status": "ok", "request_id": req.request_id}
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Feedback impossible : {exc}")
+
+
+# --- T17 : classifieur ML (suggestion confirmée par l'humain) ---
+from pydantic import BaseModel as _BM
+class ClassifyRequest(_BM):
+    subject: str = ""
+    description: str = ""
+
+@app.post("/api/ai/classify")
+def classify_ticket(req: ClassifyRequest):
+    import joblib, pathlib, json
+    model_path = pathlib.Path("../models/champion.joblib")
+    if not model_path.exists():
+        model_path = pathlib.Path("models/champion.joblib")
+    if not model_path.exists():
+        raise HTTPException(503, "Aucun modèle champion entraîné")
+    model = joblib.load(model_path)
+    text = f"{req.subject} {req.description}".strip()
+    category = str(model.predict([text])[0])
+    conf = None
+    try:
+        conf = float(max(model.predict_proba([text])[0]))
+    except Exception:
+        pass
+    return {"category": category, "confidence": conf,
+            "requires_human_validation": True, "source": "ml:champion"}

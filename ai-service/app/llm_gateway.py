@@ -31,6 +31,28 @@ DEFAULT_CONFIG = Path(__file__).with_name("llm_providers.yml")
 RETRYABLE_STATUS = {402, 408, 409, 425, 429}
 
 
+
+def record_call(*, route, provider, model, status, latency_ms,
+                fallback_from=None, usage=None, request_id=None):
+    """Journalise un appel LLM. Ne stocke JAMAIS le prompt."""
+    if os.getenv("LLM_CALL_LOGGING", "1") == "0":
+        return
+    try:
+        import uuid
+        from .db import connection
+        usage = usage or {}
+        with connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                """INSERT INTO llm_calls
+                   (request_id, route, provider, model, status, fallback_from,
+                    latency_ms, prompt_tokens, output_tokens)
+                   VALUES (%s::uuid,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                (str(request_id or uuid.uuid4()), route, provider, model, status,
+                 fallback_from, int(latency_ms),
+                 usage.get("prompt_tokens"), usage.get("completion_tokens")))
+    except Exception as exc:  # la journalisation ne casse jamais une réponse
+        log.debug("llm_calls non écrit : %s", exc)
+
 class LLMUnavailable(RuntimeError):
     """Aucun fournisseur n'a pu produire de réponse."""
 
@@ -406,11 +428,17 @@ class LLMGateway:
                 )
             except ProviderError as exc:
                 breaker.record_failure()
+                record_call(route=role, provider=provider.name, model=provider.model,
+                            status="error", latency_ms=(time.perf_counter()-started)*1000)
                 failures.append(f"{provider.name}: {exc}")
                 if not exc.retryable:
                     raise LLMUnavailable(str(exc)) from exc
                 continue
             breaker.record_success()
+            record_call(route=role, provider=provider.name, model=provider.model,
+                        status="ok", latency_ms=(time.perf_counter()-started)*1000,
+                        fallback_from=failures[0].split(":")[0] if failures else None,
+                        usage=message.get("usage"))
             return Completion(
                 text=message.get("content", ""),
                 provider=provider.name,

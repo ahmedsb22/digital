@@ -65,7 +65,7 @@ SCHEMA_STATEMENTS = [
 
 @contextmanager
 def connection() -> Iterator[psycopg.Connection]:
-    conn = psycopg.connect(settings.database_url, autocommit=True)
+    conn = psycopg.connect(settings.database_url, autocommit=True, connect_timeout=3)
     try:
         yield conn
     finally:
@@ -96,3 +96,19 @@ def database_ready() -> bool:
     except Exception as exc:
         log.warning("Base de données indisponible : %s", exc)
         return False
+
+def run_governance_migration() -> None:
+    from pathlib import Path
+    migration_path = Path(__file__).parent / "migrations" / "V1__llm_governance.sql"
+    if not migration_path.exists():
+        return
+    sql = migration_path.read_text(encoding="utf-8")
+    with connection() as conn:
+        with conn.cursor() as cur:
+            for statement in sql.split(";"):
+                statement = statement.strip()
+                if statement:
+                    try:
+                        cur.execute(statement)
+                    except Exception:
+                        pass  # Ignore si déjà existant

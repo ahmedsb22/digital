@@ -8,15 +8,13 @@ si le LLM est indisponible.
 """
 from __future__ import annotations
 
-import json
 import logging
 import re
 from dataclasses import dataclass, field
 
-import httpx
-
 from .config import settings
 from .embeddings import tokenize
+from .llm import llm
 
 log = logging.getLogger(__name__)
 
@@ -138,10 +136,7 @@ def heuristic_rewrite(message: str) -> RewriteResult:
 
 
 class QueryRewriter:
-    """Réécrit la question via Ollama, avec repli heuristique."""
-
-    def __init__(self) -> None:
-        self.base_url = settings.ollama_url.rstrip("/")
+    """Réécrit la question via la passerelle LLM, avec repli heuristique."""
 
     def rewrite(self, message: str) -> RewriteResult:
         import time
@@ -175,22 +170,13 @@ class QueryRewriter:
         return result
 
     def _llm_rewrite(self, message: str) -> RewriteResult:
-        payload = {
-            "model": settings.rewrite_model,
-            "stream": False,
-            "format": "json",
-            "messages": [
-                {"role": "system", "content": REWRITE_PROMPT},
-                {"role": "user", "content": f"Question : {message}"},
-            ],
-            "options": {"temperature": 0.0, "num_predict": 160, "top_p": 0.8},
-        }
-        with httpx.Client(timeout=settings.rewrite_timeout_seconds) as client:
-            response = client.post(f"{self.base_url}/api/chat", json=payload)
-            response.raise_for_status()
-            content = (response.json().get("message") or {}).get("content", "").strip()
-
-        data = _load_json(content)
+        data = llm.json_answer(
+            "rewrite",
+            REWRITE_PROMPT,
+            f"Question : {message}",
+            temperature=0.0,
+            max_tokens=160,
+        )
         query = str(data.get("query", "")).strip()
         if not query:
             raise ValueError("requête réécrite vide")
@@ -205,17 +191,6 @@ class QueryRewriter:
             keywords=keywords,
             method="llm",
         )
-
-
-def _load_json(content: str) -> dict:
-    """Tolère un bloc Markdown autour du JSON renvoyé par le modèle."""
-    content = content.strip()
-    if content.startswith("```"):
-        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content, flags=re.IGNORECASE)
-    start, end = content.find("{"), content.rfind("}")
-    if start == -1 or end == -1:
-        raise ValueError(f"réponse non JSON : {content[:120]}")
-    return json.loads(content[start:end + 1])
 
 
 rewriter = QueryRewriter()

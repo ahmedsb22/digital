@@ -32,6 +32,10 @@ import java.util.UUID;
 @Service
 public class TicketService {
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.smartdesk.ticket.audit.AuditRecorder audit;
+
+
     private final TicketRepository tickets;
     private final TicketCommentRepository comments;
     private final AiClient aiClient;
@@ -70,6 +74,7 @@ public class TicketService {
         notifier.notify(actor.id(), "TICKET_CREATED", "Ticket " + ticket.getReference() + " créé",
                 "Votre demande a bien été enregistrée. L'assistant IA a préparé une piste de résolution.",
                 ticket.getId(), ticket.getReference());
+        try { audit.record(actor != null ? actor.id() : null, "TICKET_EVENT", "TICKET", null, "{}"); } catch (Exception ignored) {}
 
         return toResponse(ticket);
     }
@@ -145,6 +150,7 @@ public class TicketService {
                         "Ticket " + ticket.getReference() + " : " + request.status().name(),
                         "Le statut de votre ticket a évolué de " + previous.name() + " vers "
                                 + request.status().name() + ".", ticket.getId(), ticket.getReference());
+        try { audit.record(actor != null ? actor.id() : null, "TICKET_EVENT", "TICKET", null, "{}"); } catch (Exception ignored) {}
             }
         }
         if (request.priority() != null) {
@@ -156,6 +162,7 @@ public class TicketService {
             notifier.notify(request.assignedToId(), "TICKET_ASSIGNED",
                     "Nouveau ticket assigné : " + ticket.getReference(),
                     ticket.getTitle(), ticket.getId(), ticket.getReference());
+        try { audit.record(actor != null ? actor.id() : null, "TICKET_EVENT", "TICKET", null, "{}"); } catch (Exception ignored) {}
         }
         if (request.resolutionNote() != null) {
             ticket.setResolutionNote(request.resolutionNote());
@@ -185,6 +192,7 @@ public class TicketService {
             notifier.notify(notifyTarget, "TICKET_COMMENT",
                     "Nouveau commentaire sur " + ticket.getReference(),
                     actor.name() + " a répondu au ticket.", ticketId, ticket.getReference());
+        try { audit.record(actor != null ? actor.id() : null, "TICKET_EVENT", "TICKET", null, "{}"); } catch (Exception ignored) {}
         }
         return CommentResponse.from(comment);
     }

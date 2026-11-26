@@ -1,6 +1,7 @@
 package com.smartdesk.auth.api;
 
 import com.smartdesk.auth.service.AuthService;
+import com.smartdesk.auth.service.PasswordResetService;
 import com.smartdesk.auth.service.UserService;
 import com.smartdesk.common.security.Role;
 import com.smartdesk.common.web.SecurityHeaders;
@@ -27,10 +28,13 @@ public class AuthController {
 
     private final AuthService authService;
     private final UserService userService;
+    private final PasswordResetService passwordResetService;
 
-    public AuthController(AuthService authService, UserService userService) {
+    public AuthController(AuthService authService, UserService userService,
+                          PasswordResetService passwordResetService) {
         this.authService = authService;
         this.userService = userService;
+        this.passwordResetService = passwordResetService;
     }
 
     @PostMapping("/register")
@@ -42,6 +46,18 @@ public class AuthController {
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
+    }
+
+    @PostMapping("/password-reset/request")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public PasswordResetResponse requestPasswordReset(@Valid @RequestBody PasswordResetRequest request) {
+        return passwordResetService.request(request.email());
+    }
+
+    @PostMapping("/password-reset/confirm")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void confirmPasswordReset(@Valid @RequestBody PasswordResetConfirm request) {
+        passwordResetService.confirm(request.token(), request.newPassword());
     }
 
     @GetMapping("/me")

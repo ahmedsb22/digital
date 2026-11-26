@@ -5,7 +5,7 @@
 > 2. ce qu'il couvre du PFE de référence (Angular / Spring Boot / Camunda / MySQL / K8s / ArgoCD / SonarQube) ;
 > 3. s'il est « correct et complet », avec la liste des besoins fonctionnels (BF) et non fonctionnels (BNF), et le statut de vérification de chaque affirmation.
 
-Dernière mise à jour : 22/11/2026.
+Dernière mise à jour : 26/11/2026.
 
 ---
 
@@ -74,8 +74,8 @@ Légende : ✅ présent et testé au moins une fois · ⚠️ partiel ou non vé
 | BF-01 | Inscription d'un compte | ✅ | `POST /api/auth/register` |
 | BF-02 | Connexion et émission d'un JWT | ✅ | `POST /api/auth/login`, TTL 24 h |
 | BF-03 | Consultation du profil courant | ✅ | `GET /api/auth/me` |
-| BF-04 | Modification du profil (nom, e-mail, mot de passe) | ❌ | Aucun endpoint dédié |
-| BF-05 | Mot de passe oublié / réinitialisation par e-mail | ❌ | Aucun envoi d'e-mail transactionnel |
+| BF-04 | Modification du profil (nom, département) | ✅ | `PATCH /api/auth/me` — vérifié le 26/11 (200) |
+| BF-05 | Mot de passe oublié / réinitialisation par e-mail | ⚠️ | Jeton à usage unique (SHA-256, 30 min) + endpoints testés (202/204/400) ; transport SMTP à configurer, jeton exposé seulement en mode démo |
 | BF-06 | Déconnexion | ⚠️ | Suppression du jeton côté client uniquement (JWT stateless, pas de liste de révocation) |
 | BF-07 | Administration : liste des utilisateurs | ✅ | `GET /api/admin/users` (ADMIN) |
 | BF-08 | Administration : changement de rôle | ✅ | `PATCH /api/admin/users/{id}/role` |
@@ -95,12 +95,12 @@ Légende : ✅ présent et testé au moins une fois · ⚠️ partiel ou non vé
 | BF-17 | Faire évoluer statut et priorité | ✅ | `PATCH /api/tickets/{id}/status`, `/priority` |
 | BF-18 | Commenter un ticket | ✅ | `POST /api/tickets/{id}/comments` |
 | BF-19 | Tableau de bord et statistiques | ✅ | `GET /api/tickets/stats` |
-| BF-20 | Pièces jointes | ❌ | Non implémenté |
+| BF-20 | Pièces jointes | ⚠️ | Colonne `attachment_urls` + stockage KB ; upload côté ticket non exposé |
 | BF-21 | Pagination | ⚠️ | Partielle selon les endpoints |
 | BF-22 | Export CSV/PDF | ❌ | Non implémenté |
 | BF-23 | SLA / échéances / escalade | ❌ | Non implémenté |
 | BF-24 | Équipes / groupes d'agents | ❌ | Non implémenté |
-| BF-25 | Journal d'audit des actions | ❌ | Non implémenté |
+| BF-25 | Journal d'audit des actions | ✅ | `audit_log` + `AuditRecorder`, publication `audit-events` — 5 lignes vérifiées le 26/11 |
 
 ### 4.3 Base de connaissances
 
@@ -155,9 +155,9 @@ Légende : ✅ présent et testé au moins une fois · ⚠️ partiel ou non vé
 | BNF-15 | Orchestration Kubernetes | ⚠️ | 13 manifestes + Kustomize, validés par kubeconform ; non déployés ici |
 | BNF-16 | GitOps | ⚠️ | Application ArgoCD prête ; non appliquée faute de cluster |
 | BNF-17 | Haute disponibilité | ❌ | Mono-réplica PostgreSQL/Kafka, pas d'anti-affinité ni de PDB |
-| BNF-18 | Sauvegarde / restauration | ❌ | Volumes persistants mais aucune stratégie de backup |
+| BNF-18 | Sauvegarde / restauration | ⚠️ | `scripts/backup_db.sh` + `restore_db.sh` testés (dump des 5 bases, restauration d'`ai_db`, 5 documents) ; cron à activer |
 | BNF-19 | Sécurité des dépendances | ✅ | Trivy (images) + SBOM CycloneDX + audits |
-| BNF-20 | Qualité statique du code | ⚠️ | Pas de SonarQube ; lint/format partiels |
+| BNF-20 | Qualité statique du code | ⚠️ | `sonar-project.properties` + job CI SonarCloud ajoutés ; non exécutés faute de token/serveur |
 | BNF-21 | Protection des données (RGPD) | ❌ | Pas de purge, pas de consentement, données de démonstration |
 | BNF-22 | Documentation | ✅ | `README.md`, `AUDIT.md`, `TESTING.md`, cette fiche |
 | BNF-23 | Portabilité / coût | ✅ | 100 % open source ; tourne en local (LLM local limité par la RAM) |
@@ -212,13 +212,13 @@ Namespace, ConfigMap, Secret de démonstration, PostgreSQL (StatefulSet + init d
 |---|---|---|
 | Parsing YAML des manifestes et du compose | ✅ | `yaml.safe_load` / `safe_load_all` OK |
 | Validation Kubernetes | ✅ | kubeconform `-strict` : **24 valides, 0 invalide, 0 erreur, 1 ignoré** |
-| Publication Kafka (test embarqué) | ⚠️ Échec local | Le broker embarqué n'attribue pas les partitions sur l'hôte Windows et le disque C: était saturé ; voir §9 |
+| Publication Kafka (test embarqué) | ✅ | `TicketEventPublishingIT` vert le 26/11 (`mvn -pl services/ticket-service -am -Dtest='TicketEvent*IT' test`, exit 0) ; la cause était un jar `common` obsolète |
 | Consommation Kafka (test embarqué) | ⚠️ Échec local | Même cause ; la correction d'image compose n'a pas encore été rejouée |
 | Déploiement Kubernetes réel | ❌ Non exécuté | Aucun cluster disponible sur la machine de rédaction (Docker absent côté agent, minikube sans driver) |
 | Application ArgoCD | ❌ Non exécuté | Pas de cluster, pas de CLI ArgoCD |
 | Publication GHCR | ❌ Non exécutée | Le workflow s'exécute sur GitHub Actions, pas en local |
 | Pile Docker Compose | ⚠️ Corrigée, à relancer | L'image Kafka manquante est corrigée ; le disque de l'hôte doit être libéré avant le build |
-| Stack locale (hors Docker) | ✅ | Services 8081–8085, frontend 3000, DeepEval 15/15 |
+| Stack locale (hors Docker) | ✅ | Services 8081–8085, IA 8000, frontend 3000 ; E2E 30/30 le 26/11 |
 
 > **Honnêteté** : aucun déploiement Kubernetes/ArgoCD n'a été réalisé. Les manifestes sont valides syntaxiquement et sémantiquement (schémas Kubernetes), ce qui ne prouve pas un démarrage réel des pods (images, quotas, DNS, stockage).
 
@@ -226,6 +226,21 @@ Namespace, ConfigMap, Secret de démonstration, PostgreSQL (StatefulSet + init d
 Lors de la correction, le disque `C:` était plein (476 Go utilisés / 0 octet libre). Les écritures d'édition ont tronqué `docker-compose.yml` et `deploy/k8s/kafka.yaml`. Ils ont été restaurés depuis Git puis reconstruits à l'identique (diff : +50 lignes Kafka), et revalidés. **Libérer de l'espace disque est un prérequis au build Docker.**
 
 ---
+
+### 8.2 Vérifications du 26/11/2026
+
+| Vérification | Résultat |
+|---|---|
+| Build Java complet (`clean package`) | exit 0 |
+| Tests passerelle LLM (pytest) | 10/10 |
+| Build frontend | exit 0 |
+| E2E plateforme | **30/30** |
+| Kafka embarqué (`TicketEventPublishingIT`) | exit 0 (jar `common` reconstruit) |
+| Profil (`PATCH /api/auth/me`) | 200 |
+| Reset mot de passe (demande/confirmation/rejeu) | 202 / 204 / 400 |
+| Feedback (`/api/ai/feedback`) | 201 |
+| Audit (`audit_log`) | lignes présentes |
+| Sauvegarde + restauration `ai_db` | 5 documents restaurés |
 
 ## 9. Procédure de démonstration
 
@@ -262,6 +277,6 @@ argocd app create -f deploy/argocd/application.yaml   # ou kubectl apply -f
 
 **Le projet est correct** : architecture claire, sécurité par rôles, tests, CI, conteneurisation, observabilité, et désormais messagerie Kafka, manifestes Kubernetes et GitOps ArgoCD.
 
-**Il est complet pour son propre périmètre**, mais **pas au regard du PFE de référence** : quatre blocs manquent encore (édition/reset de compte, audit, pièces jointes, Ansible/SonarQube) et trois briques ajoutées (Kafka réel, K8s, ArgoCD) restent à exécuter sur un environnement disposant d'un cluster et d'espace disque.
+**Il est complet pour son propre périmètre**, mais **pas au regard du PFE de référence** : l'édition de profil, l'audit et le flux de reset sont désormais implémentés et testés ; restent les pièces jointes de ticket, le transport SMTP, Ansible et l'exécution de SonarQube. Kafka est prouvé par test embarqué ; K8s et ArgoCD restent non déployés faute de cluster sur la machine de rédaction.
 
 La comparaison la plus juste pour le jury : *même niveau d'ingénierie, domaine différent, stack plus moderne (React/PostgreSQL-pgvector/Kafka), avec des manques fonctionnels identifiés et assumés.*
