@@ -250,7 +250,9 @@ services:
       DATABASE_URL: postgresql://support:support_pass@postgres:5432/ai_db
       # Par défaut : Ollama natif de l'hôte, déjà utilisé par le mode local.
       # Pour le conteneur Ollama : OLLAMA_URL=http://ollama:11434 + profil "ollama".
-      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      # Ne pas réutiliser OLLAMA_URL (qui vaut localhost pour le mode hors Docker) :
+      # dans un conteneur, localhost désigne le conteneur lui-même.
+      OLLAMA_URL: ${DOCKER_OLLAMA_URL:-http://host.docker.internal:11434}
       LLM_MODEL: ${LLM_MODEL:-qwen:latest}
       # API compatible OpenAI (clé gratuite Groq/OpenRouter/Mistral) avec repli Ollama.
       LLM_PROVIDER: ${LLM_PROVIDER:-auto}

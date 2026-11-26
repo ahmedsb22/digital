@@ -824,3 +824,41 @@ Le détail des statuts, mesures et limites est dans [AUDIT.md](AUDIT.md).
 - Page publique : `http://localhost:3000/#/reset?token=...`.
 - RGPD : `python scripts/rgpd_purge.py` (simulation) puis `--apply`.
 - Accessibilité : lien d'évitement, `lang="fr"`, libellés ARIA sur les actions.
+
+## 14. Utiliser l'Ollama de l'hôte sans l'image Docker de 3,4 Go
+
+L'image `ollama/ollama:latest` (~3,4 Go) et le modèle `qwen:latest` (~4 Go) ne sont
+**pas nécessaires** : l'Ollama installé sur l'hôte expose déjà `mxbai-embed-large`
+(embeddings) et `qwen2.5-coder:1.5b`. La génération peut passer par Groq.
+
+```bash
+# 1. Ne PAS utiliser le profil ollama ni docker-compose.ollama.yml
+# 2. Dans .env :
+#    OLLAMA_URL=http://localhost:11434                 (mode local)
+#    DOCKER_OLLAMA_URL=http://host.docker.internal:11434 (conteneurs)
+#    LLM_MODEL=qwen2.5-coder:1.5b
+#    GROQ_API_KEY=...                                  (génération)
+# 3. Démarrer uniquement le cœur :
+docker compose --profile core up -d --build
+```
+
+Vérifications :
+
+```bash
+docker compose exec ai-assistant-service \
+  python -c "import urllib.request; print(urllib.request.urlopen('http://host.docker.internal:11434/api/tags').status)"
+curl -s http://localhost:8001/api/ai/health
+# embedding_provider doit être ollama:mxbai-embed-large, pas hash:1024
+```
+
+Pour récupérer l'espace :
+
+```bash
+docker image rm -f ollama/ollama:latest
+docker builder prune -af
+docker image prune -af
+```
+
+Le profil `observability` ajoute ~500 Mo (Prometheus, Grafana, Zipkin) : ne l'activer
+que si nécessaire. La variante `docker-compose.prebuilt.yml` évite les images de build
+Maven et réduit fortement l'espace utilisé.
