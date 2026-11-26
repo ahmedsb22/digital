@@ -69,7 +69,7 @@ bash scripts/restore_db.sh .run/backups/ai_db-<horodatage>.dump ai_db_restore
 | Reset SMTP (serveur local aiosmtpd) | e-mail reçu, jeton extrait, 204, login 200 |
 | Purge RGPD (simulation) | exit 0, 0 élément à purger |
 | Build frontend avec page `#/reset` | exit 0 |
-| Tests passerelle | à rejouer après le changement de fournisseur |
+| Tests passerelle | 10/10 après ajout de Groq |
 
 Limites persistantes : SonarQube non exécuté (aucun serveur/token), i18n
 complète non réalisée, déploiement K8s/ArgoCD/Terraform impossible sans les
