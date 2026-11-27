@@ -1,6 +1,6 @@
 {
   "uid": "smartdesk-roi",
-  "title": "SmartDesk — ROI & FinOps",
+  "title": "SmartDesk â€” ROI & FinOps",
   "tags": ["smartdesk", "roi", "finops"],
   "timezone": "browser",
   "schemaVersion": 39,
@@ -11,9 +11,9 @@
     {
       "id": 1,
       "type": "stat",
-      "title": "Coût LLM cumulé (USD)",
+      "title": "CoÃ»t LLM cumulÃ© (USD)",
       "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
-      "datasource": { "type": "postgres", "uid": "postgres" },
+      "datasource": { "type": "postgres", "uid": "postgres_ai" },
       "targets": [
         { "refId": "A", "format": "table", "rawSql": "SELECT COALESCE(SUM(total_cost_usd),0) AS value FROM v_roi_daily" }
       ],
@@ -25,7 +25,7 @@
       "type": "stat",
       "title": "Appels LLM",
       "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
-      "datasource": { "type": "postgres", "uid": "postgres" },
+      "datasource": { "type": "postgres", "uid": "postgres_ai" },
       "targets": [
         { "refId": "A", "format": "table", "rawSql": "SELECT COALESCE(SUM(total_calls),0) AS value FROM v_roi_daily" }
       ],
@@ -35,9 +35,9 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Valeur nette estimée",
+      "title": "Valeur nette estimÃ©e",
       "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
-      "datasource": { "type": "postgres", "uid": "postgres" },
+      "datasource": { "type": "postgres", "uid": "postgres_ai" },
       "targets": [
         { "refId": "A", "format": "table", "rawSql": "SELECT COALESCE(SUM(estimated_net_value),0) AS value FROM v_roi_daily" }
       ],
@@ -47,9 +47,9 @@
     {
       "id": 4,
       "type": "table",
-      "title": "Détail quotidien (v_roi_daily)",
+      "title": "DÃ©tail quotidien (v_roi_daily)",
       "gridPos": { "h": 10, "w": 24, "x": 0, "y": 5 },
-      "datasource": { "type": "postgres", "uid": "postgres" },
+      "datasource": { "type": "postgres", "uid": "postgres_ai" },
       "targets": [
         { "refId": "A", "format": "table", "rawSql": "SELECT report_date, total_calls, successful_calls, total_cost_usd, total_prompt_tokens, total_output_tokens, positive_feedback, negative_feedback, estimated_net_value FROM v_roi_daily ORDER BY report_date DESC LIMIT 30" }
       ],

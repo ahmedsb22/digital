@@ -224,10 +224,44 @@ docker exec smartdesk-redis-1 redis-cli dbsize
 ## 7. Observabilité (à la demande)
 ```bash
 COMPOSE_PARALLEL_LIMIT=1 docker compose --profile observability up -d
-# Zipkin : http://localhost:9411/zipkin/   (activer TRACING_ENABLED=true au démarrage)
-# Prometheus : http://localhost:9091  (targets smartdesk-*)
-# Grafana : http://localhost:3001 (admin/admin) -> dashboard "ROI & FinOps" (datasource PostgreSQL)
+# Zipkin : http://localhost:9411/zipkin/   (traces)
+# Prometheus : http://localhost:9091  (Status -> Targets doit etre UP)
+# Grafana : http://localhost:3001 (admin/admin) -> dossiers "SmartDesk"
 ```
+
+### 7.1 Générer du trafic (sinon « No data »)
+```bash
+TOKEN=$(curl -s -X POST http://localhost:8088/api/auth/login -H 'Content-Type: application/json' \
+  -d '{"email":"admin@smartdesk.io","password":"Admin@12345"}' | jq -r .token)
+for i in $(seq 1 10); do
+  curl -s -X POST http://localhost:8088/api/ai/chat -H "Authorization: Bearer $TOKEN" \
+    -H 'Content-Type: application/json' -d '{"message":"Comment me connecter au VPN ?"}' >/dev/null
+  curl -s http://localhost:8088/api/tickets -H "Authorization: Bearer $TOKEN" >/dev/null
+done
+```
+
+### 7.2 Requêtes Prometheus utiles (mots-clés)
+```promql
+# Trafic HTTP par service
+sum by (application) (rate(http_server_requests_seconds_count[1m]))
+# Latence p95
+1000 * histogram_quantile(0.95, sum by (le,application) (rate(http_server_requests_seconds_bucket[5m])))
+# Métriques IA (FastAPI)
+sum(rate(llm_requests_total[5m]))        # appels LLM/s
+sum(rate(llm_tokens_total[5m]))          # tokens/s
+sum(rate(llm_cost_usd_total[5m]))        # coût USD/s
+llm_breaker                             # disjoncteur (1=open)
+# Mémoire JVM
+sum by (application) (jvm_memory_used_bytes{area="heap"})/1024/1024
+```
+
+### 7.3 Grafana (dashboards provisionnés)
+- **SmartDesk — vue d'ensemble** (Prometheus) : requêtes, latence p95, JVM, circuits, génération LLM.
+- **SmartDesk — ROI & FinOps** (PostgreSQL `ai_db`) : coût, appels, valeur nette, détail `v_roi_daily`.
+- Datasources : `Prometheus`, `PostgreSQL` (smartdesk_dw), `PostgreSQL-AI` (ai_db).
+
+### 7.4 Zipkin
+- Activer le traçage (par défaut) puis générer du trafic (7.1) → traces visibles sur http://localhost:9411/zipkin/.
 
 ## 8. Dépannage
 ```bash

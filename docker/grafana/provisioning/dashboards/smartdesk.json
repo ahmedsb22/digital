@@ -87,8 +87,18 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(rate(http_server_requests_seconds_count{uri=~\"/api/ai/.*\"}[5m]))",
+          "expr": "sum(rate(llm_requests_total[5m]))",
           "legendFormat": "appels IA/s"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(llm_tokens_total[5m]))",
+          "legendFormat": "tokens/s"
+        },
+        {
+          "refId": "C",
+          "expr": "sum(rate(llm_cost_usd_total[5m]))",
+          "legendFormat": "coût USD/s"
         }
       ],
       "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "fillOpacity": 12 } }, "overrides": [] },

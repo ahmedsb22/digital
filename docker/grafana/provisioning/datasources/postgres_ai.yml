@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: PostgreSQL-AI
+    uid: postgres_ai
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    user: support
+    database: ai_db
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1600
+    secureJsonData:
+      password: support_pass
+    isDefault: false
+    editable: true
