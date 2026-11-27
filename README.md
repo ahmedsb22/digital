@@ -536,7 +536,7 @@ rôle, exemples `curl`, dépannage) : [`TESTING.md`](TESTING.md).
   `127.0.0.1`, car le port `127.0.0.1:11434` peut être capté par le relais WSL, dont les
   modèles diffèrent. Dans ce cas le service IA bascule sur l'embedding `hash:1024`, ne
   retrouve plus les chunks indexés avec `mxbai-embed-large` et renvoie des réponses sans
-  source. Avec un Docker Engine exécuté **dans WSL2**, `host.docker.internal` peut pointer
+  source. Depuis cette version, le service détecte ce changement de fournisseur au premier appel et recalcule automatiquement les embeddings des chunks avec le fournisseur actif (`reindex_embeddings` dans `rag.py`) : le message « je n'ai pas trouvé d'information » n'est plus systématique, la qualité de récupération restant celle du repli lexical. Avec un Docker Engine exécuté **dans WSL2**, `host.docker.internal` peut pointer
 vers `172.17.0.1` et refuser la connexion : utiliser l'IP de l'hôte Windows
 (`ip route | awk '/default/ {print $3}'`) dans `OLLAMA_URL`, ou lancer Ollama dans le
 même réseau Docker (`--profile ollama`).

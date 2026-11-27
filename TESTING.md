@@ -259,7 +259,7 @@ Observabilité et résilience (mesurées sur cette session) :
 
 | Symptôme | Cause / solution |
 |---|---|
-| L'assistant répond « je n'ai pas trouvé d'information » et 0 source | Vérifier `GET /api/ai/health` : si `embedding_provider` vaut `hash:1024`, le service IA ne joint pas l'Ollama attendu. Utiliser `OLLAMA_URL=http://localhost:11434` (et non `127.0.0.1`, capté par le relais WSL sous Windows), puis redémarrer le service IA. |
+| L'assistant répond « je n'ai pas trouvé d'information » et 0 source | Vérifier `GET /api/ai/health` : si `embedding_provider` vaut `hash:1024`, le service IA ne joint pas l'Ollama attendu. Utiliser `OLLAMA_URL=http://localhost:11434` (et non `127.0.0.1`, capté par le relais WSL sous Windows), puis redémarrer le service IA. Le service recalcule désormais automatiquement les embeddings des chunks avec le fournisseur actif au premier appel : ce message ne doit plus être systématique, la ligne sert à diagnostiquer une qualité de récupération dégradée. |
 | `502` / page vide sur l'URL publique | Session Pinggy expirée (60 min) : relancer `bash scripts/tunnel.sh`, ou utiliser `scripts/tunnel-watch.sh` / `scripts/tunnel-ngrok.sh` (pas de coupure). |
 | `403` sur une URL de tunnel | Domaine absent de `allowedHosts` dans `frontend/vite.config.js` : les domaines ngrok/trycloudflare/ts.net y sont déjà autorisés. |
 | `localhost:8085` refuse la connexion | Stack arrêtée : `bash scripts/run-local.sh`. |

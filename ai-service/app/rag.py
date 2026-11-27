@@ -36,6 +36,60 @@ def _vector_literal(vector: list[float]) -> str:
     return "[" + ",".join(f"{value:.7f}" for value in vector) + "]"
 
 
+# Fournisseur pour lequel les embeddings stockés ont déjà été vérifiés.
+_synced_provider: str | None = None
+
+
+def reindex_embeddings(name: str) -> int:
+    """Recalcule les embeddings des chunks quand le fournisseur actif a changé.
+
+    Les vecteurs d'un fournisseur ne sont pas comparables à ceux d'un autre :
+    si Ollama devient indisponible, le repli local produit un espace vectoriel
+    différent et la recherche, filtrée par fournisseur, ne renvoie plus aucun
+    chunk — l'assistant répond alors systématiquement qu'il n'a rien trouvé.
+    On recalcule les vecteurs avec le fournisseur actif pour que le RAG reste
+    utilisable ; les contenus et les métadonnées sont conservés.
+    """
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT count(*) FROM chunks WHERE provider = %s", (name,))
+            if int(cur.fetchone()[0]) > 0:
+                return 0
+            cur.execute("SELECT id, content FROM chunks ORDER BY id")
+            rows = cur.fetchall()
+            if not rows:
+                return 0
+
+            batch_size = max(1, settings.embedding_batch_size)
+            updated = 0
+            for start in range(0, len(rows), batch_size):
+                batch = rows[start:start + batch_size]
+                vectors = provider.embed([content for _, content in batch])
+                if len(vectors) != len(batch):
+                    raise RuntimeError("Nombre d'embeddings incohérent avec le nombre de chunks")
+                for (chunk_id, _), vector in zip(batch, vectors):
+                    cur.execute(
+                        "UPDATE chunks SET embedding = %s::vector, provider = %s WHERE id = %s",
+                        (_vector_literal(vector), provider.name, chunk_id),
+                    )
+                    updated += 1
+            cur.execute("UPDATE documents SET provider = %s", (provider.name,))
+    log.info("Embeddings recalculés avec %s : %d chunks", provider.name, updated)
+    return updated
+
+
+def _ensure_embeddings() -> None:
+    """Vérifie une seule fois par fournisseur que les chunks sont interrogeables."""
+    global _synced_provider
+    if _synced_provider == provider.name:
+        return
+    try:
+        reindex_embeddings(provider.name)
+    except Exception as exc:
+        log.warning("Réindexation des embeddings impossible : %s", exc)
+    _synced_provider = provider.name
+
+
 def ingest(doc_id: str, title: str, category: str, filename: str,
            content_type: str | None, data: bytes) -> tuple[int, str]:
     text = extract_text(filename, content_type, data)
@@ -76,6 +130,7 @@ def ingest(doc_id: str, title: str, category: str, filename: str,
 
 
 def search(query: str, top_k: int = settings.top_k, category: str | None = None) -> list[dict[str, Any]]:
+    _ensure_embeddings()
     query_vector = provider.embed([query])[0]
     literal = _vector_literal(query_vector)
 
