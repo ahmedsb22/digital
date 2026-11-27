@@ -9,6 +9,8 @@
 # --- Python ---
 .venv/
 venv/
+.venv-win/
+.venv-linux/
 __pycache__/
 *.py[cod]
 .pytest_cache/

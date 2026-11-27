@@ -69,6 +69,16 @@ def main() -> int:
     port = ensure_server()
 
     admin_dsn = f"postgresql://{USER}@{HOST}:{port}/postgres"
+    # Le serveur peut mettre quelques secondes à accepter les connexions TCP.
+    deadline = time.time() + 20
+    while True:
+        try:
+            with psycopg.connect(admin_dsn, connect_timeout=3):
+                break
+        except Exception:
+            if time.time() >= deadline:
+                raise
+            time.sleep(1)
     with psycopg.connect(admin_dsn, autocommit=True) as conn:
         with conn.cursor() as cur:
             for database in DATABASES:
@@ -96,6 +106,9 @@ def main() -> int:
         f"export DB_USER={USER}\n"
         "export DB_PASSWORD=\n",
         encoding="utf-8",
+        # Écriture explicite en LF : sous Windows, le mode texte par défaut
+        # produirait des CRLF et casserait les URLs JDBC (DB_PORT="51118\r").
+        newline="\n",
     )
     print(f"PostgreSQL prêt sur {HOST}:{port} ({env_file})")
     return 0

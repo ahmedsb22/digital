@@ -52,6 +52,11 @@ management:
     web:
       exposure:
         include: health,info,metrics,prometheus
+  health:
+    # SMTP est optionnel : sans MAIL_HOST, la sonde Spring Mail échoue et rend
+    # le conteneur "unhealthy" (donc la passerelle ne démarre pas).
+    mail:
+      enabled: ${MAIL_HEALTH_ENABLED:false}
   endpoint:
     health:
       probes:

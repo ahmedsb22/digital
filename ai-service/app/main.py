@@ -70,6 +70,19 @@ app.add_middleware(
 )
 
 
+@app.get("/", include_in_schema=False)
+def root() -> dict:
+    """Page d'accueil JSON : évite un « Not Found » brut sur http://localhost:8000/."""
+    return {
+        "service": settings.service_name,
+        "status": "ok",
+        "docs": "/docs",
+        "openapi": "/openapi.json",
+        "health": "/api/ai/health",
+        "metrics": "/metrics",
+    }
+
+
 @app.get("/api/ai/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     db_ok = database_ready()
@@ -90,6 +103,12 @@ def health() -> HealthResponse:
         documents=counts.get("documents", 0),
         chunks=counts.get("chunks", 0),
     )
+
+
+@app.get("/health", include_in_schema=False)
+def health_alias() -> HealthResponse:
+    """Alias court utilisé par les scripts de supervision."""
+    return health()
 
 
 @app.post("/api/ai/ingest", response_model=IngestResponse)
