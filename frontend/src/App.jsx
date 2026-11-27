@@ -10,6 +10,7 @@ import TicketsPage from './pages/TicketsPage.jsx'
 import KnowledgePage from './pages/KnowledgePage.jsx'
 import UsersPage from './pages/UsersPage.jsx'
 import RoiPage from './pages/RoiPage.jsx'
+import NotificationsPage from './pages/NotificationsPage.jsx'
 import { ROLE_LABELS, initials, isSupport } from './utils.js'
 
 const ROUTES = {
@@ -50,6 +51,12 @@ const ROUTES = {
     title: 'ROI & FinOps',
     subtitle: 'Coût LLM, valeur estimée et modèle champion',
     staffOnly: true,
+  },
+  notifications: {
+    label: 'Notifications',
+    icon: '🔔',
+    title: 'Notifications',
+    subtitle: 'Suivez l’activité de vos tickets',
   },
 }
 
@@ -195,6 +202,7 @@ export default function App() {
           {route === 'kb' && <KnowledgePage user={user} />}
           {route === 'users' && user.role === 'ADMIN' && <UsersPage currentUser={user} />}
           {route === 'roi' && isSupport(user) && <RoiPage user={user} />}
+          {route === 'notifications' && <NotificationsPage onOpenTicket={openTicketFromNotification} />}
         </div>
       </main>
       {profileOpen && (

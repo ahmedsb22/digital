@@ -65,3 +65,12 @@ export function initials(name = '') {
 export function isSupport(user) {
   return user?.role === 'AGENT' || user?.role === 'ADMIN'
 }
+
+export const NOTIFICATION_META = {
+  TICKET_CREATED: { icon: '✦', tone: 'indigo', label: 'Nouveau ticket' },
+  TICKET_ASSIGNED: { icon: '◉', tone: 'cyan', label: 'Assignation' },
+  TICKET_STATUS: { icon: '●', tone: 'amber', label: 'Statut' },
+}
+export function notifMeta(type) {
+  return NOTIFICATION_META[type] || { icon: '🔔', tone: 'slate', label: 'Notification' }
+}

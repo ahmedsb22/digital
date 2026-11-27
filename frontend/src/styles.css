@@ -369,3 +369,28 @@ tbody tr:last-child td { border-bottom: 0; }
 .bar-track { height: 12px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
 .bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #22d3ee); border-radius: 999px; transition: width .3s ease; }
 .bar-value { font-size: 12px; text-align: right; color: #334155; font-variant-numeric: tabular-nums; }
+
+/* --- Notifications : icônes par type, non-lu, page dédiée --- */
+.notif { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+.notif.unread { background: #f8faff; }
+.notif:hover { background: var(--surface-soft); }
+.notif-icon { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; color: #fff; }
+.tone-indigo { background: #6366f1; } .tone-cyan { background: #06b6d4; } .tone-amber { background: #f59e0b; } .tone-slate { background: #64748b; }
+.notif-body { flex: 1; min-width: 0; }
+.notif .n-title { font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.notif.unread .n-title { font-weight: 700; }
+.n-dot { width: 7px; height: 7px; border-radius: 50%; background: #6366f1; display: inline-block; }
+.notif .n-msg { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.notif .n-time { font-size: 10.5px; color: #94a3b8; margin-top: 4px; }
+.notif-del { opacity: 0; transition: opacity .15s; }
+.notif:hover .notif-del { opacity: 1; }
+.dropdown-foot { display: block; padding: 10px 14px; font-size: 12px; color: var(--primary); font-weight: 600; text-align: center; border-top: 1px solid var(--border); }
+.dropdown-foot:hover { background: var(--surface-soft); }
+.notif-list { display: flex; flex-direction: column; }
+.notif-row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+.notif-row.unread { background: #f8faff; }
+.notif-row:hover { background: var(--surface-soft); }
+.notif-row .n-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.notif-row.unread .n-title { font-weight: 700; }
+.notif-row .n-msg { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.notif-row .n-time { font-size: 11px; color: #94a3b8; margin-top: 4px; }
