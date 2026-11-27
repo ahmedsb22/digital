@@ -8,5 +8,8 @@ httpx==0.28.1
 PyYAML==6.0.3
 prometheus-fastapi-instrumentator==8.1.0
 # Classifieur ML (POST /api/ai/classify) : modèle champion entraîné avec scikit-learn.
-scikit-learn==1.9.1
-joblib==1.6.0
+# Versions non épinglées : le modèle (pipeline TF-IDF + LogReg) se charge avec
+# toute version récente ; épingler une version de build locale casserait le
+# build CI (PyPI public) et l'image Docker.
+scikit-learn
+joblib
