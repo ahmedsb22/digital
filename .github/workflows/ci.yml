@@ -159,25 +159,3 @@ jobs:
           chmod +x kubectl
           ./kubectl kustomize deploy/k8s > /tmp/rendered.yaml
           kubeconform -strict -summary -ignore-missing-schemas /tmp/rendered.yaml
-
-  sonarqube:
-    name: Analyse statique (SonarCloud)
-    # Activer en définissant la variable de dépôt SONAR_ENABLED=true et le secret SONAR_TOKEN.
-    if: ${{ vars.SONAR_ENABLED == 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-      - name: Compiler pour l'analyse
-        run: mvn -B -DskipTests package
-      - name: Scanner avec SonarCloud
-        uses: SonarSource/sonarcloud-github-action@master
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
