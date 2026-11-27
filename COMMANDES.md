@@ -141,10 +141,11 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST http://localhost:8088/api/ticke
   -d '{"title":"x","description":"y","category":"INVALIDE"}'
 ```
 
-### 4.6 Base de connaissances (ingestion + recherche)
+### 4.6 Base de connaissances (liste + stats)
 ```bash
 curl -s http://localhost:8088/api/kb/stats -H "Authorization: Bearer $TOKEN" | jq
-curl -s "http://localhost:8088/api/kb/search?q=VPN&k=3" -H "Authorization: Bearer $TOKEN" | jq
+curl -s http://localhost:8088/api/kb/documents -H "Authorization: Bearer $TOKEN" | jq
+# Recherche documentaire -> via l'assistant IA (RAG) : /api/ai/chat (voir 4.7)
 ```
 
 ### 4.7 Chat RAG (sources citées) + streaming
@@ -186,8 +187,9 @@ docker exec smartdesk-postgres-1 psql -U support -d smartdesk_dw -c "select * fr
 
 ### 4.13 Évaluation RAG & ML
 ```bash
-python3 scripts/eval_rag.py --compare --min-recall 0.3
-AI_URL=http://127.0.0.1:8001 python3 scripts/eval_deepeval.py --no-judge
+# Dépendances hôte (une fois) : pip install httpx scikit-learn pandas joblib
+AI_URL=http://127.0.0.1:8001 python3 scripts/eval_rag.py --compare --min-recall 0.3
+AI_URL=http://127.0.0.1:8001 python3 scripts/eval_deepeval.py --no-judge   # (pip install deepeval)
 python3 data-platform/ml/train.py
 python3 scripts/eval_ml.py --fail-under-real 0.65
 cat docs/models/classification_report.md
@@ -209,14 +211,14 @@ docker exec smartdesk-kafka-1 /opt/kafka/bin/kafka-console-consumer.sh \
   --bootstrap-server localhost:9092 --topic ticket-events --from-beginning --max-messages 5
 ```
 
-## 6. Redis (cache)
-
+## 6. Redis (cache) — profil `cache`
 ```bash
-# Santé Redis
+# Redis n'est PAS démarré en profil core ; l'activer à la demande :
+COMPOSE_PARALLEL_LIMIT=1 docker compose --profile cache up -d redis
 docker exec smartdesk-redis-1 redis-cli ping            # PONG
-# Vérifier le cache (si CACHE_TYPE=redis)
 docker exec smartdesk-redis-1 redis-cli keys '*'
 docker exec smartdesk-redis-1 redis-cli dbsize
+# Pour que le service KB utilise Redis : CACHE_TYPE=redis (sinon cache mémoire).
 ```
 
 ## 7. Observabilité (à la demande)
