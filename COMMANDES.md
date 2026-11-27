@@ -1,66 +1,79 @@
-﻿# SmartDesk â€” Commandes & URLs de test
+﻿# SmartDesk — Commandes & URLs de test
 
-Plateforme microservices de support IT avec assistant RAG.
-Ce fichier liste **toutes les URLs** et **toutes les commandes** pour dÃ©marrer,
-tester et vÃ©rifier chaque fonctionnalitÃ© (WSL / Docker).
+Plateforme microservices de support IT avec assistant RAG, FinOps/ROI et MLOps.
+Ce fichier liste **toutes les URLs** et **tous les scénarios** pour démarrer,
+tester et vérifier chaque fonctionnalité (WSL / Docker).
 
-> Ports hÃ´te (voir `.env`) : frontend `3000`, gateway `8088`, IA `8001`,
+> Ports hôte (voir `.env`) : frontend `3000`, gateway `8088`, IA `8001`,
 > auth `8081`, tickets `8082`, base de connaissances `8083`, notifications `8084`,
 > PostgreSQL `5433`, Kafka `9092`, Ollama `11435`, Redis `6379`,
 > Zipkin `9411`, Prometheus `9091`, Grafana `3001`, Metabase `3030` (optionnel).
 
 ---
 
-## 1. DÃ©marrage
+## 1. Démarrage (build rapide)
 
 ```bash
 cd /mnt/c/Users/user/Desktop/futur1
 
-# CÅ“ur (Postgres + 5 services + IA + frontend)
-docker compose --profile core down
-docker compose --profile core up -d --build
+# Arrêt propre
+docker compose --profile core --profile data --profile observability down
 
-# EntrepÃ´t de donnÃ©es (dbt) â€” sans Metabase (lÃ©ger)
-docker compose --profile data up -d dbt-runner
+# Cœur (Postgres + 5 services + IA + frontend) — build séquentiel (4 Go)
+COMPOSE_PARALLEL_LIMIT=1 docker compose --profile core up -d --build
 
-# ObservabilitÃ© (Zipkin + Prometheus + Grafana)
-docker compose --profile observability up -d
+# Entrepôt (dbt) — léger, sans Metabase
+COMPOSE_PARALLEL_LIMIT=1 docker compose --profile data up -d --build dbt-runner
 
-# Ã‰tat
+# Observabilité (à la demande seulement)
+COMPOSE_PARALLEL_LIMIT=1 docker compose --profile observability up -d
+
+# État
 docker compose ps
 ```
 
-Attendre que l'IA soit **healthy** avant de tester le ROI :
+Attendre que l'IA soit **healthy** avant de tester le ROI/classifieur :
 ```bash
-until curl -sf http://localhost:8001/api/ai/health >/dev/null; do echo "â€¦ IA"; sleep 2; done
+until curl -sf http://localhost:8001/api/ai/health >/dev/null; do echo "… IA"; sleep 2; done
 ```
 
-ArrÃªt propre :
+> Build le plus rapide (sans Maven dans Docker) : `mvn -B -DskipTests -Dmaven.test.skip=true package`
+> puis `COMPOSE_PARALLEL_LIMIT=1 docker compose -f docker-compose.prebuilt.yml --profile core up -d`.
+
+Arrêt propre :
 ```bash
 docker compose --profile core --profile data --profile observability down
 ```
 
 ---
 
-## 2. URLs Ã  tester
+## 2. Toutes les URLs
 
-| URL | Ã€ tester |
+| URL | Rôle |
 |---|---|
 | http://localhost:3000 | Frontend (login `admin@smartdesk.io` / `Admin@12345`) |
 | http://localhost:3000/#/roi | **Dashboard ROI & FinOps** (admin/agent) |
-| http://localhost:8088 | Passerelle (redirige vers le frontend â€” normal) |
-| http://localhost:8088/actuator/health | SantÃ© passerelle |
-| http://localhost:8001/docs | **Swagger** du service IA |
-| http://localhost:8001/api/ai/health | SantÃ© IA (fournisseur LLM, embeddings) |
+| http://localhost:3000/#/dashboard | Vue d'ensemble |
+| http://localhost:3000/#/chat | Assistant IA (RAG) |
+| http://localhost:3000/#/tickets | Tickets |
+| http://localhost:3000/#/kb | Base de connaissances |
+| http://localhost:3000/#/users | Utilisateurs (admin) |
+| http://localhost:8088 | Passerelle (redirige vers le frontend — normal) |
+| http://localhost:8088/actuator/health | Santé passerelle |
+| http://localhost:8088/api | Infos routes (JSON) |
+| http://localhost:8001/docs | **Swagger IA** (FastAPI) |
+| http://localhost:8001/api/ai/health | Santé IA (LLM, embeddings, nb docs) |
+| http://localhost:8001/api/ai/ready | Readiness (DB + modèle) |
 | http://localhost:8081/swagger-ui.html | Swagger Auth |
 | http://localhost:8082/swagger-ui.html | Swagger Tickets |
 | http://localhost:8083/swagger-ui.html | Swagger Base de connaissances |
 | http://localhost:8084/swagger-ui.html | Swagger Notifications |
 | http://localhost:8088/swagger-ui.html | Swagger Gateway |
-| http://localhost:9411 | Zipkin (traces) |
-| http://localhost:9091 | Prometheus (cibles `smartdesk-*`) |
-| http://localhost:3001 | Grafana (`admin` / `admin`) |
-| http://localhost:3030 | Metabase (optionnel, non installÃ© par dÃ©faut) |
+| http://localhost:9411 | Zipkin (traces) — profil observability |
+| http://localhost:9411/zipkin/ | Zipkin UI |
+| http://localhost:9091 | Prometheus (cibles `smartdesk-*`) — profil observability |
+| http://localhost:3001 | Grafana (`admin`/`admin`) — profil observability |
+| http://localhost:3030 | Metabase (optionnel, non installé par défaut) |
 
 ---
 
@@ -75,100 +88,152 @@ echo "$TOKEN"
 
 ---
 
-## 4. ScÃ©narios de test
+## 4. Scénarios de test (tous les fonctionnels)
 
-### 4.1 SantÃ© & base
+### 4.1 Santé & readiness
 ```bash
 curl -s http://localhost:8001/api/ai/health | jq
-docker exec smartdesk-postgres-1 psql -U support -d ai_db -c "\dt"
-docker exec smartdesk-postgres-1 psql -U support -d ai_db -c "select * from v_roi_daily;"
-docker exec smartdesk-postgres-1 psql -U support -d ai_db -c "select * from flyway_schema_history order by installed_rank;"
+curl -s http://localhost:8001/api/ai/ready | jq
+curl -s http://localhost:8088/actuator/health | jq
+docker compose ps
 ```
 
-### 4.2 FinOps / ROI (temps rÃ©el)
+### 4.2 Base de données (6 bases)
 ```bash
-# CoÃ»t + tokens par appel (l'IA journalise cost_usd)
+docker exec -it smartdesk-postgres-1 psql -U support -d postgres -c "\l"
+docker exec smartdesk-postgres-1 psql -U support -d ai_db -c "\dt"
+docker exec smartdesk-postgres-1 psql -U support -d ai_db -c "select version,success from flyway_schema_history order by installed_rank;"
+```
+
+### 4.3 FinOps / ROI (temps réel)
+```bash
+# Un appel LLM journalise cost_usd + tokens
 curl -s -X POST http://localhost:8088/api/ai/chat -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' -d '{"message":"Comment me connecter au VPN ?"}' | jq '.answer'
 docker exec smartdesk-postgres-1 psql -U support -d ai_db -c \
   "select provider,model,prompt_tokens,output_tokens,cost_usd,status from llm_calls order by id desc limit 5;"
 
-# SynthÃ¨se + sÃ©rie quotidienne (page ROI)
+# Synthèse + série quotidienne (page ROI)
 curl -s http://localhost:8088/api/ai/roi/summary -H "Authorization: Bearer $TOKEN" | jq
 curl -s "http://localhost:8088/api/ai/roi/daily?days=30" -H "Authorization: Bearer $TOKEN" | jq
+docker exec smartdesk-postgres-1 psql -U support -d ai_db -c "select * from v_roi_daily;"
 ```
 
-### 4.3 Classifieur ML (champion)
+### 4.4 Classifieur ML (champion, calibré + abstention)
 ```bash
 curl -s -X POST http://localhost:8088/api/ai/classify -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
-  -d '{"subject":"VPN ne se connecte plus","description":"accÃ¨s distant impossible"}' | jq
+  -d '{"subject":"VPN ne se connecte plus","description":"accès distant impossible"}' | jq
+# Réponse ambiguë -> category "OTHER" (abstention, validation humaine)
+curl -s -X POST http://localhost:8088/api/ai/classify -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' -d '{"subject":"ça marche pas","description":"??"}' | jq
 ```
 
-### 4.4 Tickets (dont enum invalide â†’ 400)
+### 4.5 Tickets (CRUD + enum invalide -> 400)
 ```bash
-# Lister
 curl -s http://localhost:8088/api/tickets -H "Authorization: Bearer $TOKEN" | jq '.[0]'
-# CrÃ©er
 curl -s -X POST http://localhost:8088/api/tickets -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
-  -d '{"title":"VPN HS","description":"accÃ¨s distant impossible","category":"NETWORK","priority":"HIGH"}' | jq
-# Enum invalide -> doit renvoyer 400 (et non 500)
+  -d '{"title":"VPN HS","description":"accès distant impossible","category":"NETWORK","priority":"HIGH"}' | jq
+# Enum invalide -> 400 (et non 500)
 curl -s -o /dev/null -w '%{http_code}\n' -X POST http://localhost:8088/api/tickets \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"title":"x","description":"y","category":"INVALIDE"}'
 ```
 
-### 4.5 Base de connaissances (ingestion + recherche)
+### 4.6 Base de connaissances (ingestion + recherche)
 ```bash
 curl -s http://localhost:8088/api/kb/stats -H "Authorization: Bearer $TOKEN" | jq
 curl -s "http://localhost:8088/api/kb/search?q=VPN&k=3" -H "Authorization: Bearer $TOKEN" | jq
 ```
 
-### 4.6 Chat RAG (sources citÃ©es)
+### 4.7 Chat RAG (sources citées) + streaming
 ```bash
 curl -s -X POST http://localhost:8088/api/ai/chat -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{"message":"Comment configurer Outlook sur un nouveau poste ?"}' | jq '{answer, sources}'
 ```
 
-### 4.7 EntrepÃ´t (marts) + qualitÃ©
+### 4.8 Conversations & feedback
+```bash
+curl -s "http://localhost:8088/api/ai/conversations?user_id=$USER_ID" -H "Authorization: Bearer $TOKEN" | jq
+curl -s -X POST http://localhost:8088/api/ai/feedback -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' -d '{"request_id":"...","rating":1}' | jq
+```
+
+### 4.9 Notifications
+```bash
+curl -s "http://localhost:8088/api/notifications?limit=20" -H "Authorization: Bearer $TOKEN" | jq
+curl -s http://localhost:8088/api/notifications/unread-count -H "Authorization: Bearer $TOKEN" | jq
+```
+
+### 4.10 Utilisateurs (admin)
+```bash
+curl -s http://localhost:8088/api/auth/users -H "Authorization: Bearer $TOKEN" | jq
+curl -s http://localhost:8088/api/auth/stats -H "Authorization: Bearer $TOKEN" | jq
+```
+
+### 4.11 Embeddings mxbai
+```bash
+curl -s http://localhost:8001/api/ai/health | jq '.embedding_provider'   # ollama:mxbai-embed-large
+```
+
+### 4.12 Entrepôt (marts) + qualité
 ```bash
 docker compose logs dbt-runner
 docker exec smartdesk-postgres-1 psql -U support -d smartdesk_dw -c "select * from marts.mart_roi_daily limit 5;"
 ```
 
-### 4.8 Embeddings mxbai
+### 4.13 Évaluation RAG & ML
 ```bash
-curl -s http://localhost:8001/api/ai/health | jq '.embedding_provider'   # ollama:mxbai-embed-large
-```
-
-### 4.9 Ã‰valuation RAG (retrieval)
-```bash
-python3 scripts/eval_rag.py --compare --min-recall 0.0
+python3 scripts/eval_rag.py --compare --min-recall 0.3
 AI_URL=http://127.0.0.1:8001 python3 scripts/eval_deepeval.py --no-judge
+python3 data-platform/ml/train.py
+python3 scripts/eval_ml.py --fail-under-real 0.65
+cat docs/models/classification_report.md
 ```
 
 ---
 
-## 5. ObservabilitÃ©
+## 5. Kafka (bus d'événements)
+
 ```bash
-docker compose --profile observability up -d
-# Zipkin : http://localhost:9411
-# Prometheus : http://localhost:9091  (targets: smartdesk-*)
-# Grafana : http://localhost:3001 (admin/admin)
+# Liste des topics
+docker exec smartdesk-kafka-1 /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
+# Créer un ticket (déclenche un événement) puis vérifier les notifications
+curl -s -X POST http://localhost:8088/api/tickets -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Test Kafka","description":"vérif event","category":"OTHER","priority":"LOW"}' >/dev/null
+# Consommer le topic (Ctrl+C pour arrêter)
+docker exec smartdesk-kafka-1 /opt/kafka/bin/kafka-console-consumer.sh \
+  --bootstrap-server localhost:9092 --topic ticket-events --from-beginning --max-messages 5
 ```
 
-## 6. Base de donnÃ©es
+## 6. Redis (cache)
+
 ```bash
-docker exec -it smartdesk-postgres-1 psql -U support -d postgres -c "\l"
-# Bases : auth_db, ticket_db, kb_db, notification_db, ai_db, smartdesk_dw
+# Santé Redis
+docker exec smartdesk-redis-1 redis-cli ping            # PONG
+# Vérifier le cache (si CACHE_TYPE=redis)
+docker exec smartdesk-redis-1 redis-cli keys '*'
+docker exec smartdesk-redis-1 redis-cli dbsize
 ```
 
-## 7. DÃ©pannage
+## 7. Observabilité (à la demande)
+```bash
+COMPOSE_PARALLEL_LIMIT=1 docker compose --profile observability up -d
+# Zipkin : http://localhost:9411/zipkin/   (activer TRACING_ENABLED=true au démarrage)
+# Prometheus : http://localhost:9091  (targets smartdesk-*)
+# Grafana : http://localhost:3001 (admin/admin) -> dashboard "ROI & FinOps" (datasource PostgreSQL)
+```
+
+## 8. Dépannage
 ```bash
 docker compose logs -f ai-assistant-service        # migrations, embeddings, LLM
 docker compose logs -f api-gateway                 # routes, CORS
+docker compose logs -f ticket-service              # enum 400, Kafka
 docker compose ps                                  # healthy / starting
 docker exec smartdesk-postgres-1 psql -U support -d ai_db -c "select * from flyway_schema_history;"
+docker exec smartdesk-redis-1 redis-cli ping
+docker exec smartdesk-kafka-1 /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
 ```
