@@ -1,18 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { api } from '../api.js'
 import { formatDate } from '../utils.js'
 
-function money(value) {
-  const number = Number(value || 0)
-  return number.toLocaleString('fr-FR', { style: 'currency', currency: 'USD', maximumFractionDigits: 4 })
-}
-function compact(value) {
-  return Number(value || 0).toLocaleString('fr-FR')
-}
+const money = (v) => Number(v || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'USD', maximumFractionDigits: 4 })
+const compact = (v) => Number(v || 0).toLocaleString('fr-FR')
 
-function Kpi({ label, value, hint, tone, icon }) {
+function Kpi({ label, value, hint, tone = 'indigo', icon }) {
   return (
-    <div className={`kpi kpi-${tone || 'indigo'}`}>
+    <div className={`kpi kpi-${tone}`}>
       <div className="kpi-icon">{icon}</div>
       <div className="kpi-body">
         <div className="kpi-label">{label}</div>
@@ -23,25 +18,64 @@ function Kpi({ label, value, hint, tone, icon }) {
   )
 }
 
-function BarChart({ rows, valueKey, format, label, ariaLabel }) {
-  const max = Math.max(0.0001, ...rows.map((r) => Number(r[valueKey]) || 0))
+function Gauge({ value, label }) {
+  const pct = Math.max(0, Math.min(100, value || 0))
   return (
-    <div className="bar-chart" role="img" aria-label={ariaLabel}>
-      {rows.map((row) => (
-        <div key={row.report_date} className="bar-row">
-          <div className="bar-label">{formatDate(row.report_date).slice(0, 10)}</div>
-          <div className="bar-track">
-            <div className="bar-fill" style={{ width: `${Math.max(2, ((Number(row[valueKey]) || 0) / max) * 100)}%` }} />
-          </div>
-          <div className="bar-value">{format(row[valueKey])}</div>
-        </div>
-      ))}
-      {rows.length === 0 && <div className="bar-empty">{label}</div>}
+    <div className="gauge">
+      <div className="gauge-ring" style={{ background: `conic-gradient(#10b981 ${pct}%, #e2e8f0 0)` }}>
+        <div className="gauge-hole"><span>{pct}%</span></div>
+      </div>
+      <div className="gauge-label">{label}</div>
     </div>
   )
 }
 
-export default function RoiPage({ user }) {
+function AreaChart({ rows, valueKey, format, color = '#6366f1', ariaLabel }) {
+  const data = rows.map((r) => Number(r[valueKey]) || 0)
+  const w = 520, h = 160, pad = 8
+  const max = Math.max(0.0001, ...data)
+  const n = data.length
+  const pts = data.map((v, i) => {
+    const x = pad + (n <= 1 ? 0 : (i / (n - 1)) * (w - 2 * pad))
+    const y = h - pad - (v / max) * (h - 2 * pad)
+    return [x, y]
+  })
+  const line = pts.map((p) => p.join(',')).join(' ')
+  const area = `0,${h - pad} ${line} ${w - pad},${h - pad}`
+  if (n === 0) return <div className="chart-empty">Aucune donnée</div>
+  return (
+    <svg className="area-chart" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={ariaLabel} preserveAspectRatio="none">
+      <polygon points={area} fill={color} opacity="0.12" />
+      <polyline points={line} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+      {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="3" fill={color} />)}
+    </svg>
+  )
+}
+
+function StackedBars({ rows }) {
+  const data = rows.slice(-14)
+  const max = Math.max(1, ...data.map((r) => (Number(r.total_prompt_tokens) || 0) + (Number(r.total_output_tokens) || 0)))
+  if (data.length === 0) return <div className="chart-empty">Aucune donnée</div>
+  return (
+    <div className="stacked-bars">
+      {data.map((r) => {
+        const p = Number(r.total_prompt_tokens) || 0
+        const o = Number(r.total_output_tokens) || 0
+        const total = p + o
+        return (
+          <div key={r.report_date} className="sb-col" title={`${formatDate(r.report_date).slice(0, 10)} · ${compact(total)} tokens`}>
+            <div className="sb-stack" style={{ height: `${(total / max) * 100}%` }}>
+              <div className="sb-seg sb-out" style={{ flex: o }} />
+              <div className="sb-seg sb-in" style={{ flex: p }} />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+export default function RoiPage() {
   const [summary, setSummary] = useState(null)
   const [daily, setDaily] = useState([])
   const [days, setDays] = useState(30)
@@ -66,14 +100,17 @@ export default function RoiPage({ user }) {
   const model = summary?.model || {}
   const totalTokens = (totals.total_prompt_tokens || 0) + (totals.total_output_tokens || 0)
   const successRate = totals.total_calls ? Math.round((totals.successful_calls / totals.total_calls) * 100) : 0
-  const chart = [...daily].reverse()
+  const chart = useMemo(() => [...daily].reverse(), [daily])
+  const avgLatency = chart.length ? Math.round(chart.reduce((s, r) => s + (r.avg_latency_ms || 0), 0) / chart.length) : 0
+  const fbTotal = (totals.positive_feedback || 0) + (totals.negative_feedback || 0)
+  const fbPos = fbTotal ? Math.round(((totals.positive_feedback || 0) / fbTotal) * 100) : 0
 
   return (
     <div className="dashboard">
       <div className="page-head">
         <div>
           <h2 style={{ fontSize: 20 }}>ROI &amp; FinOps</h2>
-          <p>Coût des appels LLM, retours utilisateurs et valeur estimée.</p>
+          <p>Coût des appels LLM, qualité, retours utilisateurs et valeur estimée.</p>
           <span className="live-badge">● Temps réel · v_roi_daily</span>
         </div>
         <div className="toolbar" style={{ margin: 0 }}>
@@ -89,13 +126,15 @@ export default function RoiPage({ user }) {
 
       <section className="kpi-grid">
         {loading ? (
-          Array.from({ length: 4 }).map((_, i) => <div key={i} className="kpi skeleton" />)
+          Array.from({ length: 6 }).map((_, i) => <div key={i} className="kpi skeleton" />)
         ) : (
           <>
             <Kpi icon="＄" tone="emerald" label="Coût LLM cumulé" value={money(totals.total_cost_usd)} hint={`${compact(totals.total_calls)} appels`} />
-            <Kpi icon="◔" tone="indigo" label="Taux de succès" value={`${successRate} %`} hint={`${compact(totals.successful_calls)} réussis`} />
             <Kpi icon="⬡" tone="cyan" label="Tokens consommés" value={compact(totalTokens)} hint="prompt + complétion" />
-            <Kpi icon="✦" tone="amber" label="Valeur nette estimée" value={money(totals.estimated_net_value)} hint="déflection − coût (ADR 0004)" />
+            <Kpi icon="✦" tone="amber" label="Valeur nette estimée" value={money(totals.estimated_net_value)} hint="déflection − coût" />
+            <Kpi icon="◔" tone="indigo" label="Latence moyenne" value={`${avgLatency} ms`} hint="sur la période" />
+            <Kpi icon="👍" tone="emerald" label="Feedback positif" value={`${fbPos} %`} hint={`${compact(totals.positive_feedback)} / ${compact(fbTotal)}`} />
+            <Kpi icon="◈" tone="slate" label="Appels réussis" value={compact(totals.successful_calls)} hint={`sur ${compact(totals.total_calls)}`} />
           </>
         )}
       </section>
@@ -104,50 +143,45 @@ export default function RoiPage({ user }) {
         <section className="card dash-card">
           <div className="dash-card-head">
             <div>
-              <h3>Coût quotidien des appels LLM</h3>
-              <p>Estimation FinOps par jour (USD) — vue temps réel.</p>
+              <h3>Coût LLM quotidien</h3>
+              <p>Estimation FinOps (USD) — courbe de tendance.</p>
             </div>
           </div>
-          {loading ? <div className="dash-empty skeleton-lines" /> : (
-            <BarChart rows={chart} valueKey="total_cost_usd" format={money} label="Aucune donnée" ariaLabel="Coût LLM par jour" />
-          )}
+          {loading ? <div className="dash-empty skeleton-lines" /> : <AreaChart rows={chart} valueKey="total_cost_usd" format={money} ariaLabel="Coût LLM par jour" />}
+          <div className="chart-legend"><span className="dot" style={{ background: '#6366f1' }} /> Coût (USD)</div>
         </section>
 
         <section className="card dash-card">
           <div className="dash-card-head">
             <div>
-              <h3>Tokens consommés / jour</h3>
-              <p>Prompt + complétion (volume).</p>
+              <h3>Tokens par jour</h3>
+              <p>Prompt (bas) + complétion (haut).</p>
             </div>
           </div>
-          {loading ? <div className="dash-empty skeleton-lines" /> : (
-            <BarChart rows={chart} valueKey="total_output_tokens" format={compact} label="Aucune donnée" ariaLabel="Tokens par jour" />
-          )}
+          {loading ? <div className="dash-empty skeleton-lines" /> : <StackedBars rows={chart} />}
+          <div className="chart-legend">
+            <span className="dot" style={{ background: '#22d3ee' }} /> Prompt
+            <span className="dot" style={{ background: '#6366f1' }} /> Complétion
+          </div>
         </section>
 
         <aside className="dash-side">
-          <section className="card dash-card">
-            <div className="dash-card-head">
-              <div>
-                <h3>Retours utilisateurs</h3>
-                <p>Feedback 👍 / 👎 sur les réponses.</p>
-              </div>
-            </div>
-            <div className="health-row"><span>Positifs</span><strong>{compact(totals.positive_feedback)}</strong></div>
-            <div className="health-row"><span>Négatifs</span><strong>{compact(totals.negative_feedback)}</strong></div>
+          <section className="card dash-card gauge-card">
+            <div className="dash-card-head"><div><h3>Qualité de service</h3><p>Taux de succès des appels LLM.</p></div></div>
+            <Gauge value={successRate} label="appels réussis" />
           </section>
 
           <section className="card dash-card assistant-card">
             <div className="assistant-orb">✦</div>
             <h3>Modèle champion (ML)</h3>
-            {model.available ? (
-              <p>Catégorisation automatique des tickets, validée par l’humain.</p>
-            ) : (
-              <p>Modèle non entraîné : la suggestion de catégorie est indisponible.</p>
-            )}
-            <div className="health-row"><span>F1 (macro)</span><strong>{model.f1 != null ? Number(model.f1).toFixed(3) : '—'}</strong></div>
+            <p className="model-role">Classifie automatiquement les tickets en 5 catégories pour accélérer le tri ; la suggestion est <strong>toujours validée par un humain</strong>.</p>
+            <div className="model-f1">
+              <span>F1 (test réel)</span>
+              <strong>{model.real_f1 != null ? Number(model.real_f1).toFixed(3) : (model.f1 != null ? Number(model.f1).toFixed(3) : '—')}</strong>
+            </div>
+            <div className="health-row"><span>F1 synthétique</span><strong>{model.f1 != null ? Number(model.f1).toFixed(3) : '—'}</strong></div>
+            <div className="health-row"><span>Seuil d'abstention</span><strong>{model.abstention_threshold != null ? model.abstention_threshold : '—'}</strong></div>
             <div className="health-row sha-row"><span>SHA dataset</span><code className="sha">{model.dataset_sha || '—'}</code></div>
-            <div className="assistant-foot">source : {model.source || 'ml:champion'} · promotion F1 ≥ champion + 0,02</div>
           </section>
         </aside>
       </div>

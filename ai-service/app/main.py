@@ -353,6 +353,9 @@ def _champion_meta() -> dict:
                 return {
                     "available": (base / "champion.joblib").exists(),
                     "f1": data.get("f1"),
+                    "real_f1": data.get("real_f1"),
+                    "cv_f1_mean": data.get("cv_f1_mean"),
+                    "abstention_threshold": data.get("abstention_threshold"),
                     "dataset_sha": data.get("dataset_sha"),
                     "source": "ml:champion",
                 }

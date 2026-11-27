@@ -285,3 +285,18 @@ mvn -B -pl services/ticket-service -am test   # ticket-service (enum 400, 201)
 ### 9.6 CI (déclenchée au push)
 - Backend (mvn verify), IA (compile + pip-audit), **ml-eval** (F1 réel bloquant),
   frontend (build), Trivy, manifestes (kubeconform), **rag-eval** (bloquant), DeepEval.
+
+---
+
+## 10. Concepts d'infra — où les voir / visualiser
+Ces notions n'ont pas d'UI dédiée (elles sont transverses) ; on les observe via logs/observabilité :
+
+| Concept | Où le voir |
+|---|---|
+| **dbt** (staging/marts) | `docker compose logs dbt-runner` ; `select * from smartdesk_dw.marts.mart_roi_daily;` |
+| **Kafka** (events) | `kafka-topics.sh --list` ; `kafka-console-consumer.sh --topic ticket-events` ; notifications UI |
+| **Embeddings** (mxbai) | `curl -s localhost:8001/api/ai/health \| jq .embedding_provider` |
+| **Flyway** (migrations ai_db) | `select * from ai_db.flyway_schema_history;` |
+| **FinOps / temps réel** | page **ROI & FinOps** (`#/roi`) + `v_roi_daily` + Prometheus `llm_cost_usd_total` |
+| **MLOps** (champion) | page ROI (F1 réel/synthétique, SHA, seuil) + `docs/models/` |
+| **Traces / métriques** | Zipkin `:9411`, Prometheus `:9091`, Grafana `:3001` |

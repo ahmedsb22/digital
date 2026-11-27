@@ -54,7 +54,7 @@ const ROUTES = {
   },
   notifications: {
     label: 'Notifications',
-    icon: '🔔',
+    icon: '❖',
     title: 'Notifications',
     subtitle: 'Suivez l’activité de vos tickets',
   },
