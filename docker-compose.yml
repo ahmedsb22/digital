@@ -44,6 +44,28 @@ services:
       timeout: 5s
       retries: 20
 
+  # Crée les bases manquantes à chaque démarrage. `db/init` ne s'exécute que sur
+  # un volume vierge : sans ce service, un volume pgdata plus ancien n'a pas
+  # notification_db/ai_db et les services concernés échouent au démarrage.
+  postgres-init:
+    profiles: ["core"]
+    image: pgvector/pgvector:pg16
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: support_pass
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        set -e;
+        for db in ticket_db kb_db notification_db ai_db smartdesk_dw; do
+          exists=$$(psql -h postgres -U support -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$$db'");
+          [ "$$exists" = "1" ] || psql -h postgres -U support -d postgres -c "CREATE DATABASE $$db OWNER support";
+        done;
+        psql -h postgres -U support -d ai_db -c "CREATE EXTENSION IF NOT EXISTS vector"
+
   # Broker KRaft mono-nœud : aucun ZooKeeper, adapté à une démonstration et à un
   # cluster Kubernetes de test (voir deploy/k8s/kafka.yaml pour l'équivalent).
   kafka:
@@ -140,11 +162,19 @@ services:
       MAIL_PORT: ${MAIL_PORT:-587}
       MAIL_USERNAME: ${MAIL_USERNAME:-}
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
-      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-true}
-      MAIL_STARTTLS: ${MAIL_STARTTLS:-true}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-false}
       MAIL_FROM: ${MAIL_FROM:-no-reply@smartdesk.io}
+      # SMTP optionnel : la sonde de santé Mail ne doit jamais rendre le
+      # service "unhealthy" quand aucun serveur SMTP n'est configuré.
+      MANAGEMENT_HEALTH_MAIL_ENABLED: "false"
       PASSWORD_RESET_URL_BASE: ${PASSWORD_RESET_URL_BASE:-http://localhost:3000/#/reset}
       APP_SEED_ENABLED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
     ports:
       - "8081:8081"
     healthcheck:
@@ -176,8 +206,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
       notification-service:
-        condition: service_healthy
+        condition: service_started
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8082/actuator/health || exit 1"]
       interval: 15s
@@ -202,6 +234,10 @@ services:
       # Mémoire par défaut ; redis quand le profil "cache" est actif.
       CACHE_TYPE: ${CACHE_TYPE:-simple}
       REDIS_HOST: redis
+      # Désactive explicitement la sonde Redis quand le cache mémoire est utilisé.
+      # (fonctionne aussi avec une image construite avant l'ajout de la propriété)
+      REDIS_HEALTH_ENABLED: "false"
+      MANAGEMENT_HEALTH_REDIS_ENABLED: "false"
       APP_KB_SEED_ENABLED: "true"
     volumes:
       - kb-storage:/data/kb
@@ -210,8 +246,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
       ai-assistant-service:
-        condition: service_healthy
+        condition: service_started
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8083/actuator/health || exit 1"]
       interval: 15s
@@ -231,6 +269,11 @@ services:
       <<: *java-env
       SERVER_PORT: "8084"
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/notification_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
     ports:
       - "8084:8084"
     healthcheck:
@@ -280,6 +323,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
 
   api-gateway:
     profiles: ["core"]
@@ -297,19 +342,22 @@ services:
       KB_SERVICE_URL: http://knowledge-base-service:8083
       NOTIFICATION_SERVICE_URL: http://notification-service:8084
       AI_SERVICE_URL: http://ai-assistant-service:8000
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
     ports:
       - "${GATEWAY_HOST_PORT:-8080}:8080"
+    # Seule l'authentification est indispensable au login. Les autres services
+    # peuvent démarrer ensuite : une IA sans Ollama ne doit pas bloquer l'accès.
     depends_on:
       auth-service:
         condition: service_healthy
       ticket-service:
-        condition: service_healthy
+        condition: service_started
       knowledge-base-service:
-        condition: service_healthy
+        condition: service_started
       notification-service:
-        condition: service_healthy
+        condition: service_started
       ai-assistant-service:
-        condition: service_healthy
+        condition: service_started
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health || exit 1"]
       interval: 15s

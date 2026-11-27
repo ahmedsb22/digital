@@ -199,18 +199,23 @@ docker compose --profile core up -d --build
 | URL | Description |
 |---|---|
 | http://localhost:3000 | Frontend (nginx, proxy `/api` vers le gateway) |
-| http://localhost:8080 | API gateway |
-| http://localhost:8000 | Service IA |
-| localhost:5432 | PostgreSQL (`support` / `support_pass`) |
+| http://localhost:8088 | API gateway (`GATEWAY_HOST_PORT`) |
+| http://localhost:8001 | Service IA (`AI_HOST_PORT`) |
+| localhost:5433 | PostgreSQL (`support` / `support_pass`, `POSTGRES_HOST_PORT`) |
+
+> Les ports **8081 à 8084 sont internes** aux conteneurs. Les appeler directement
+> renvoie 500 (en-têtes `X-User-Id` / `X-User-Role` absents) : passez toujours par
+> la gateway, sur **8088**. Le port 8085 est celui du mode local, pas de Docker.
 
 Sans override, le service IA utilise l'Ollama de l'hôte via
-`OLLAMA_URL=http://host.docker.internal:11434` et `extra_hosts: host-gateway` : aucune
+`DOCKER_OLLAMA_URL=http://host.docker.internal:11434` et `extra_hosts: host-gateway` : aucune
 image Ollama n'est nécessaire et les modèles déjà installés sont réutilisés. Les services
 `ollama` et `ollama-pull` sont derrière le profil `ollama` ; l'override force
 `OLLAMA_URL=http://ollama:11434` et attend `ollama-pull` avant de démarrer l'IA.
 Pour qu'un conteneur puisse joindre un Ollama hôte sous Linux, celui-ci doit écouter sur
 `0.0.0.0:11434` (`OLLAMA_HOST=0.0.0.0:11434 ollama serve`). Le premier démarrage
-construit les 5 jars, initialise les 5 bases via `db/init/01-databases.sql` et indexe les
+construit les 5 jars, initialise les bases via `db/init/01-databases.sql` puis le service
+`postgres-init` (idempotent, même sur un volume `pgdata` réutilisé), et indexe les
 documents de démonstration.
 
 ### Ports et variante faible ressource
