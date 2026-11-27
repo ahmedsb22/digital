@@ -12,7 +12,7 @@ import uuid
 
 import httpx
 
-BASE = os.environ.get("GATEWAY_URL", "http://127.0.0.1:8085")
+BASE = os.environ.get("GATEWAY_URL", "http://127.0.0.1:8088")
 AGENT = ("agent@smartdesk.io", "Agent@12345")
 ADMIN = ("admin@smartdesk.io", "Admin@12345")
 
