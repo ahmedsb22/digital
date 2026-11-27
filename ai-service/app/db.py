@@ -113,8 +113,9 @@ def run_migrations() -> None:
 
 
 def init_schema() -> None:
-    """Prépare le schéma : migrations versionnées + index vectoriel HNSW."""
+    """Prépare le schéma : migrations versionnées + objets critiques + index HNSW."""
     run_migrations()
+    _ensure_objects()
     with connection() as conn:
         with conn.cursor() as cur:
             try:
@@ -125,6 +126,57 @@ def init_schema() -> None:
                 log.info("Index HNSW disponible pour la recherche vectorielle")
             except Exception as exc:  # extension ancienne : repli sans index approximatif
                 log.warning("Index HNSW indisponible (%s), recherche exacte utilisée", exc)
+
+
+# Vue temps réel (ADR 0004) créée indépendamment du découpage des fichiers de
+# migration : garantit la présence de `v_roi_daily` à chaque démarrage.
+_ROI_VIEW_SQL = """
+CREATE OR REPLACE VIEW v_roi_daily AS
+WITH calls AS (
+    SELECT DATE(created_at) AS report_date,
+           COUNT(*) AS total_calls,
+           COUNT(*) FILTER (WHERE status = 'ok') AS successful_calls,
+           COUNT(*) FILTER (WHERE status <> 'ok') AS failed_calls,
+           COALESCE(SUM(prompt_tokens), 0) AS total_prompt_tokens,
+           COALESCE(SUM(output_tokens), 0) AS total_output_tokens,
+           COALESCE(SUM(cost_usd), 0) AS total_cost_usd,
+           ROUND(AVG(latency_ms)::numeric, 1) AS avg_latency_ms
+    FROM llm_calls
+    GROUP BY DATE(created_at)
+),
+fb AS (
+    SELECT DATE(created_at) AS report_date,
+           COUNT(*) FILTER (WHERE rating = 1) AS positive_feedback,
+           COUNT(*) FILTER (WHERE rating = -1) AS negative_feedback
+    FROM feedback
+    GROUP BY DATE(created_at)
+)
+SELECT COALESCE(c.report_date, f.report_date) AS report_date,
+       COALESCE(c.total_calls, 0) AS total_calls,
+       COALESCE(c.successful_calls, 0) AS successful_calls,
+       COALESCE(c.failed_calls, 0) AS failed_calls,
+       COALESCE(c.total_prompt_tokens, 0) AS total_prompt_tokens,
+       COALESCE(c.total_output_tokens, 0) AS total_output_tokens,
+       COALESCE(c.total_cost_usd, 0) AS total_cost_usd,
+       COALESCE(c.avg_latency_ms, 0) AS avg_latency_ms,
+       COALESCE(f.positive_feedback, 0) AS positive_feedback,
+       COALESCE(f.negative_feedback, 0) AS negative_feedback,
+       (COALESCE(f.positive_feedback, 0) * 0.5 * 25 - COALESCE(c.total_cost_usd, 0)) AS estimated_net_value
+FROM calls c
+FULL OUTER JOIN fb f ON c.report_date = f.report_date
+"""
+
+
+def _ensure_objects() -> None:
+    """Crée les objets critiques (colonne + vue) sans dépendre du runner versionné."""
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "ALTER TABLE llm_calls ADD COLUMN IF NOT EXISTS is_synthetic "
+                "BOOLEAN NOT NULL DEFAULT false"
+            )
+            cur.execute(_ROI_VIEW_SQL)
+    log.info("Objets critiques garantis (is_synthetic, v_roi_daily)")
 
 
 def database_ready() -> bool:
