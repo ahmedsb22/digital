@@ -239,3 +239,49 @@ docker exec smartdesk-postgres-1 psql -U support -d ai_db -c "select * from flyw
 docker exec smartdesk-redis-1 redis-cli ping
 docker exec smartdesk-kafka-1 /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
 ```
+
+---
+
+## 9. Tests automatisés du projet (à exécuter)
+
+> Prérequis : stack démarrée (`docker compose --profile core up -d`).
+> Les scripts Python demandent : `pip install httpx scikit-learn pandas joblib` (et `deepeval` pour DeepEval).
+
+### 9.1 Vérification d'état (rapide)
+```bash
+bash scripts/check_stack.sh            # codes HTTP de tous les services
+bash scripts/smoke_test.sh             # parcours login -> tickets -> KB -> IA
+```
+
+### 9.2 Bout-en-bout (E2E)
+```bash
+# Scénario complet (CRUD, RAG, agent, notifications) via gateway 8088
+python3 scripts/full_check.py
+# Scénario E2E historique
+python3 scripts/e2e_test.py
+# Vérification UI (Chrome requis, captures dans .run/ui/)
+python3 scripts/ui_check.py
+```
+
+### 9.3 Charge
+```bash
+python3 scripts/load_test.py           # 10 workers x 30 s sur http://localhost:8088
+```
+
+### 9.4 Qualité RAG & ML
+```bash
+AI_URL=http://127.0.0.1:8001 python3 scripts/eval_rag.py --compare --min-recall 0.3
+AI_URL=http://127.0.0.1:8001 python3 scripts/eval_deepeval.py --no-judge
+python3 data-platform/ml/train.py
+python3 scripts/eval_ml.py --fail-under-real 0.65
+```
+
+### 9.5 Tests unitaires / intégration (Java)
+```bash
+mvn -B test                                   # tous les tests (dont Testcontainers)
+mvn -B -pl services/ticket-service -am test   # ticket-service (enum 400, 201)
+```
+
+### 9.6 CI (déclenchée au push)
+- Backend (mvn verify), IA (compile + pip-audit), **ml-eval** (F1 réel bloquant),
+  frontend (build), Trivy, manifestes (kubeconform), **rag-eval** (bloquant), DeepEval.

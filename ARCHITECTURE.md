@@ -153,6 +153,8 @@ Plateforme **microservices** de support informatique avec **assistant RAG**,
   (`ApiExceptionHandler`, `JwtService`).
 - **ML** : `scripts/eval_ml.py` (F1 réel ≥ 0.65) en CI.
 - **RAG** : `eval_rag.py` (hit@5 ≥ 0.3) + DeepEval.
+- **Scripts** : `check_stack.sh`, `smoke_test.sh`, `full_check.py`, `e2e_test.py`,
+  `ui_check.py`, `load_test.py` (voir `COMMANDES.md` §9).
 
 ---
 
