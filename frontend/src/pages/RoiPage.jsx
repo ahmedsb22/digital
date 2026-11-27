@@ -32,22 +32,38 @@ function Gauge({ value, label }) {
 
 function AreaChart({ rows, valueKey, format, color = '#6366f1', ariaLabel }) {
   const data = rows.map((r) => Number(r[valueKey]) || 0)
-  const w = 520, h = 160, pad = 8
+  const w = 560, h = 200, padL = 64, padR = 12, padT = 12, padB = 26
   const max = Math.max(0.0001, ...data)
   const n = data.length
-  const pts = data.map((v, i) => {
-    const x = pad + (n <= 1 ? 0 : (i / (n - 1)) * (w - 2 * pad))
-    const y = h - pad - (v / max) * (h - 2 * pad)
-    return [x, y]
-  })
+  const innerW = w - padL - padR
+  const innerH = h - padT - padB
+  const x = (i) => padL + (n <= 1 ? innerW / 2 : (i / (n - 1)) * innerW)
+  const y = (v) => padT + innerH - (v / max) * innerH
+  const pts = data.map((v, i) => [x(i), y(v)])
   const line = pts.map((p) => p.join(',')).join(' ')
-  const area = `0,${h - pad} ${line} ${w - pad},${h - pad}`
+  const area = `${padL},${padT + innerH} ${line} ${padL + innerW},${padT + innerH}`
   if (n === 0) return <div className="chart-empty">Aucune donnée</div>
+  const yTicks = [0, 0.5, 1]
+  const xIdx = n <= 1 ? [0] : [0, Math.floor((n - 1) / 2), n - 1]
   return (
-    <svg className="area-chart" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={ariaLabel} preserveAspectRatio="none">
+    <svg className="area-chart" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={ariaLabel}>
+      {yTicks.map((t) => {
+        const yy = padT + innerH - t * innerH
+        return (
+          <g key={t}>
+            <line x1={padL} y1={yy} x2={padL + innerW} y2={yy} stroke="#eef2f7" strokeWidth="1" />
+            <text x={padL - 6} y={yy + 3} textAnchor="end" fontSize="9" fill="#94a3b8">{format(max * t)}</text>
+          </g>
+        )
+      })}
       <polygon points={area} fill={color} opacity="0.12" />
       <polyline points={line} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
       {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="3" fill={color} />)}
+      {xIdx.map((i) => (
+        <text key={i} x={x(i)} y={h - 8} textAnchor="middle" fontSize="9" fill="#94a3b8">
+          {formatDate(rows[i].report_date).slice(0, 10)}
+        </text>
+      ))}
     </svg>
   )
 }
@@ -131,7 +147,7 @@ export default function RoiPage() {
           <>
             <Kpi icon="＄" tone="emerald" label="Coût LLM cumulé" value={money(totals.total_cost_usd)} hint={`${compact(totals.total_calls)} appels`} />
             <Kpi icon="⬡" tone="cyan" label="Tokens consommés" value={compact(totalTokens)} hint="prompt + complétion" />
-            <Kpi icon="✦" tone="amber" label="Valeur nette estimée" value={money(totals.estimated_net_value)} hint="déflection − coût" />
+            <Kpi icon="✦" tone="amber" label="Valeur nette estimée" value={money(totals.estimated_net_value)} hint="temps économisé − coût LLM" />
             <Kpi icon="◔" tone="indigo" label="Latence moyenne" value={`${avgLatency} ms`} hint="sur la période" />
             <Kpi icon="👍" tone="emerald" label="Feedback positif" value={`${fbPos} %`} hint={`${compact(totals.positive_feedback)} / ${compact(fbTotal)}`} />
             <Kpi icon="◈" tone="slate" label="Appels réussis" value={compact(totals.successful_calls)} hint={`sur ${compact(totals.total_calls)}`} />

@@ -46,8 +46,8 @@ const ROUTES = {
     adminOnly: true,
   },
   roi: {
-    label: 'ROI & FinOps',
-    icon: '＄',
+    label: 'ROI',
+    icon: '▦',
     title: 'ROI & FinOps',
     subtitle: 'Coût LLM, valeur estimée et modèle champion',
     staffOnly: true,
