@@ -212,6 +212,13 @@ docker compose --profile core up -d --build
 > Docker de `docker/nginx.conf` réactualise le nom toutes les 10 s ; sur une image
 > frontend antérieure, corriger avec
 > `docker compose --profile core up -d --build --force-recreate frontend`.
+>
+> Login **403** dans le navigateur alors que `curl` répond 200 = la requête porte un
+> en-tête `Origin` que la gateway refuse. Cause déjà rencontrée : un défaut écrit en
+> syntaxe bash (`${VAR:-defaut}`) au lieu de Spring (`${VAR:defaut}`), qui prenait la
+> valeur littérale `-http://localhost:3000`. Corrigé dans
+> `services/api-gateway/src/main/resources/application.yml` (`CORS_ORIGINS`), complété
+> par `proxy_set_header Host $http_host` dans `docker/nginx.conf`.
 
 Sans override, le service IA utilise l'Ollama de l'hôte via
 `DOCKER_OLLAMA_URL=http://host.docker.internal:11434` et `extra_hosts: host-gateway` : aucune

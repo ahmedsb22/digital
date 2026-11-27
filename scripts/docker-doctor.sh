@@ -31,13 +31,21 @@ echo
 
 login_check() {
   local label="$1" url="$2" out="$3" code
+  # L'en-tête Origin est envoyé par le navigateur sur tout POST : sans lui,
+  # ce test passait alors que le login échouait en 403 dans le navigateur.
   code="$(curl -s -m 20 -o "$out" -w '%{http_code}' \
     -X POST "$url" -H 'Content-Type: application/json' \
+    -H "Origin: http://localhost:${WEB}" \
     -d '{"email":"admin@smartdesk.io","password":"Admin@12345"}' || true)"
   echo "${label} -> HTTP ${code:-000}"
   if [ "$code" = "502" ]; then
     echo "  502 : nginx ne joint plus la gateway (conteneur recréé)."
     echo "  Correctif : docker compose --profile core up -d --force-recreate frontend"
+  fi
+  if [ "$code" = "403" ]; then
+    echo "  403 : origine refusée par la passerelle (CORS)."
+    echo "  Vérifier CORS_ORIGINS et proxy_set_header Host \$http_host dans docker/nginx.conf."
+    echo "  Correctif : docker compose --profile core up -d --build --force-recreate api-gateway frontend"
   fi
   python3 - "$out" <<'PY' 2>/dev/null || head -c 400 "$out" 2>/dev/null
 import json, sys
@@ -62,6 +70,18 @@ login_check "gateway  http://localhost:${GW}/api/auth/login" \
 echo "=== Login via le frontend (chemin exact du navigateur) ==="
 login_check "frontend http://localhost:${WEB}/api/auth/login" \
   "http://localhost:${WEB}/api/auth/login" /tmp/smartdesk-login-web.json
+
+echo "=== Session authentifiée via le frontend ==="
+TOKEN="$(python3 -c "import json;print(json.load(open('/tmp/smartdesk-login-web.json')).get('token',''))" 2>/dev/null || true)"
+if [ -n "$TOKEN" ]; then
+  echo -n "GET /api/auth/me -> "
+  curl -s -m 10 -o /tmp/smartdesk-me.json -w '%{http_code}\n' \
+    -H "Authorization: Bearer ${TOKEN}" -H "Origin: http://localhost:${WEB}" \
+    "http://localhost:${WEB}/api/auth/me" || echo "injoignable"
+else
+  echo "GET /api/auth/me -> ignoré (aucun jeton obtenu)"
+fi
+echo
 
 echo "=== Frontend et IA ==="
 echo -n "frontend http://localhost:${WEB} -> "

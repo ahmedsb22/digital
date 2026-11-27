@@ -34,7 +34,11 @@ spring:
       globalcors:
         cors-configurations:
           '[/**]':
-            allowed-origins: ${CORS_ORIGINS:-http://localhost:3000}
+            # Attention : syntaxe Spring (${VAR:defaut}) et non bash (${VAR:-defaut}).
+            # Avec "-http://localhost:3000", Spring prenait la valeur littérale
+            # "-http://localhost:3000" et refusait toute requête portant un en-tête
+            # Origin (403 sur le POST /api/auth/login du navigateur).
+            allowed-origins: "${CORS_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}"
             allowed-methods: "*"
             allowed-headers: "*"
             exposed-headers: "*"
@@ -48,6 +52,8 @@ app:
     secret: ${JWT_SECRET:dev-secret-key-change-me-in-production-0123456789abcdef}
     ttl-seconds: ${JWT_TTL_SECONDS:86400}
     issuer: ${JWT_ISSUER:smartdesk}
+  # Cible de la redirection ``/`` (interface web).
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
 
 management:
   endpoints:
