@@ -1,301 +1,1501 @@
 text,category,is_synthetic
-accès distant impossible (cas 0),RESEAU,True
-vpn ne se connecte plus (cas 1),RESEAU,True
-vpn ne se connecte plus (cas 2),RESEAU,True
-accès distant impossible (cas 3),RESEAU,True
-wifi lent au bureau (cas 4),RESEAU,True
-vpn ne se connecte plus (cas 5),RESEAU,True
-vpn ne se connecte plus (cas 6),RESEAU,True
-vpn ne se connecte plus (cas 7),RESEAU,True
-accès distant impossible (cas 8),RESEAU,True
-vpn ne se connecte plus (cas 9),RESEAU,True
-accès distant impossible (cas 10),RESEAU,True
-accès distant impossible (cas 11),RESEAU,True
-accès distant impossible (cas 12),RESEAU,True
-vpn ne se connecte plus (cas 13),RESEAU,True
-accès distant impossible (cas 14),RESEAU,True
-wifi lent au bureau (cas 15),RESEAU,True
-vpn ne se connecte plus (cas 16),RESEAU,True
-vpn ne se connecte plus (cas 17),RESEAU,True
-vpn ne se connecte plus (cas 18),RESEAU,True
-vpn ne se connecte plus (cas 19),RESEAU,True
-vpn ne se connecte plus (cas 20),RESEAU,True
-accès distant impossible (cas 21),RESEAU,True
-accès distant impossible (cas 22),RESEAU,True
-vpn ne se connecte plus (cas 23),RESEAU,True
-accès distant impossible (cas 24),RESEAU,True
-vpn ne se connecte plus (cas 25),RESEAU,True
-accès distant impossible (cas 26),RESEAU,True
-accès distant impossible (cas 27),RESEAU,True
-accès distant impossible (cas 28),RESEAU,True
-accès distant impossible (cas 29),RESEAU,True
-wifi lent au bureau (cas 30),RESEAU,True
-vpn ne se connecte plus (cas 31),RESEAU,True
-wifi lent au bureau (cas 32),RESEAU,True
-accès distant impossible (cas 33),RESEAU,True
-wifi lent au bureau (cas 34),RESEAU,True
-vpn ne se connecte plus (cas 35),RESEAU,True
-vpn ne se connecte plus (cas 36),RESEAU,True
-accès distant impossible (cas 37),RESEAU,True
-wifi lent au bureau (cas 38),RESEAU,True
-wifi lent au bureau (cas 39),RESEAU,True
-wifi lent au bureau (cas 40),RESEAU,True
-vpn ne se connecte plus (cas 41),RESEAU,True
-vpn ne se connecte plus (cas 42),RESEAU,True
-wifi lent au bureau (cas 43),RESEAU,True
-vpn ne se connecte plus (cas 44),RESEAU,True
-vpn ne se connecte plus (cas 45),RESEAU,True
-wifi lent au bureau (cas 46),RESEAU,True
-vpn ne se connecte plus (cas 47),RESEAU,True
-wifi lent au bureau (cas 48),RESEAU,True
-wifi lent au bureau (cas 49),RESEAU,True
-accès distant impossible (cas 50),RESEAU,True
-wifi lent au bureau (cas 51),RESEAU,True
-vpn ne se connecte plus (cas 52),RESEAU,True
-accès distant impossible (cas 53),RESEAU,True
-wifi lent au bureau (cas 54),RESEAU,True
-accès distant impossible (cas 55),RESEAU,True
-vpn ne se connecte plus (cas 56),RESEAU,True
-wifi lent au bureau (cas 57),RESEAU,True
-vpn ne se connecte plus (cas 58),RESEAU,True
-accès distant impossible (cas 59),RESEAU,True
-compte verrouillé après essais (cas 0),ACCES,True
-badge refusé (cas 1),ACCES,True
-badge refusé (cas 2),ACCES,True
-compte verrouillé après essais (cas 3),ACCES,True
-badge refusé (cas 4),ACCES,True
-mot de passe oublié (cas 5),ACCES,True
-badge refusé (cas 6),ACCES,True
-mot de passe oublié (cas 7),ACCES,True
-mot de passe oublié (cas 8),ACCES,True
-badge refusé (cas 9),ACCES,True
-mot de passe oublié (cas 10),ACCES,True
-compte verrouillé après essais (cas 11),ACCES,True
-mot de passe oublié (cas 12),ACCES,True
-mot de passe oublié (cas 13),ACCES,True
-mot de passe oublié (cas 14),ACCES,True
-compte verrouillé après essais (cas 15),ACCES,True
-compte verrouillé après essais (cas 16),ACCES,True
-compte verrouillé après essais (cas 17),ACCES,True
-badge refusé (cas 18),ACCES,True
-compte verrouillé après essais (cas 19),ACCES,True
-mot de passe oublié (cas 20),ACCES,True
-compte verrouillé après essais (cas 21),ACCES,True
-compte verrouillé après essais (cas 22),ACCES,True
-mot de passe oublié (cas 23),ACCES,True
-badge refusé (cas 24),ACCES,True
-compte verrouillé après essais (cas 25),ACCES,True
-badge refusé (cas 26),ACCES,True
-badge refusé (cas 27),ACCES,True
-badge refusé (cas 28),ACCES,True
-mot de passe oublié (cas 29),ACCES,True
-badge refusé (cas 30),ACCES,True
-badge refusé (cas 31),ACCES,True
-mot de passe oublié (cas 32),ACCES,True
-badge refusé (cas 33),ACCES,True
-badge refusé (cas 34),ACCES,True
-mot de passe oublié (cas 35),ACCES,True
-mot de passe oublié (cas 36),ACCES,True
-compte verrouillé après essais (cas 37),ACCES,True
-compte verrouillé après essais (cas 38),ACCES,True
-compte verrouillé après essais (cas 39),ACCES,True
-badge refusé (cas 40),ACCES,True
-badge refusé (cas 41),ACCES,True
-badge refusé (cas 42),ACCES,True
-mot de passe oublié (cas 43),ACCES,True
-badge refusé (cas 44),ACCES,True
-compte verrouillé après essais (cas 45),ACCES,True
-mot de passe oublié (cas 46),ACCES,True
-mot de passe oublié (cas 47),ACCES,True
-mot de passe oublié (cas 48),ACCES,True
-compte verrouillé après essais (cas 49),ACCES,True
-compte verrouillé après essais (cas 50),ACCES,True
-compte verrouillé après essais (cas 51),ACCES,True
-mot de passe oublié (cas 52),ACCES,True
-mot de passe oublié (cas 53),ACCES,True
-badge refusé (cas 54),ACCES,True
-badge refusé (cas 55),ACCES,True
-compte verrouillé après essais (cas 56),ACCES,True
-mot de passe oublié (cas 57),ACCES,True
-badge refusé (cas 58),ACCES,True
-compte verrouillé après essais (cas 59),ACCES,True
-écran noir au démarrage (cas 0),MATERIEL,True
-clavier HS (cas 1),MATERIEL,True
-écran noir au démarrage (cas 2),MATERIEL,True
-imprimante bourrage papier (cas 3),MATERIEL,True
-écran noir au démarrage (cas 4),MATERIEL,True
-imprimante bourrage papier (cas 5),MATERIEL,True
-imprimante bourrage papier (cas 6),MATERIEL,True
-clavier HS (cas 7),MATERIEL,True
-clavier HS (cas 8),MATERIEL,True
-clavier HS (cas 9),MATERIEL,True
-écran noir au démarrage (cas 10),MATERIEL,True
-clavier HS (cas 11),MATERIEL,True
-clavier HS (cas 12),MATERIEL,True
-écran noir au démarrage (cas 13),MATERIEL,True
-clavier HS (cas 14),MATERIEL,True
-écran noir au démarrage (cas 15),MATERIEL,True
-écran noir au démarrage (cas 16),MATERIEL,True
-imprimante bourrage papier (cas 17),MATERIEL,True
-imprimante bourrage papier (cas 18),MATERIEL,True
-clavier HS (cas 19),MATERIEL,True
-écran noir au démarrage (cas 20),MATERIEL,True
-imprimante bourrage papier (cas 21),MATERIEL,True
-imprimante bourrage papier (cas 22),MATERIEL,True
-imprimante bourrage papier (cas 23),MATERIEL,True
-imprimante bourrage papier (cas 24),MATERIEL,True
-clavier HS (cas 25),MATERIEL,True
-imprimante bourrage papier (cas 26),MATERIEL,True
-clavier HS (cas 27),MATERIEL,True
-écran noir au démarrage (cas 28),MATERIEL,True
-clavier HS (cas 29),MATERIEL,True
-imprimante bourrage papier (cas 30),MATERIEL,True
-écran noir au démarrage (cas 31),MATERIEL,True
-écran noir au démarrage (cas 32),MATERIEL,True
-clavier HS (cas 33),MATERIEL,True
-écran noir au démarrage (cas 34),MATERIEL,True
-clavier HS (cas 35),MATERIEL,True
-écran noir au démarrage (cas 36),MATERIEL,True
-clavier HS (cas 37),MATERIEL,True
-imprimante bourrage papier (cas 38),MATERIEL,True
-clavier HS (cas 39),MATERIEL,True
-clavier HS (cas 40),MATERIEL,True
-imprimante bourrage papier (cas 41),MATERIEL,True
-clavier HS (cas 42),MATERIEL,True
-clavier HS (cas 43),MATERIEL,True
-écran noir au démarrage (cas 44),MATERIEL,True
-clavier HS (cas 45),MATERIEL,True
-écran noir au démarrage (cas 46),MATERIEL,True
-imprimante bourrage papier (cas 47),MATERIEL,True
-écran noir au démarrage (cas 48),MATERIEL,True
-écran noir au démarrage (cas 49),MATERIEL,True
-imprimante bourrage papier (cas 50),MATERIEL,True
-écran noir au démarrage (cas 51),MATERIEL,True
-imprimante bourrage papier (cas 52),MATERIEL,True
-clavier HS (cas 53),MATERIEL,True
-clavier HS (cas 54),MATERIEL,True
-écran noir au démarrage (cas 55),MATERIEL,True
-clavier HS (cas 56),MATERIEL,True
-imprimante bourrage papier (cas 57),MATERIEL,True
-clavier HS (cas 58),MATERIEL,True
-imprimante bourrage papier (cas 59),MATERIEL,True
-licence expirée (cas 0),LOGICIEL,True
-outlook ne synchronise plus (cas 1),LOGICIEL,True
-licence expirée (cas 2),LOGICIEL,True
-licence expirée (cas 3),LOGICIEL,True
-licence expirée (cas 4),LOGICIEL,True
-installer teams (cas 5),LOGICIEL,True
-installer teams (cas 6),LOGICIEL,True
-outlook ne synchronise plus (cas 7),LOGICIEL,True
-installer teams (cas 8),LOGICIEL,True
-licence expirée (cas 9),LOGICIEL,True
-licence expirée (cas 10),LOGICIEL,True
-installer teams (cas 11),LOGICIEL,True
-licence expirée (cas 12),LOGICIEL,True
-outlook ne synchronise plus (cas 13),LOGICIEL,True
-outlook ne synchronise plus (cas 14),LOGICIEL,True
-installer teams (cas 15),LOGICIEL,True
-installer teams (cas 16),LOGICIEL,True
-outlook ne synchronise plus (cas 17),LOGICIEL,True
-outlook ne synchronise plus (cas 18),LOGICIEL,True
-installer teams (cas 19),LOGICIEL,True
-installer teams (cas 20),LOGICIEL,True
-installer teams (cas 21),LOGICIEL,True
-licence expirée (cas 22),LOGICIEL,True
-installer teams (cas 23),LOGICIEL,True
-installer teams (cas 24),LOGICIEL,True
-licence expirée (cas 25),LOGICIEL,True
-outlook ne synchronise plus (cas 26),LOGICIEL,True
-installer teams (cas 27),LOGICIEL,True
-licence expirée (cas 28),LOGICIEL,True
-installer teams (cas 29),LOGICIEL,True
-installer teams (cas 30),LOGICIEL,True
-licence expirée (cas 31),LOGICIEL,True
-outlook ne synchronise plus (cas 32),LOGICIEL,True
-licence expirée (cas 33),LOGICIEL,True
-installer teams (cas 34),LOGICIEL,True
-outlook ne synchronise plus (cas 35),LOGICIEL,True
-licence expirée (cas 36),LOGICIEL,True
-licence expirée (cas 37),LOGICIEL,True
-outlook ne synchronise plus (cas 38),LOGICIEL,True
-installer teams (cas 39),LOGICIEL,True
-licence expirée (cas 40),LOGICIEL,True
-licence expirée (cas 41),LOGICIEL,True
-licence expirée (cas 42),LOGICIEL,True
-installer teams (cas 43),LOGICIEL,True
-licence expirée (cas 44),LOGICIEL,True
-outlook ne synchronise plus (cas 45),LOGICIEL,True
-outlook ne synchronise plus (cas 46),LOGICIEL,True
-licence expirée (cas 47),LOGICIEL,True
-licence expirée (cas 48),LOGICIEL,True
-outlook ne synchronise plus (cas 49),LOGICIEL,True
-outlook ne synchronise plus (cas 50),LOGICIEL,True
-licence expirée (cas 51),LOGICIEL,True
-outlook ne synchronise plus (cas 52),LOGICIEL,True
-installer teams (cas 53),LOGICIEL,True
-installer teams (cas 54),LOGICIEL,True
-installer teams (cas 55),LOGICIEL,True
-installer teams (cas 56),LOGICIEL,True
-outlook ne synchronise plus (cas 57),LOGICIEL,True
-installer teams (cas 58),LOGICIEL,True
-licence expirée (cas 59),LOGICIEL,True
-certificat ssl invalide (cas 0),EMAIL,True
-smtp refusé (cas 1),EMAIL,True
-certificat ssl invalide (cas 2),EMAIL,True
-smtp refusé (cas 3),EMAIL,True
-smtp refusé (cas 4),EMAIL,True
-smtp refusé (cas 5),EMAIL,True
-certificat ssl invalide (cas 6),EMAIL,True
-certificat ssl invalide (cas 7),EMAIL,True
-smtp refusé (cas 8),EMAIL,True
-smtp refusé (cas 9),EMAIL,True
-smtp refusé (cas 10),EMAIL,True
-smtp refusé (cas 11),EMAIL,True
-boîte pleine (cas 12),EMAIL,True
-smtp refusé (cas 13),EMAIL,True
-certificat ssl invalide (cas 14),EMAIL,True
-smtp refusé (cas 15),EMAIL,True
-boîte pleine (cas 16),EMAIL,True
-certificat ssl invalide (cas 17),EMAIL,True
-boîte pleine (cas 18),EMAIL,True
-smtp refusé (cas 19),EMAIL,True
-certificat ssl invalide (cas 20),EMAIL,True
-smtp refusé (cas 21),EMAIL,True
-certificat ssl invalide (cas 22),EMAIL,True
-certificat ssl invalide (cas 23),EMAIL,True
-certificat ssl invalide (cas 24),EMAIL,True
-boîte pleine (cas 25),EMAIL,True
-smtp refusé (cas 26),EMAIL,True
-boîte pleine (cas 27),EMAIL,True
-boîte pleine (cas 28),EMAIL,True
-smtp refusé (cas 29),EMAIL,True
-smtp refusé (cas 30),EMAIL,True
-smtp refusé (cas 31),EMAIL,True
-certificat ssl invalide (cas 32),EMAIL,True
-boîte pleine (cas 33),EMAIL,True
-boîte pleine (cas 34),EMAIL,True
-boîte pleine (cas 35),EMAIL,True
-boîte pleine (cas 36),EMAIL,True
-boîte pleine (cas 37),EMAIL,True
-certificat ssl invalide (cas 38),EMAIL,True
-smtp refusé (cas 39),EMAIL,True
-certificat ssl invalide (cas 40),EMAIL,True
-certificat ssl invalide (cas 41),EMAIL,True
-certificat ssl invalide (cas 42),EMAIL,True
-smtp refusé (cas 43),EMAIL,True
-smtp refusé (cas 44),EMAIL,True
-boîte pleine (cas 45),EMAIL,True
-certificat ssl invalide (cas 46),EMAIL,True
-boîte pleine (cas 47),EMAIL,True
-smtp refusé (cas 48),EMAIL,True
-smtp refusé (cas 49),EMAIL,True
-smtp refusé (cas 50),EMAIL,True
-smtp refusé (cas 51),EMAIL,True
-certificat ssl invalide (cas 52),EMAIL,True
-boîte pleine (cas 53),EMAIL,True
-smtp refusé (cas 54),EMAIL,True
-boîte pleine (cas 55),EMAIL,True
-smtp refusé (cas 56),EMAIL,True
-boîte pleine (cas 57),EMAIL,True
-boîte pleine (cas 58),EMAIL,True
-smtp refusé (cas 59),EMAIL,True
+le signal wifi est faible dans mon bureau depuis ce matin (cas 129),RESEAU,True
+la version du logiciel est trop ancienne depuis ce matin (cas 245),LOGICIEL,True
+le réseau local ne répond pas sur le réseau invité (cas 269),RESEAU,True
+la navigation web est saccadée depuis hier soir,RESEAU,True
+l'ordinateur portable ne s'allume plus depuis quelques jours,MATERIEL,True
+la version du logiciel est trop ancienne sur mon ordinateur portable,LOGICIEL,True
+le clavier a des touches bloquées dans la salle de réunion (cas 193),MATERIEL,True
+le signal wifi est faible dans mon bureau sur mon poste principal,RESEAU,True
+le correcteur orthographique ne fonctionne pas,LOGICIEL,True
+le réseau local ne répond pas depuis le démarrage,RESEAU,True
+je perds la connexion toutes les cinq minutes ce matin au démarrage (cas 107),RESEAU,True
+la station d'accueil ne détecte plus l'écran au bureau (cas 171),MATERIEL,True
+mon identifiant ne passe plus un peu partout dans le bâtiment,ACCES,True
+je dois installer teams ce matin au démarrage (cas 246),LOGICIEL,True
+impossible d'installer l'éditeur pdf à mon domicile,LOGICIEL,True
+le disque dur fait un bruit anormal depuis quelques jours (cas 48),MATERIEL,True
+accès distant impossible depuis ce matin,RESEAU,True
+le port ethernet ne fonctionne pas depuis hier soir (cas 115),RESEAU,True
+le navigateur interne est bloqué au bureau (cas 101),LOGICIEL,True
+outlook ne synchronise plus mes courriels un peu partout dans le bâtiment (cas 211),LOGICIEL,True
+la version du logiciel est trop ancienne depuis hier soir,LOGICIEL,True
+la batterie ne tient plus la charge depuis ce matin (cas 67),MATERIEL,True
+je dois installer teams un peu partout dans le bâtiment,LOGICIEL,True
+le navigateur interne est bloqué sur mon ordinateur portable,LOGICIEL,True
+connexion au réseau d'entreprise refusée sur mon ordinateur portable (cas 293),RESEAU,True
+le port ethernet ne fonctionne pas depuis hier soir,RESEAU,True
+le badge ne fonctionne plus au bureau (cas 42),ACCES,True
+le dossier d'envoi tourne en boucle,EMAIL,True
+le ventilateur de l'ordinateur souffle fort depuis le démarrage (cas 243),MATERIEL,True
+erreur d'authentification sur la boîte mail sur le réseau invité,EMAIL,True
+je n'arrive plus à me connecter à ma session à mon domicile (cas 182),ACCES,True
+le dossier d'envoi tourne en boucle à mon domicile,EMAIL,True
+le débit réseau est anormalement faible à mon domicile (cas 163),RESEAU,True
+le tableur ne s'ouvre plus,LOGICIEL,True
+outlook ne synchronise plus mes courriels depuis hier soir,LOGICIEL,True
+impossible de m'authentifier sur le VPN d'accès au bureau,ACCES,True
+connexion au réseau d'entreprise refusée depuis ce matin (cas 260),RESEAU,True
+la souris ne bouge plus ce matin au démarrage,MATERIEL,True
+mon compte est verrouillé après plusieurs essais sur mon poste principal,ACCES,True
+le tableur ne s'ouvre plus depuis hier soir (cas 169),LOGICIEL,True
+le disque dur fait un bruit anormal un peu partout dans le bâtiment (cas 60),MATERIEL,True
+je n'arrive plus à me connecter à ma session à mon domicile,ACCES,True
+mon identifiant ne passe plus après redémarrage,ACCES,True
+le clavier ne répond plus à mon domicile (cas 297),MATERIEL,True
+le serveur smtp refuse l'envoi sur mon poste principal (cas 288),EMAIL,True
+la batterie ne tient plus la charge depuis ce matin (cas 131),MATERIEL,True
+le logiciel métier affiche une erreur à mon domicile,LOGICIEL,True
+l'application plante au démarrage au bureau (cas 110),LOGICIEL,True
+les courriels indésirables arrivent en masse depuis ce matin (cas 218),EMAIL,True
+erreur d'authentification sur la boîte mail à mon domicile (cas 217),EMAIL,True
+le tableur ne s'ouvre plus depuis hier soir,LOGICIEL,True
+je ne reçois plus mes courriels sur mon ordinateur portable (cas 285),EMAIL,True
+le certificat ssl est invalide pour la messagerie sur mon ordinateur portable (cas 146),EMAIL,True
+mon identifiant ne passe plus depuis hier soir (cas 179),ACCES,True
+je n'ai plus internet au bureau depuis hier soir (cas 57),RESEAU,True
+la carte réseau ne s'active pas au bureau (cas 272),RESEAU,True
+connexion au réseau d'entreprise refusée un peu partout dans le bâtiment (cas 298),RESEAU,True
+outlook ne synchronise plus mes courriels après redémarrage (cas 35),LOGICIEL,True
+je n'ai plus internet au bureau depuis hier soir,RESEAU,True
+la batterie ne tient plus la charge sur mon ordinateur portable (cas 93),MATERIEL,True
+l'imprimante n'imprime pas correctement depuis hier soir (cas 118),MATERIEL,True
+le réseau local ne répond pas ce matin au démarrage,RESEAU,True
+ma boîte mail est pleine après redémarrage,EMAIL,True
+connexion au réseau d'entreprise refusée sur le réseau invité,RESEAU,True
+le correcteur orthographique ne fonctionne pas sur le réseau invité,LOGICIEL,True
+je suis bloqué après une mauvaise saisie depuis quelques jours (cas 206),ACCES,True
+je ne peux pas joindre le serveur de fichiers depuis ce matin (cas 97),RESEAU,True
+la connexion wifi est très lente dans la salle de réunion (cas 284),RESEAU,True
+le tableur ne s'ouvre plus depuis ce matin (cas 222),LOGICIEL,True
+le navigateur interne est bloqué depuis quelques jours,LOGICIEL,True
+les courriels indésirables arrivent en masse sur le réseau invité,EMAIL,True
+accès à l'application métier refusé au bureau (cas 214),ACCES,True
+je n'ai plus internet au bureau ce matin au démarrage,RESEAU,True
+la connexion wifi est très lente dans la salle de réunion,RESEAU,True
+impossible de m'authentifier sur le VPN d'accès depuis hier soir,ACCES,True
+je n'ai plus internet au bureau un peu partout dans le bâtiment (cas 183),RESEAU,True
+la version du logiciel est trop ancienne après redémarrage (cas 150),LOGICIEL,True
+le certificat ssl est invalide pour la messagerie ce matin au démarrage (cas 165),EMAIL,True
+je ne peux pas joindre le serveur de fichiers depuis ce matin (cas 40),RESEAU,True
+le clavier ne répond plus dans la salle de réunion,MATERIEL,True
+mon compte est verrouillé après plusieurs essais un peu partout dans le bâtiment (cas 230),ACCES,True
+l'ordinateur redémarre tout seul un peu partout dans le bâtiment,MATERIEL,True
+l'application plante au démarrage sur mon ordinateur portable,LOGICIEL,True
+mot de passe expiré à renouveler sur le réseau invité,ACCES,True
+l'écran reste noir au démarrage sur mon ordinateur portable,MATERIEL,True
+connexion au réseau d'entreprise refusée depuis le démarrage,RESEAU,True
+je ne reçois plus mes courriels depuis ce matin,EMAIL,True
+le wifi se déconnecte sans arrêt depuis le démarrage,RESEAU,True
+le clavier ne répond plus depuis le démarrage,MATERIEL,True
+le badge reste rouge au point d'accès dans la salle de réunion,ACCES,True
+l'imprimante n'imprime pas correctement sur mon ordinateur portable,MATERIEL,True
+l'imprimante fait un bourrage papier depuis ce matin (cas 219),MATERIEL,True
+accès à l'application métier refusé sur mon ordinateur portable (cas 166),ACCES,True
+impossible de m'authentifier sur le VPN d'accès depuis ce matin,ACCES,True
+les pièces jointes ne partent pas depuis quelques jours,EMAIL,True
+la carte réseau ne s'active pas sur mon poste principal,RESEAU,True
+le client mail ne télécharge plus les messages sur mon poste principal,EMAIL,True
+l'écran clignote en permanence depuis ce matin (cas 265),MATERIEL,True
+impossible de configurer le compte de messagerie après redémarrage,EMAIL,True
+le vpn ne se connecte plus depuis ce matin (cas 190),RESEAU,True
+je souhaite ajouter un logiciel de comptabilité au bureau,LOGICIEL,True
+la navigation web est saccadée,RESEAU,True
+la connexion wifi est très lente sur mon poste principal (cas 134),RESEAU,True
+je n'arrive pas à activer ma licence dans la salle de réunion,LOGICIEL,True
+outlook ne synchronise plus mes courriels sur mon poste principal (cas 186),LOGICIEL,True
+le port ethernet ne fonctionne pas dans la salle de réunion,RESEAU,True
+le navigateur interne est bloqué après redémarrage (cas 277),LOGICIEL,True
+l'imprimante n'imprime pas correctement (cas 198),MATERIEL,True
+accès distant impossible au bureau (cas 169),RESEAU,True
+impossible d'installer l'éditeur pdf (cas 217),LOGICIEL,True
+je n'arrive plus à me connecter à ma session au bureau (cas 274),ACCES,True
+le wifi se déconnecte sans arrêt (cas 120),RESEAU,True
+impossible d'accéder au réseau depuis le démarrage (cas 54),RESEAU,True
+le clavier a des touches bloquées,MATERIEL,True
+le certificat ssl est invalide pour la messagerie sur mon ordinateur portable,EMAIL,True
+le réseau local ne répond pas un peu partout dans le bâtiment,RESEAU,True
+l'ordinateur portable ne s'allume plus depuis quelques jours (cas 236),MATERIEL,True
+je suis bloqué après une mauvaise saisie depuis hier soir,ACCES,True
+la station d'accueil ne détecte plus l'écran depuis la dernière mise à jour (cas 124),MATERIEL,True
+la souris ne bouge plus un peu partout dans le bâtiment (cas 289),MATERIEL,True
+le correcteur orthographique ne fonctionne pas depuis ce matin (cas 103),LOGICIEL,True
+le wifi se déconnecte sans arrêt depuis la dernière mise à jour,RESEAU,True
+la messagerie affiche une erreur de serveur sur le réseau invité (cas 78),EMAIL,True
+l'ordinateur portable ne s'allume plus à mon domicile (cas 161),MATERIEL,True
+le portail d'accès me renvoie une erreur sur mon ordinateur portable,ACCES,True
+le clavier a des touches bloquées depuis ce matin (cas 145),MATERIEL,True
+le badge reste rouge au point d'accès après redémarrage,ACCES,True
+la connexion wifi est très lente après redémarrage (cas 132),RESEAU,True
+la licence du logiciel a expiré à mon domicile (cas 281),LOGICIEL,True
+le client mail ne télécharge plus les messages sur mon poste principal (cas 245),EMAIL,True
+mon compte est verrouillé après plusieurs essais sur le réseau invité (cas 211),ACCES,True
+le navigateur interne est bloqué depuis le démarrage (cas 270),LOGICIEL,True
+la mise à jour du logiciel échoue à mon domicile,LOGICIEL,True
+la double authentification échoue,ACCES,True
+le clavier a des touches bloquées depuis hier soir,MATERIEL,True
+l'adresse de messagerie est bloquée en sortie depuis la dernière mise à jour,EMAIL,True
+la version du logiciel est trop ancienne après redémarrage (cas 187),LOGICIEL,True
+authentification refusée malgré le bon mot de passe au bureau (cas 164),ACCES,True
+accès à l'application métier refusé ce matin au démarrage,ACCES,True
+le tableur ne s'ouvre plus un peu partout dans le bâtiment,LOGICIEL,True
+le ventilateur de l'ordinateur souffle fort sur mon poste principal,MATERIEL,True
+outlook ne synchronise plus mes courriels à mon domicile (cas 88),LOGICIEL,True
+la synchronisation de la boîte est en échec après redémarrage (cas 141),EMAIL,True
+impossible d'accéder au réseau sur mon ordinateur portable,RESEAU,True
+je suis bloqué après une mauvaise saisie un peu partout dans le bâtiment,ACCES,True
+le correcteur orthographique ne fonctionne pas sur le réseau invité (cas 221),LOGICIEL,True
+le port ethernet ne fonctionne pas,RESEAU,True
+accès à l'application métier refusé un peu partout dans le bâtiment,ACCES,True
+le badge ne fonctionne plus un peu partout dans le bâtiment (cas 296),ACCES,True
+je ne peux plus ouvrir ma session Windows un peu partout dans le bâtiment (cas 217),ACCES,True
+la carte réseau ne s'active pas depuis ce matin (cas 257),RESEAU,True
+la connexion wifi est très lente,RESEAU,True
+je ne peux plus consulter mes anciens courriels sur mon poste principal,EMAIL,True
+le disque dur fait un bruit anormal ce matin au démarrage,MATERIEL,True
+le client de messagerie du poste est absent à mon domicile,LOGICIEL,True
+le disque dur fait un bruit anormal depuis quelques jours,MATERIEL,True
+ma boîte mail est pleine sur mon ordinateur portable,EMAIL,True
+les courriels indésirables arrivent en masse depuis le démarrage,EMAIL,True
+la navigation web est saccadée (cas 198),RESEAU,True
+le correcteur orthographique ne fonctionne pas depuis hier soir,LOGICIEL,True
+je ne peux plus ouvrir ma session Windows sur le réseau invité (cas 120),ACCES,True
+erreur d'authentification sur la boîte mail après redémarrage,EMAIL,True
+authentification refusée malgré le bon mot de passe,ACCES,True
+le disque dur fait un bruit anormal un peu partout dans le bâtiment (cas 280),MATERIEL,True
+mon identifiant ne passe plus (cas 189),ACCES,True
+mes messages restent bloqués en envoi ce matin au démarrage (cas 181),EMAIL,True
+ma boîte mail est pleine,EMAIL,True
+accès à l'application métier refusé depuis le démarrage,ACCES,True
+mot de passe expiré à renouveler depuis ce matin (cas 112),ACCES,True
+le tableur ne s'ouvre plus ce matin au démarrage,LOGICIEL,True
+le wifi se déconnecte sans arrêt depuis ce matin (cas 145),RESEAU,True
+le navigateur interne est bloqué depuis la dernière mise à jour,LOGICIEL,True
+l'écran clignote en permanence sur le réseau invité,MATERIEL,True
+le débit réseau est anormalement faible sur le réseau invité,RESEAU,True
+le scanner ne fonctionne plus au bureau,MATERIEL,True
+connexion au réseau d'entreprise refusée ce matin au démarrage (cas 291),RESEAU,True
+l'outil de visioconférence ne démarre pas sur mon poste principal (cas 157),LOGICIEL,True
+le disque dur fait un bruit anormal depuis quelques jours (cas 152),MATERIEL,True
+le signal wifi est faible dans mon bureau après redémarrage,RESEAU,True
+le client de messagerie du poste est absent un peu partout dans le bâtiment,LOGICIEL,True
+la version du logiciel est trop ancienne sur mon poste principal,LOGICIEL,True
+le port USB ne reconnaît plus les clés depuis ce matin,MATERIEL,True
+connexion au réseau d'entreprise refusée un peu partout dans le bâtiment,RESEAU,True
+la station d'accueil ne détecte plus l'écran sur le réseau invité,MATERIEL,True
+la batterie ne tient plus la charge sur mon poste principal,MATERIEL,True
+l'ordinateur portable ne s'allume plus sur mon ordinateur portable (cas 194),MATERIEL,True
+le client mail ne télécharge plus les messages depuis ce matin,EMAIL,True
+les pièces jointes ne partent pas depuis hier soir (cas 41),EMAIL,True
+le lecteur de badge ne reconnaît plus ma carte depuis quelques jours,ACCES,True
+l'imprimante fait un bourrage papier ce matin au démarrage (cas 288),MATERIEL,True
+je n'arrive pas à activer ma licence au bureau (cas 271),LOGICIEL,True
+je ne peux plus ouvrir ma session Windows dans la salle de réunion (cas 190),ACCES,True
+le port ethernet ne fonctionne pas dans la salle de réunion (cas 297),RESEAU,True
+je suis bloqué après une mauvaise saisie ce matin au démarrage (cas 224),ACCES,True
+l'outil de visioconférence ne démarre pas dans la salle de réunion,LOGICIEL,True
+mon identifiant ne passe plus à mon domicile,ACCES,True
+le client mail ne télécharge plus les messages dans la salle de réunion (cas 36),EMAIL,True
+la version du logiciel est trop ancienne ce matin au démarrage (cas 205),LOGICIEL,True
+la navigation web est saccadée depuis quelques jours,RESEAU,True
+le wifi se déconnecte sans arrêt dans la salle de réunion (cas 133),RESEAU,True
+le clavier ne répond plus depuis la dernière mise à jour,MATERIEL,True
+je ne peux pas joindre le serveur de fichiers après redémarrage,RESEAU,True
+l'outil de visioconférence ne démarre pas sur mon poste principal (cas 260),LOGICIEL,True
+le vpn ne se connecte plus ce matin au démarrage,RESEAU,True
+mon identifiant ne passe plus depuis hier soir,ACCES,True
+la souris ne bouge plus dans la salle de réunion,MATERIEL,True
+impossible d'accéder au réseau dans la salle de réunion,RESEAU,True
+le réseau local ne répond pas sur le réseau invité (cas 256),RESEAU,True
+la souris ne bouge plus à mon domicile,MATERIEL,True
+je perds la connexion toutes les cinq minutes sur mon ordinateur portable,RESEAU,True
+impossible d'installer l'éditeur pdf à mon domicile (cas 168),LOGICIEL,True
+les pièces jointes ne partent pas depuis ce matin,EMAIL,True
+je ne reçois plus mes courriels un peu partout dans le bâtiment (cas 105),EMAIL,True
+le wifi se déconnecte sans arrêt à mon domicile,RESEAU,True
+la batterie ne tient plus la charge sur mon ordinateur portable,MATERIEL,True
+le signal wifi est faible dans mon bureau un peu partout dans le bâtiment,RESEAU,True
+le port USB ne reconnaît plus les clés sur mon poste principal (cas 21),MATERIEL,True
+je dois installer teams depuis le démarrage,LOGICIEL,True
+le badge reste rouge au point d'accès au bureau (cas 168),ACCES,True
+l'application plante au démarrage sur mon ordinateur portable (cas 278),LOGICIEL,True
+l'ordinateur redémarre tout seul sur mon ordinateur portable,MATERIEL,True
+je ne peux plus consulter mes anciens courriels depuis quelques jours,EMAIL,True
+le scanner ne fonctionne plus depuis ce matin (cas 203),MATERIEL,True
+mot de passe expiré à renouveler au bureau,ACCES,True
+le lecteur de badge ne reconnaît plus ma carte un peu partout dans le bâtiment,ACCES,True
+le disque dur fait un bruit anormal après redémarrage,MATERIEL,True
+la mise à jour du logiciel échoue (cas 190),LOGICIEL,True
+l'écran clignote en permanence depuis hier soir (cas 185),MATERIEL,True
+erreur d'authentification sur la boîte mail un peu partout dans le bâtiment (cas 300),EMAIL,True
+je ne peux plus ouvrir ma session Windows,ACCES,True
+le certificat ssl est invalide pour la messagerie après redémarrage (cas 69),EMAIL,True
+la souris ne bouge plus à mon domicile (cas 225),MATERIEL,True
+connexion au réseau d'entreprise refusée sur mon ordinateur portable,RESEAU,True
+impossible de configurer le compte de messagerie depuis hier soir (cas 259),EMAIL,True
+la station d'accueil ne détecte plus l'écran depuis le démarrage,MATERIEL,True
+les courriels indésirables arrivent en masse depuis quelques jours (cas 100),EMAIL,True
+le scanner ne fonctionne plus sur mon poste principal,MATERIEL,True
+l'imprimante n'imprime pas correctement depuis hier soir,MATERIEL,True
+le signal wifi est faible dans mon bureau depuis ce matin (cas 177),RESEAU,True
+je ne peux pas joindre le serveur de fichiers sur le réseau invité,RESEAU,True
+je dois installer teams depuis ce matin,LOGICIEL,True
+la carte réseau ne s'active pas depuis ce matin,RESEAU,True
+le client de messagerie du poste est absent au bureau,LOGICIEL,True
+impossible de configurer le compte de messagerie au bureau,EMAIL,True
+je dois installer teams ce matin au démarrage,LOGICIEL,True
+la carte réseau ne s'active pas après redémarrage (cas 266),RESEAU,True
+la station d'accueil ne détecte plus l'écran un peu partout dans le bâtiment,MATERIEL,True
+le wifi se déconnecte sans arrêt dans la salle de réunion,RESEAU,True
+je n'arrive plus à me connecter à ma session après redémarrage,ACCES,True
+connexion au réseau d'entreprise refusée,RESEAU,True
+mot de passe expiré à renouveler ce matin au démarrage,ACCES,True
+authentification refusée malgré le bon mot de passe à mon domicile,ACCES,True
+le disque dur fait un bruit anormal depuis quelques jours (cas 69),MATERIEL,True
+le portail d'accès me renvoie une erreur sur mon ordinateur portable (cas 229),ACCES,True
+le disque dur fait un bruit anormal (cas 245),MATERIEL,True
+le port ethernet ne fonctionne pas sur mon ordinateur portable,RESEAU,True
+je n'arrive plus à me connecter à ma session depuis hier soir (cas 199),ACCES,True
+le certificat ssl est invalide pour la messagerie depuis quelques jours,EMAIL,True
+accès distant impossible au bureau,RESEAU,True
+la batterie ne tient plus la charge un peu partout dans le bâtiment (cas 253),MATERIEL,True
+la mise à jour du logiciel échoue depuis la dernière mise à jour,LOGICIEL,True
+la messagerie affiche une erreur de serveur ce matin au démarrage (cas 258),EMAIL,True
+accès distant impossible depuis le démarrage (cas 286),RESEAU,True
+je ne reçois plus mes courriels depuis quelques jours,EMAIL,True
+le serveur smtp refuse l'envoi dans la salle de réunion (cas 128),EMAIL,True
+le badge reste rouge au point d'accès sur mon poste principal (cas 220),ACCES,True
+accès à l'application métier refusé sur mon ordinateur portable (cas 233),ACCES,True
+le port ethernet ne fonctionne pas dans la salle de réunion (cas 204),RESEAU,True
+mon identifiant ne passe plus,ACCES,True
+je ne peux plus ouvrir ma session Windows depuis hier soir,ACCES,True
+le lecteur de badge ne reconnaît plus ma carte ce matin au démarrage (cas 258),ACCES,True
+la messagerie affiche une erreur de serveur sur mon poste principal,EMAIL,True
+le vpn ne se connecte plus depuis quelques jours,RESEAU,True
+l'adresse de messagerie est bloquée en sortie depuis hier soir (cas 185),EMAIL,True
+je suis bloqué après une mauvaise saisie depuis la dernière mise à jour,ACCES,True
+je n'ai plus internet au bureau sur mon poste principal (cas 233),RESEAU,True
+le disque dur fait un bruit anormal depuis quelques jours (cas 244),MATERIEL,True
+la double authentification échoue depuis quelques jours,ACCES,True
+la station d'accueil ne détecte plus l'écran au bureau,MATERIEL,True
+erreur d'authentification sur la boîte mail depuis hier soir,EMAIL,True
+les pièces jointes ne partent pas depuis hier soir (cas 192),EMAIL,True
+mes messages restent bloqués en envoi depuis la dernière mise à jour,EMAIL,True
+outlook ne synchronise plus mes courriels dans la salle de réunion (cas 300),LOGICIEL,True
+la version du logiciel est trop ancienne un peu partout dans le bâtiment (cas 63),LOGICIEL,True
+le tableur ne s'ouvre plus sur le réseau invité,LOGICIEL,True
+l'outil de visioconférence ne démarre pas depuis hier soir,LOGICIEL,True
+la batterie ne tient plus la charge depuis ce matin (cas 103),MATERIEL,True
+les pièces jointes ne partent pas sur mon ordinateur portable (cas 176),EMAIL,True
+le réseau local ne répond pas au bureau (cas 202),RESEAU,True
+la synchronisation de la boîte est en échec après redémarrage (cas 20),EMAIL,True
+l'outil de visioconférence ne démarre pas depuis le démarrage,LOGICIEL,True
+la licence du logiciel a expiré ce matin au démarrage,LOGICIEL,True
+erreur d'authentification sur la boîte mail à mon domicile,EMAIL,True
+le réseau local ne répond pas depuis ce matin (cas 68),RESEAU,True
+l'imprimante n'imprime pas correctement au bureau,MATERIEL,True
+le tableur ne s'ouvre plus au bureau,LOGICIEL,True
+l'outil de visioconférence ne démarre pas sur mon ordinateur portable (cas 236),LOGICIEL,True
+je ne peux pas joindre le serveur de fichiers sur mon ordinateur portable (cas 211),RESEAU,True
+le disque dur fait un bruit anormal dans la salle de réunion (cas 296),MATERIEL,True
+le correcteur orthographique ne fonctionne pas un peu partout dans le bâtiment,LOGICIEL,True
+le scanner ne fonctionne plus ce matin au démarrage,MATERIEL,True
+je n'ai plus internet au bureau sur le réseau invité (cas 137),RESEAU,True
+l'écran clignote en permanence après redémarrage (cas 263),MATERIEL,True
+je perds la connexion toutes les cinq minutes depuis la dernière mise à jour (cas 149),RESEAU,True
+la synchronisation de la boîte est en échec après redémarrage,EMAIL,True
+la navigation web est saccadée depuis la dernière mise à jour,RESEAU,True
+la version du logiciel est trop ancienne sur le réseau invité,LOGICIEL,True
+la synchronisation de la boîte est en échec depuis quelques jours,EMAIL,True
+le clavier ne répond plus depuis hier soir,MATERIEL,True
+la souris ne bouge plus sur mon poste principal,MATERIEL,True
+le correcteur orthographique ne fonctionne pas sur mon ordinateur portable (cas 171),LOGICIEL,True
+je n'arrive plus à me connecter à ma session sur mon poste principal (cas 297),ACCES,True
+le signal wifi est faible dans mon bureau,RESEAU,True
+la synchronisation de la boîte est en échec depuis le démarrage,EMAIL,True
+outlook ne synchronise plus mes courriels sur mon poste principal,LOGICIEL,True
+impossible de m'authentifier sur le VPN d'accès sur mon poste principal (cas 262),ACCES,True
+le client mail ne télécharge plus les messages à mon domicile,EMAIL,True
+erreur d'authentification sur la boîte mail sur le réseau invité (cas 91),EMAIL,True
+impossible de configurer le compte de messagerie sur mon ordinateur portable (cas 220),EMAIL,True
+mon identifiant ne passe plus (cas 165),ACCES,True
+l'écran reste noir au démarrage,MATERIEL,True
+impossible d'installer l'éditeur pdf depuis quelques jours,LOGICIEL,True
+je n'arrive plus à me connecter à ma session un peu partout dans le bâtiment,ACCES,True
+les pièces jointes ne partent pas depuis hier soir (cas 126),EMAIL,True
+erreur d'authentification sur la boîte mail un peu partout dans le bâtiment,EMAIL,True
+les pièces jointes ne partent pas sur mon ordinateur portable,EMAIL,True
+les pièces jointes ne partent pas sur mon ordinateur portable (cas 136),EMAIL,True
+le dossier d'envoi tourne en boucle depuis quelques jours,EMAIL,True
+le badge reste rouge au point d'accès ce matin au démarrage,ACCES,True
+l'écran reste noir au démarrage depuis hier soir (cas 62),MATERIEL,True
+le tableur ne s'ouvre plus dans la salle de réunion (cas 262),LOGICIEL,True
+impossible de m'authentifier sur le VPN d'accès sur mon poste principal (cas 58),ACCES,True
+le logiciel métier affiche une erreur sur le réseau invité (cas 210),LOGICIEL,True
+le logiciel métier affiche une erreur un peu partout dans le bâtiment,LOGICIEL,True
+impossible de m'authentifier sur le VPN d'accès ce matin au démarrage (cas 152),ACCES,True
+les courriels indésirables arrivent en masse depuis hier soir,EMAIL,True
+je suis bloqué après une mauvaise saisie depuis le démarrage (cas 252),ACCES,True
+la batterie ne tient plus la charge sur mon poste principal (cas 99),MATERIEL,True
+le certificat ssl est invalide pour la messagerie depuis la dernière mise à jour,EMAIL,True
+je ne peux pas joindre le serveur de fichiers au bureau,RESEAU,True
+l'ordinateur redémarre tout seul depuis hier soir,MATERIEL,True
+je suis bloqué après une mauvaise saisie depuis quelques jours,ACCES,True
+je perds la connexion toutes les cinq minutes depuis quelques jours (cas 279),RESEAU,True
+impossible de configurer le compte de messagerie au bureau (cas 162),EMAIL,True
+la double authentification échoue à mon domicile (cas 131),ACCES,True
+le disque dur fait un bruit anormal depuis la dernière mise à jour,MATERIEL,True
+le clavier a des touches bloquées depuis la dernière mise à jour,MATERIEL,True
+l'ordinateur portable ne s'allume plus à mon domicile,MATERIEL,True
+l'ordinateur portable ne s'allume plus depuis ce matin (cas 204),MATERIEL,True
+authentification refusée malgré le bon mot de passe depuis la dernière mise à jour,ACCES,True
+le clavier ne répond plus à mon domicile (cas 233),MATERIEL,True
+l'imprimante n'imprime pas correctement sur le réseau invité (cas 277),MATERIEL,True
+la mise à jour du logiciel échoue au bureau,LOGICIEL,True
+le portail d'accès me renvoie une erreur sur mon poste principal,ACCES,True
+le disque dur fait un bruit anormal depuis quelques jours (cas 47),MATERIEL,True
+la licence du logiciel a expiré sur mon poste principal (cas 134),LOGICIEL,True
+ma boîte mail est pleine ce matin au démarrage (cas 276),EMAIL,True
+l'imprimante fait un bourrage papier à mon domicile (cas 133),MATERIEL,True
+le ventilateur de l'ordinateur souffle fort depuis ce matin,MATERIEL,True
+le débit réseau est anormalement faible depuis la dernière mise à jour (cas 113),RESEAU,True
+la mise à jour du logiciel échoue,LOGICIEL,True
+le correcteur orthographique ne fonctionne pas sur mon poste principal,LOGICIEL,True
+le réseau local ne répond pas depuis ce matin,RESEAU,True
+la batterie ne tient plus la charge depuis ce matin,MATERIEL,True
+impossible d'installer l'éditeur pdf dans la salle de réunion,LOGICIEL,True
+le ventilateur de l'ordinateur souffle fort depuis le démarrage (cas 188),MATERIEL,True
+la synchronisation de la boîte est en échec un peu partout dans le bâtiment (cas 73),EMAIL,True
+l'écran clignote en permanence un peu partout dans le bâtiment (cas 132),MATERIEL,True
+la mise à jour du logiciel échoue ce matin au démarrage,LOGICIEL,True
+le portail d'accès me renvoie une erreur depuis la dernière mise à jour,ACCES,True
+l'application plante au démarrage sur le réseau invité,LOGICIEL,True
+le vpn ne se connecte plus après redémarrage (cas 254),RESEAU,True
+le clavier a des touches bloquées depuis hier soir (cas 264),MATERIEL,True
+je dois installer teams depuis hier soir,LOGICIEL,True
+le lecteur de badge ne reconnaît plus ma carte depuis ce matin,ACCES,True
+accès à l'application métier refusé depuis la dernière mise à jour,ACCES,True
+je n'arrive pas à activer ma licence sur mon poste principal,LOGICIEL,True
+l'ordinateur redémarre tout seul ce matin au démarrage (cas 229),MATERIEL,True
+je n'arrive plus à me connecter à ma session depuis quelques jours,ACCES,True
+je ne peux pas joindre le serveur de fichiers depuis ce matin,RESEAU,True
+le disque dur fait un bruit anormal dans la salle de réunion (cas 135),MATERIEL,True
+l'outil de visioconférence ne démarre pas après redémarrage,LOGICIEL,True
+le correcteur orthographique ne fonctionne pas sur mon poste principal (cas 154),LOGICIEL,True
+les pièces jointes ne partent pas après redémarrage,EMAIL,True
+je ne reçois plus mes courriels dans la salle de réunion,EMAIL,True
+je ne reçois plus mes courriels,EMAIL,True
+je n'ai plus internet au bureau après redémarrage,RESEAU,True
+l'ordinateur redémarre tout seul depuis ce matin,MATERIEL,True
+je n'arrive plus à me connecter à ma session au bureau (cas 140),ACCES,True
+le port ethernet ne fonctionne pas (cas 86),RESEAU,True
+le vpn ne se connecte plus un peu partout dans le bâtiment (cas 285),RESEAU,True
+outlook ne synchronise plus mes courriels,LOGICIEL,True
+le portail d'accès me renvoie une erreur un peu partout dans le bâtiment,ACCES,True
+le lecteur de badge ne reconnaît plus ma carte sur mon poste principal (cas 155),ACCES,True
+le port USB ne reconnaît plus les clés un peu partout dans le bâtiment,MATERIEL,True
+le lecteur de badge ne reconnaît plus ma carte sur mon poste principal,ACCES,True
+je ne peux plus consulter mes anciens courriels un peu partout dans le bâtiment,EMAIL,True
+la messagerie affiche une erreur de serveur à mon domicile,EMAIL,True
+l'ordinateur portable ne s'allume plus sur mon ordinateur portable (cas 148),MATERIEL,True
+l'écran clignote en permanence depuis ce matin,MATERIEL,True
+mes messages restent bloqués en envoi au bureau,EMAIL,True
+je ne reçois plus mes courriels depuis ce matin (cas 234),EMAIL,True
+authentification refusée malgré le bon mot de passe sur mon ordinateur portable,ACCES,True
+je n'arrive pas à activer ma licence depuis le démarrage,LOGICIEL,True
+le serveur smtp refuse l'envoi depuis le démarrage,EMAIL,True
+ma boîte mail est pleine depuis hier soir,EMAIL,True
+le wifi se déconnecte sans arrêt au bureau (cas 73),RESEAU,True
+le portail d'accès me renvoie une erreur un peu partout dans le bâtiment (cas 56),ACCES,True
+les courriels indésirables arrivent en masse depuis le démarrage (cas 143),EMAIL,True
+impossible d'installer l'éditeur pdf depuis quelques jours (cas 214),LOGICIEL,True
+outlook ne synchronise plus mes courriels à mon domicile,LOGICIEL,True
+l'imprimante fait un bourrage papier depuis la dernière mise à jour,MATERIEL,True
+je ne peux plus consulter mes anciens courriels dans la salle de réunion,EMAIL,True
+le client mail ne télécharge plus les messages depuis ce matin (cas 103),EMAIL,True
+le lecteur de badge ne reconnaît plus ma carte sur le réseau invité,ACCES,True
+je ne peux plus consulter mes anciens courriels sur mon ordinateur portable,EMAIL,True
+le scanner ne fonctionne plus depuis le démarrage,MATERIEL,True
+je ne peux plus consulter mes anciens courriels ce matin au démarrage (cas 199),EMAIL,True
+outlook ne synchronise plus mes courriels après redémarrage,LOGICIEL,True
+mot de passe expiré à renouveler à mon domicile (cas 170),ACCES,True
+le serveur smtp refuse l'envoi sur mon ordinateur portable (cas 188),EMAIL,True
+l'application plante au démarrage depuis hier soir (cas 242),LOGICIEL,True
+je ne peux plus ouvrir ma session Windows sur mon poste principal,ACCES,True
+mon compte est verrouillé après plusieurs essais depuis quelques jours,ACCES,True
+le lecteur de badge ne reconnaît plus ma carte ce matin au démarrage (cas 117),ACCES,True
+la connexion wifi est très lente ce matin au démarrage,RESEAU,True
+mot de passe expiré à renouveler à mon domicile,ACCES,True
+accès à l'application métier refusé sur mon ordinateur portable (cas 144),ACCES,True
+la navigation web est saccadée depuis hier soir (cas 181),RESEAU,True
+je n'ai plus internet au bureau dans la salle de réunion,RESEAU,True
+la batterie ne tient plus la charge depuis ce matin (cas 92),MATERIEL,True
+impossible de m'authentifier sur le VPN d'accès sur le réseau invité,ACCES,True
+le clavier a des touches bloquées depuis ce matin,MATERIEL,True
+authentification refusée malgré le bon mot de passe depuis hier soir,ACCES,True
+erreur d'authentification sur la boîte mail sur le réseau invité (cas 179),EMAIL,True
+je ne reçois plus mes courriels sur le réseau invité,EMAIL,True
+je ne peux pas joindre le serveur de fichiers sur le réseau invité (cas 161),RESEAU,True
+le serveur smtp refuse l'envoi sur mon poste principal,EMAIL,True
+l'application plante au démarrage dans la salle de réunion,LOGICIEL,True
+je ne peux plus consulter mes anciens courriels depuis hier soir (cas 249),EMAIL,True
+je n'arrive plus à me connecter à ma session sur mon poste principal,ACCES,True
+je perds la connexion toutes les cinq minutes un peu partout dans le bâtiment (cas 135),RESEAU,True
+l'application plante au démarrage un peu partout dans le bâtiment (cas 140),LOGICIEL,True
+la carte réseau ne s'active pas après redémarrage (cas 235),RESEAU,True
+la messagerie affiche une erreur de serveur sur le réseau invité (cas 83),EMAIL,True
+erreur d'authentification sur la boîte mail sur le réseau invité (cas 84),EMAIL,True
+le vpn ne se connecte plus après redémarrage (cas 188),RESEAU,True
+le client de messagerie du poste est absent dans la salle de réunion (cas 147),LOGICIEL,True
+le certificat ssl est invalide pour la messagerie au bureau (cas 133),EMAIL,True
+impossible de configurer le compte de messagerie sur mon ordinateur portable (cas 87),EMAIL,True
+le badge ne fonctionne plus depuis le démarrage (cas 216),ACCES,True
+ma boîte mail est pleine depuis hier soir (cas 95),EMAIL,True
+les pièces jointes ne partent pas sur le réseau invité,EMAIL,True
+le navigateur interne est bloqué depuis ce matin,LOGICIEL,True
+la messagerie affiche une erreur de serveur sur le réseau invité,EMAIL,True
+le badge reste rouge au point d'accès sur mon ordinateur portable,ACCES,True
+l'ordinateur portable ne s'allume plus depuis quelques jours (cas 98),MATERIEL,True
+outlook ne synchronise plus mes courriels depuis la dernière mise à jour,LOGICIEL,True
+le logiciel métier affiche une erreur sur le réseau invité (cas 109),LOGICIEL,True
+la souris ne bouge plus au bureau,MATERIEL,True
+le clavier a des touches bloquées à mon domicile,MATERIEL,True
+les courriels indésirables arrivent en masse sur mon ordinateur portable (cas 250),EMAIL,True
+le réseau local ne répond pas depuis la dernière mise à jour,RESEAU,True
+connexion au réseau d'entreprise refusée ce matin au démarrage (cas 200),RESEAU,True
+outlook ne synchronise plus mes courriels sur mon ordinateur portable (cas 299),LOGICIEL,True
+le badge reste rouge au point d'accès depuis hier soir,ACCES,True
+la licence du logiciel a expiré à mon domicile,LOGICIEL,True
+impossible d'accéder au réseau sur mon poste principal,RESEAU,True
+le tableur ne s'ouvre plus ce matin au démarrage (cas 124),LOGICIEL,True
+le badge ne fonctionne plus au bureau,ACCES,True
+je n'arrive plus à me connecter à ma session dans la salle de réunion,ACCES,True
+la carte réseau ne s'active pas depuis quelques jours (cas 15),RESEAU,True
+je ne peux pas joindre le serveur de fichiers depuis quelques jours (cas 203),RESEAU,True
+la navigation web est saccadée depuis ce matin (cas 222),RESEAU,True
+la version du logiciel est trop ancienne au bureau (cas 215),LOGICIEL,True
+le clavier ne répond plus ce matin au démarrage,MATERIEL,True
+la souris ne bouge plus sur le réseau invité,MATERIEL,True
+je n'arrive pas à activer ma licence depuis le démarrage (cas 290),LOGICIEL,True
+l'ordinateur redémarre tout seul depuis quelques jours,MATERIEL,True
+je n'ai plus internet au bureau,RESEAU,True
+le client mail ne télécharge plus les messages dans la salle de réunion,EMAIL,True
+le portail d'accès me renvoie une erreur sur mon poste principal (cas 239),ACCES,True
+la batterie ne tient plus la charge sur le réseau invité (cas 230),MATERIEL,True
+impossible d'accéder au réseau depuis le démarrage (cas 219),RESEAU,True
+je dois installer teams sur mon ordinateur portable,LOGICIEL,True
+la navigation web est saccadée à mon domicile,RESEAU,True
+le débit réseau est anormalement faible au bureau,RESEAU,True
+le port USB ne reconnaît plus les clés depuis le démarrage,MATERIEL,True
+le port USB ne reconnaît plus les clés depuis quelques jours,MATERIEL,True
+la version du logiciel est trop ancienne depuis ce matin (cas 233),LOGICIEL,True
+le vpn ne se connecte plus depuis la dernière mise à jour,RESEAU,True
+le clavier a des touches bloquées ce matin au démarrage (cas 292),MATERIEL,True
+l'adresse de messagerie est bloquée en sortie depuis quelques jours,EMAIL,True
+la station d'accueil ne détecte plus l'écran après redémarrage (cas 82),MATERIEL,True
+la version du logiciel est trop ancienne depuis ce matin,LOGICIEL,True
+la double authentification échoue sur le réseau invité,ACCES,True
+je perds la connexion toutes les cinq minutes depuis quelques jours,RESEAU,True
+la double authentification échoue sur mon ordinateur portable,ACCES,True
+erreur d'authentification sur la boîte mail dans la salle de réunion (cas 256),EMAIL,True
+authentification refusée malgré le bon mot de passe depuis la dernière mise à jour (cas 135),ACCES,True
+je perds la connexion toutes les cinq minutes depuis le démarrage,RESEAU,True
+le dossier d'envoi tourne en boucle depuis quelques jours (cas 298),EMAIL,True
+la batterie ne tient plus la charge depuis ce matin (cas 287),MATERIEL,True
+ma boîte mail est pleine sur mon ordinateur portable (cas 283),EMAIL,True
+accès distant impossible sur mon poste principal,RESEAU,True
+impossible d'accéder au réseau sur le réseau invité (cas 154),RESEAU,True
+la souris ne bouge plus au bureau (cas 239),MATERIEL,True
+je n'ai plus internet au bureau ce matin au démarrage (cas 164),RESEAU,True
+l'imprimante fait un bourrage papier dans la salle de réunion,MATERIEL,True
+la souris ne bouge plus après redémarrage (cas 200),MATERIEL,True
+la station d'accueil ne détecte plus l'écran,MATERIEL,True
+je ne peux plus ouvrir ma session Windows depuis la dernière mise à jour (cas 275),ACCES,True
+outlook ne synchronise plus mes courriels sur mon ordinateur portable (cas 141),LOGICIEL,True
+le scanner ne fonctionne plus depuis la dernière mise à jour,MATERIEL,True
+mot de passe expiré à renouveler après redémarrage,ACCES,True
+le badge ne fonctionne plus dans la salle de réunion,ACCES,True
+le vpn ne se connecte plus,RESEAU,True
+le navigateur interne est bloqué dans la salle de réunion (cas 137),LOGICIEL,True
+le lecteur de badge ne reconnaît plus ma carte au bureau (cas 52),ACCES,True
+mon identifiant ne passe plus sur mon ordinateur portable,ACCES,True
+le badge ne fonctionne plus depuis quelques jours,ACCES,True
+je n'ai plus internet au bureau depuis la dernière mise à jour (cas 146),RESEAU,True
+le logiciel métier affiche une erreur depuis quelques jours,LOGICIEL,True
+le portail d'accès me renvoie une erreur au bureau (cas 253),ACCES,True
+mon identifiant ne passe plus à mon domicile (cas 126),ACCES,True
+le disque dur fait un bruit anormal à mon domicile,MATERIEL,True
+mes messages restent bloqués en envoi depuis ce matin (cas 171),EMAIL,True
+l'ordinateur portable ne s'allume plus depuis le démarrage,MATERIEL,True
+impossible d'accéder au réseau depuis ce matin,RESEAU,True
+impossible de m'authentifier sur le VPN d'accès sur mon ordinateur portable,ACCES,True
+la batterie ne tient plus la charge sur mon poste principal (cas 227),MATERIEL,True
+le tableur ne s'ouvre plus (cas 159),LOGICIEL,True
+le navigateur interne est bloqué (cas 79),LOGICIEL,True
+j'ai oublié mon mot de passe après redémarrage,ACCES,True
+le portail d'accès me renvoie une erreur après redémarrage,ACCES,True
+la licence du logiciel a expiré depuis ce matin,LOGICIEL,True
+la station d'accueil ne détecte plus l'écran depuis ce matin,MATERIEL,True
+mon identifiant ne passe plus depuis ce matin,ACCES,True
+le badge ne fonctionne plus ce matin au démarrage (cas 223),ACCES,True
+le débit réseau est anormalement faible depuis le démarrage,RESEAU,True
+accès distant impossible depuis la dernière mise à jour (cas 265),RESEAU,True
+l'ordinateur portable ne s'allume plus,MATERIEL,True
+je ne reçois plus mes courriels sur mon ordinateur portable,EMAIL,True
+connexion au réseau d'entreprise refusée depuis ce matin,RESEAU,True
+l'écran reste noir au démarrage dans la salle de réunion,MATERIEL,True
+l'ordinateur redémarre tout seul sur mon poste principal (cas 119),MATERIEL,True
+mon compte est verrouillé après plusieurs essais dans la salle de réunion,ACCES,True
+la navigation web est saccadée sur mon poste principal,RESEAU,True
+le signal wifi est faible dans mon bureau depuis quelques jours,RESEAU,True
+je n'arrive plus à me connecter à ma session au bureau (cas 64),ACCES,True
+le signal wifi est faible dans mon bureau dans la salle de réunion (cas 255),RESEAU,True
+la carte réseau ne s'active pas dans la salle de réunion,RESEAU,True
+la version du logiciel est trop ancienne sur mon ordinateur portable (cas 298),LOGICIEL,True
+mon identifiant ne passe plus depuis la dernière mise à jour (cas 250),ACCES,True
+la batterie ne tient plus la charge depuis quelques jours,MATERIEL,True
+le signal wifi est faible dans mon bureau sur mon ordinateur portable,RESEAU,True
+le portail d'accès me renvoie une erreur sur mon poste principal (cas 129),ACCES,True
+le badge ne fonctionne plus depuis quelques jours (cas 219),ACCES,True
+le client mail ne télécharge plus les messages depuis quelques jours,EMAIL,True
+je n'arrive plus à me connecter à ma session sur le réseau invité,ACCES,True
+je n'arrive plus à me connecter à ma session sur mon ordinateur portable,ACCES,True
+le certificat ssl est invalide pour la messagerie sur mon ordinateur portable (cas 138),EMAIL,True
+l'imprimante fait un bourrage papier depuis hier soir,MATERIEL,True
+le dossier d'envoi tourne en boucle depuis quelques jours (cas 191),EMAIL,True
+le badge ne fonctionne plus depuis quelques jours (cas 134),ACCES,True
+impossible de configurer le compte de messagerie sur mon ordinateur portable (cas 147),EMAIL,True
+erreur d'authentification sur la boîte mail après redémarrage (cas 241),EMAIL,True
+accès distant impossible sur mon poste principal (cas 248),RESEAU,True
+l'application plante au démarrage sur le réseau invité (cas 235),LOGICIEL,True
+l'imprimante fait un bourrage papier à mon domicile,MATERIEL,True
+la batterie ne tient plus la charge dans la salle de réunion,MATERIEL,True
+le navigateur interne est bloqué après redémarrage,LOGICIEL,True
+je ne peux pas joindre le serveur de fichiers sur mon ordinateur portable,RESEAU,True
+la version du logiciel est trop ancienne ce matin au démarrage,LOGICIEL,True
+le client de messagerie du poste est absent depuis hier soir (cas 239),LOGICIEL,True
+le signal wifi est faible dans mon bureau dans la salle de réunion,RESEAU,True
+mon compte est verrouillé après plusieurs essais sur le réseau invité,ACCES,True
+accès distant impossible un peu partout dans le bâtiment,RESEAU,True
+l'ordinateur redémarre tout seul après redémarrage,MATERIEL,True
+le certificat ssl est invalide pour la messagerie depuis quelques jours (cas 224),EMAIL,True
+le logiciel métier affiche une erreur dans la salle de réunion (cas 289),LOGICIEL,True
+la carte réseau ne s'active pas depuis quelques jours (cas 205),RESEAU,True
+l'écran clignote en permanence,MATERIEL,True
+connexion au réseau d'entreprise refusée dans la salle de réunion (cas 117),RESEAU,True
+je suis bloqué après une mauvaise saisie depuis le démarrage (cas 74),ACCES,True
+impossible de m'authentifier sur le VPN d'accès ce matin au démarrage (cas 103),ACCES,True
+le logiciel métier affiche une erreur dans la salle de réunion,LOGICIEL,True
+le serveur smtp refuse l'envoi sur le réseau invité,EMAIL,True
+impossible de m'authentifier sur le VPN d'accès sur mon poste principal,ACCES,True
+la souris ne bouge plus depuis hier soir,MATERIEL,True
+je ne reçois plus mes courriels sur mon poste principal,EMAIL,True
+la messagerie affiche une erreur de serveur dans la salle de réunion,EMAIL,True
+la batterie ne tient plus la charge sur mon poste principal (cas 45),MATERIEL,True
+impossible d'installer l'éditeur pdf depuis le démarrage,LOGICIEL,True
+la souris ne bouge plus un peu partout dans le bâtiment,MATERIEL,True
+le réseau local ne répond pas à mon domicile,RESEAU,True
+le badge reste rouge au point d'accès un peu partout dans le bâtiment,ACCES,True
+impossible de configurer le compte de messagerie sur mon poste principal,EMAIL,True
+je ne reçois plus mes courriels depuis la dernière mise à jour,EMAIL,True
+le lecteur de badge ne reconnaît plus ma carte après redémarrage,ACCES,True
+la batterie ne tient plus la charge,MATERIEL,True
+je n'ai plus internet au bureau depuis quelques jours (cas 140),RESEAU,True
+la batterie ne tient plus la charge un peu partout dans le bâtiment,MATERIEL,True
+impossible de m'authentifier sur le VPN d'accès depuis le démarrage,ACCES,True
+mon compte est verrouillé après plusieurs essais un peu partout dans le bâtiment,ACCES,True
+le disque dur fait un bruit anormal sur mon ordinateur portable,MATERIEL,True
+la station d'accueil ne détecte plus l'écran depuis la dernière mise à jour,MATERIEL,True
+le logiciel métier affiche une erreur depuis la dernière mise à jour,LOGICIEL,True
+le badge reste rouge au point d'accès au bureau,ACCES,True
+l'écran reste noir au démarrage sur mon poste principal,MATERIEL,True
+le badge reste rouge au point d'accès depuis la dernière mise à jour,ACCES,True
+je ne peux pas joindre le serveur de fichiers depuis quelques jours,RESEAU,True
+le clavier ne répond plus depuis le démarrage (cas 73),MATERIEL,True
+je ne peux plus ouvrir ma session Windows depuis hier soir (cas 169),ACCES,True
+le scanner ne fonctionne plus au bureau (cas 274),MATERIEL,True
+le port USB ne reconnaît plus les clés sur mon poste principal,MATERIEL,True
+l'application plante au démarrage au bureau,LOGICIEL,True
+le port USB ne reconnaît plus les clés (cas 84),MATERIEL,True
+connexion au réseau d'entreprise refusée depuis hier soir,RESEAU,True
+je ne peux plus consulter mes anciens courriels depuis ce matin,EMAIL,True
+l'ordinateur portable ne s'allume plus depuis ce matin,MATERIEL,True
+impossible de configurer le compte de messagerie depuis la dernière mise à jour,EMAIL,True
+l'écran reste noir au démarrage dans la salle de réunion (cas 127),MATERIEL,True
+ma boîte mail est pleine après redémarrage (cas 291),EMAIL,True
+la messagerie affiche une erreur de serveur depuis quelques jours,EMAIL,True
+accès à l'application métier refusé (cas 146),ACCES,True
+le vpn ne se connecte plus après redémarrage (cas 172),RESEAU,True
+l'application plante au démarrage ce matin au démarrage,LOGICIEL,True
+le disque dur fait un bruit anormal depuis quelques jours (cas 284),MATERIEL,True
+impossible de configurer le compte de messagerie depuis hier soir,EMAIL,True
+le port USB ne reconnaît plus les clés,MATERIEL,True
+impossible de m'authentifier sur le VPN d'accès au bureau (cas 9),ACCES,True
+la connexion wifi est très lente après redémarrage (cas 276),RESEAU,True
+accès distant impossible à mon domicile,RESEAU,True
+l'outil de visioconférence ne démarre pas ce matin au démarrage (cas 244),LOGICIEL,True
+mes messages restent bloqués en envoi depuis quelques jours,EMAIL,True
+le clavier a des touches bloquées après redémarrage (cas 249),MATERIEL,True
+le portail d'accès me renvoie une erreur sur le réseau invité (cas 234),ACCES,True
+les courriels indésirables arrivent en masse à mon domicile (cas 208),EMAIL,True
+le correcteur orthographique ne fonctionne pas depuis quelques jours,LOGICIEL,True
+impossible d'installer l'éditeur pdf sur mon poste principal,LOGICIEL,True
+ma boîte mail est pleine depuis ce matin,EMAIL,True
+la licence du logiciel a expiré depuis hier soir (cas 70),LOGICIEL,True
+l'écran clignote en permanence depuis quelques jours (cas 290),MATERIEL,True
+la navigation web est saccadée depuis le démarrage,RESEAU,True
+l'imprimante fait un bourrage papier depuis quelques jours,MATERIEL,True
+le correcteur orthographique ne fonctionne pas à mon domicile,LOGICIEL,True
+je ne peux plus consulter mes anciens courriels après redémarrage,EMAIL,True
+ma boîte mail est pleine un peu partout dans le bâtiment (cas 149),EMAIL,True
+la version du logiciel est trop ancienne au bureau (cas 162),LOGICIEL,True
+le scanner ne fonctionne plus à mon domicile (cas 169),MATERIEL,True
+le badge reste rouge au point d'accès depuis la dernière mise à jour (cas 268),ACCES,True
+le navigateur interne est bloqué (cas 261),LOGICIEL,True
+la navigation web est saccadée au bureau,RESEAU,True
+la navigation web est saccadée depuis ce matin,RESEAU,True
+le dossier d'envoi tourne en boucle sur mon ordinateur portable,EMAIL,True
+le certificat ssl est invalide pour la messagerie sur mon poste principal (cas 104),EMAIL,True
+mon compte est verrouillé après plusieurs essais sur mon ordinateur portable (cas 225),ACCES,True
+je ne peux plus ouvrir ma session Windows à mon domicile,ACCES,True
+erreur d'authentification sur la boîte mail depuis hier soir (cas 272),EMAIL,True
+je ne peux plus ouvrir ma session Windows dans la salle de réunion,ACCES,True
+je ne peux plus ouvrir ma session Windows depuis la dernière mise à jour,ACCES,True
+le signal wifi est faible dans mon bureau depuis la dernière mise à jour (cas 192),RESEAU,True
+la carte réseau ne s'active pas au bureau,RESEAU,True
+le débit réseau est anormalement faible au bureau (cas 136),RESEAU,True
+l'adresse de messagerie est bloquée en sortie sur le réseau invité,EMAIL,True
+le réseau local ne répond pas depuis hier soir (cas 277),RESEAU,True
+mes messages restent bloqués en envoi un peu partout dans le bâtiment,EMAIL,True
+le badge reste rouge au point d'accès au bureau (cas 156),ACCES,True
+le serveur smtp refuse l'envoi depuis quelques jours,EMAIL,True
+la carte réseau ne s'active pas depuis quelques jours,RESEAU,True
+le dossier d'envoi tourne en boucle depuis hier soir (cas 296),EMAIL,True
+le tableur ne s'ouvre plus depuis ce matin (cas 206),LOGICIEL,True
+la double authentification échoue un peu partout dans le bâtiment,ACCES,True
+je n'arrive plus à me connecter à ma session au bureau,ACCES,True
+le clavier ne répond plus,MATERIEL,True
+le clavier a des touches bloquées depuis le démarrage (cas 80),MATERIEL,True
+l'écran clignote en permanence au bureau,MATERIEL,True
+ma boîte mail est pleine un peu partout dans le bâtiment (cas 235),EMAIL,True
+le réseau local ne répond pas après redémarrage,RESEAU,True
+l'application plante au démarrage un peu partout dans le bâtiment,LOGICIEL,True
+mes messages restent bloqués en envoi après redémarrage,EMAIL,True
+la connexion wifi est très lente sur mon poste principal,RESEAU,True
+la carte réseau ne s'active pas dans la salle de réunion (cas 253),RESEAU,True
+le correcteur orthographique ne fonctionne pas sur le réseau invité (cas 274),LOGICIEL,True
+l'écran reste noir au démarrage depuis le démarrage,MATERIEL,True
+la connexion wifi est très lente après redémarrage,RESEAU,True
+le logiciel métier affiche une erreur sur le réseau invité,LOGICIEL,True
+le serveur smtp refuse l'envoi sur mon poste principal (cas 31),EMAIL,True
+mon compte est verrouillé après plusieurs essais depuis quelques jours (cas 300),ACCES,True
+connexion au réseau d'entreprise refusée ce matin au démarrage,RESEAU,True
+le badge ne fonctionne plus au bureau (cas 143),ACCES,True
+je suis bloqué après une mauvaise saisie sur mon ordinateur portable (cas 85),ACCES,True
+l'imprimante fait un bourrage papier sur mon poste principal,MATERIEL,True
+le portail d'accès me renvoie une erreur au bureau (cas 65),ACCES,True
+la navigation web est saccadée depuis hier soir (cas 234),RESEAU,True
+le disque dur fait un bruit anormal ce matin au démarrage (cas 255),MATERIEL,True
+impossible de m'authentifier sur le VPN d'accès depuis la dernière mise à jour,ACCES,True
+la navigation web est saccadée dans la salle de réunion,RESEAU,True
+le dossier d'envoi tourne en boucle dans la salle de réunion,EMAIL,True
+le vpn ne se connecte plus depuis quelques jours (cas 31),RESEAU,True
+j'ai oublié mon mot de passe depuis le démarrage,ACCES,True
+l'outil de visioconférence ne démarre pas depuis le démarrage (cas 176),LOGICIEL,True
+impossible de configurer le compte de messagerie un peu partout dans le bâtiment,EMAIL,True
+le dossier d'envoi tourne en boucle depuis hier soir,EMAIL,True
+outlook ne synchronise plus mes courriels un peu partout dans le bâtiment,LOGICIEL,True
+le portail d'accès me renvoie une erreur depuis quelques jours,ACCES,True
+je ne peux pas joindre le serveur de fichiers dans la salle de réunion,RESEAU,True
+le port ethernet ne fonctionne pas sur le réseau invité,RESEAU,True
+le correcteur orthographique ne fonctionne pas sur mon ordinateur portable (cas 229),LOGICIEL,True
+le disque dur fait un bruit anormal depuis le démarrage,MATERIEL,True
+impossible de configurer le compte de messagerie ce matin au démarrage,EMAIL,True
+le certificat ssl est invalide pour la messagerie après redémarrage (cas 119),EMAIL,True
+le portail d'accès me renvoie une erreur sur le réseau invité,ACCES,True
+le disque dur fait un bruit anormal après redémarrage (cas 235),MATERIEL,True
+le certificat ssl est invalide pour la messagerie après redémarrage,EMAIL,True
+l'écran reste noir au démarrage depuis le démarrage (cas 248),MATERIEL,True
+l'adresse de messagerie est bloquée en sortie au bureau,EMAIL,True
+le port USB ne reconnaît plus les clés depuis le démarrage (cas 154),MATERIEL,True
+le lecteur de badge ne reconnaît plus ma carte,ACCES,True
+l'ordinateur portable ne s'allume plus sur mon ordinateur portable,MATERIEL,True
+la synchronisation de la boîte est en échec à mon domicile (cas 193),EMAIL,True
+le disque dur fait un bruit anormal ce matin au démarrage (cas 146),MATERIEL,True
+le clavier a des touches bloquées sur mon ordinateur portable,MATERIEL,True
+l'adresse de messagerie est bloquée en sortie ce matin au démarrage,EMAIL,True
+ma boîte mail est pleine après redémarrage (cas 297),EMAIL,True
+la mise à jour du logiciel échoue depuis ce matin,LOGICIEL,True
+je perds la connexion toutes les cinq minutes sur mon poste principal (cas 79),RESEAU,True
+les courriels indésirables arrivent en masse sur mon ordinateur portable,EMAIL,True
+je souhaite ajouter un logiciel de comptabilité un peu partout dans le bâtiment,LOGICIEL,True
+je ne reçois plus mes courriels au bureau,EMAIL,True
+le débit réseau est anormalement faible à mon domicile (cas 213),RESEAU,True
+le ventilateur de l'ordinateur souffle fort sur mon ordinateur portable,MATERIEL,True
+je n'arrive plus à me connecter à ma session depuis la dernière mise à jour (cas 23),ACCES,True
+l'ordinateur redémarre tout seul ce matin au démarrage (cas 196),MATERIEL,True
+la navigation web est saccadée depuis ce matin (cas 34),RESEAU,True
+l'écran reste noir au démarrage sur le réseau invité,MATERIEL,True
+mon identifiant ne passe plus dans la salle de réunion (cas 278),ACCES,True
+les courriels indésirables arrivent en masse depuis le démarrage (cas 44),EMAIL,True
+la mise à jour du logiciel échoue depuis ce matin (cas 267),LOGICIEL,True
+impossible d'installer l'éditeur pdf ce matin au démarrage,LOGICIEL,True
+le navigateur interne est bloqué à mon domicile,LOGICIEL,True
+ma boîte mail est pleine à mon domicile (cas 225),EMAIL,True
+le logiciel métier affiche une erreur après redémarrage,LOGICIEL,True
+accès à l'application métier refusé sur mon poste principal (cas 187),ACCES,True
+la double authentification échoue sur mon ordinateur portable (cas 281),ACCES,True
+la synchronisation de la boîte est en échec à mon domicile (cas 230),EMAIL,True
+les pièces jointes ne partent pas depuis le démarrage (cas 213),EMAIL,True
+le clavier ne répond plus sur le réseau invité,MATERIEL,True
+le signal wifi est faible dans mon bureau depuis la dernière mise à jour,RESEAU,True
+impossible de m'authentifier sur le VPN d'accès dans la salle de réunion,ACCES,True
+la carte réseau ne s'active pas sur le réseau invité,RESEAU,True
+accès à l'application métier refusé depuis quelques jours,ACCES,True
+le lecteur de badge ne reconnaît plus ma carte au bureau,ACCES,True
+l'imprimante fait un bourrage papier depuis ce matin,MATERIEL,True
+le navigateur interne est bloqué sur mon poste principal,LOGICIEL,True
+l'écran clignote en permanence (cas 267),MATERIEL,True
+le client mail ne télécharge plus les messages depuis le démarrage,EMAIL,True
+accès distant impossible ce matin au démarrage,RESEAU,True
+la batterie ne tient plus la charge sur le réseau invité (cas 120),MATERIEL,True
+le tableur ne s'ouvre plus depuis quelques jours,LOGICIEL,True
+ma boîte mail est pleine ce matin au démarrage,EMAIL,True
+le wifi se déconnecte sans arrêt au bureau,RESEAU,True
+mot de passe expiré à renouveler depuis ce matin (cas 188),ACCES,True
+le client de messagerie du poste est absent dans la salle de réunion,LOGICIEL,True
+les pièces jointes ne partent pas un peu partout dans le bâtiment,EMAIL,True
+le scanner ne fonctionne plus depuis hier soir (cas 271),MATERIEL,True
+l'imprimante n'imprime pas correctement sur le réseau invité,MATERIEL,True
+le vpn ne se connecte plus après redémarrage (cas 96),RESEAU,True
+l'outil de visioconférence ne démarre pas un peu partout dans le bâtiment,LOGICIEL,True
+erreur d'authentification sur la boîte mail ce matin au démarrage,EMAIL,True
+l'ordinateur portable ne s'allume plus sur mon poste principal (cas 70),MATERIEL,True
+mes messages restent bloqués en envoi sur mon ordinateur portable,EMAIL,True
+le clavier a des touches bloquées ce matin au démarrage (cas 101),MATERIEL,True
+ma boîte mail est pleine sur mon poste principal (cas 122),EMAIL,True
+je n'arrive pas à activer ma licence,LOGICIEL,True
+le correcteur orthographique ne fonctionne pas sur mon ordinateur portable (cas 97),LOGICIEL,True
+impossible de configurer le compte de messagerie au bureau (cas 64),EMAIL,True
+la double authentification échoue sur mon ordinateur portable (cas 279),ACCES,True
+je souhaite ajouter un logiciel de comptabilité sur mon ordinateur portable,LOGICIEL,True
+la double authentification échoue depuis le démarrage,ACCES,True
+l'écran clignote en permanence depuis la dernière mise à jour (cas 222),MATERIEL,True
+le certificat ssl est invalide pour la messagerie depuis hier soir,EMAIL,True
+outlook ne synchronise plus mes courriels depuis ce matin,LOGICIEL,True
+le client de messagerie du poste est absent après redémarrage (cas 238),LOGICIEL,True
+la double authentification échoue depuis hier soir,ACCES,True
+le réseau local ne répond pas depuis ce matin (cas 259),RESEAU,True
+je suis bloqué après une mauvaise saisie ce matin au démarrage (cas 240),ACCES,True
+le scanner ne fonctionne plus depuis ce matin,MATERIEL,True
+le vpn ne se connecte plus depuis hier soir,RESEAU,True
+impossible d'installer l'éditeur pdf après redémarrage,LOGICIEL,True
+je dois installer teams sur mon poste principal (cas 94),LOGICIEL,True
+le clavier a des touches bloquées à mon domicile (cas 240),MATERIEL,True
+je perds la connexion toutes les cinq minutes ce matin au démarrage,RESEAU,True
+le signal wifi est faible dans mon bureau après redémarrage (cas 110),RESEAU,True
+l'adresse de messagerie est bloquée en sortie après redémarrage,EMAIL,True
+le dossier d'envoi tourne en boucle depuis hier soir (cas 219),EMAIL,True
+je n'arrive pas à activer ma licence depuis hier soir (cas 280),LOGICIEL,True
+l'adresse de messagerie est bloquée en sortie sur mon poste principal,EMAIL,True
+je ne peux plus ouvrir ma session Windows depuis la dernière mise à jour (cas 215),ACCES,True
+le serveur smtp refuse l'envoi depuis la dernière mise à jour,EMAIL,True
+l'adresse de messagerie est bloquée en sortie ce matin au démarrage (cas 168),EMAIL,True
+la licence du logiciel a expiré sur mon poste principal,LOGICIEL,True
+je ne reçois plus mes courriels depuis le démarrage (cas 231),EMAIL,True
+le ventilateur de l'ordinateur souffle fort après redémarrage (cas 298),MATERIEL,True
+la version du logiciel est trop ancienne sur le réseau invité (cas 118),LOGICIEL,True
+le débit réseau est anormalement faible sur mon poste principal,RESEAU,True
+le vpn ne se connecte plus dans la salle de réunion,RESEAU,True
+mot de passe expiré à renouveler sur le réseau invité (cas 122),ACCES,True
+la version du logiciel est trop ancienne un peu partout dans le bâtiment (cas 153),LOGICIEL,True
+je suis bloqué après une mauvaise saisie sur mon poste principal,ACCES,True
+erreur d'authentification sur la boîte mail sur mon ordinateur portable,EMAIL,True
+la synchronisation de la boîte est en échec après redémarrage (cas 204),EMAIL,True
+mon identifiant ne passe plus après redémarrage (cas 200),ACCES,True
+le logiciel métier affiche une erreur depuis ce matin (cas 257),LOGICIEL,True
+le badge reste rouge au point d'accès,ACCES,True
+la mise à jour du logiciel échoue sur mon ordinateur portable,LOGICIEL,True
+l'adresse de messagerie est bloquée en sortie dans la salle de réunion,EMAIL,True
+outlook ne synchronise plus mes courriels au bureau,LOGICIEL,True
+le port USB ne reconnaît plus les clés depuis le démarrage (cas 33),MATERIEL,True
+la carte réseau ne s'active pas sur mon ordinateur portable,RESEAU,True
+authentification refusée malgré le bon mot de passe dans la salle de réunion,ACCES,True
+je ne reçois plus mes courriels depuis le démarrage,EMAIL,True
+le portail d'accès me renvoie une erreur depuis la dernière mise à jour (cas 218),ACCES,True
+le certificat ssl est invalide pour la messagerie ce matin au démarrage,EMAIL,True
+le vpn ne se connecte plus depuis ce matin,RESEAU,True
+le vpn ne se connecte plus un peu partout dans le bâtiment,RESEAU,True
+je ne reçois plus mes courriels un peu partout dans le bâtiment,EMAIL,True
+le débit réseau est anormalement faible sur le réseau invité (cas 70),RESEAU,True
+accès distant impossible sur le réseau invité (cas 237),RESEAU,True
+l'écran reste noir au démarrage depuis la dernière mise à jour,MATERIEL,True
+le réseau local ne répond pas au bureau,RESEAU,True
+impossible de configurer le compte de messagerie dans la salle de réunion,EMAIL,True
+la licence du logiciel a expiré depuis la dernière mise à jour,LOGICIEL,True
+le scanner ne fonctionne plus depuis hier soir (cas 183),MATERIEL,True
+accès distant impossible depuis la dernière mise à jour,RESEAU,True
+la station d'accueil ne détecte plus l'écran ce matin au démarrage,MATERIEL,True
+la synchronisation de la boîte est en échec un peu partout dans le bâtiment,EMAIL,True
+les courriels indésirables arrivent en masse depuis ce matin,EMAIL,True
+accès à l'application métier refusé depuis hier soir,ACCES,True
+je perds la connexion toutes les cinq minutes depuis la dernière mise à jour,RESEAU,True
+le serveur smtp refuse l'envoi ce matin au démarrage (cas 239),EMAIL,True
+ma boîte mail est pleine depuis quelques jours,EMAIL,True
+je souhaite ajouter un logiciel de comptabilité depuis ce matin,LOGICIEL,True
+le navigateur interne est bloqué depuis le démarrage,LOGICIEL,True
+authentification refusée malgré le bon mot de passe sur le réseau invité (cas 260),ACCES,True
+le ventilateur de l'ordinateur souffle fort dans la salle de réunion (cas 278),MATERIEL,True
+connexion au réseau d'entreprise refusée dans la salle de réunion (cas 144),RESEAU,True
+impossible d'accéder au réseau,RESEAU,True
+le client mail ne télécharge plus les messages sur mon ordinateur portable,EMAIL,True
+la souris ne bouge plus dans la salle de réunion (cas 215),MATERIEL,True
+le clavier a des touches bloquées (cas 151),MATERIEL,True
+la carte réseau ne s'active pas après redémarrage (cas 173),RESEAU,True
+je suis bloqué après une mauvaise saisie dans la salle de réunion (cas 172),ACCES,True
+je ne peux plus ouvrir ma session Windows sur mon poste principal (cas 203),ACCES,True
+la batterie ne tient plus la charge sur mon ordinateur portable (cas 158),MATERIEL,True
+la synchronisation de la boîte est en échec un peu partout dans le bâtiment (cas 19),EMAIL,True
+impossible d'installer l'éditeur pdf un peu partout dans le bâtiment (cas 223),LOGICIEL,True
+le badge ne fonctionne plus depuis le démarrage (cas 201),ACCES,True
+l'ordinateur portable ne s'allume plus depuis le démarrage (cas 242),MATERIEL,True
+la batterie ne tient plus la charge (cas 182),MATERIEL,True
+les courriels indésirables arrivent en masse dans la salle de réunion (cas 180),EMAIL,True
+accès à l'application métier refusé,ACCES,True
+le certificat ssl est invalide pour la messagerie au bureau (cas 86),EMAIL,True
+le serveur smtp refuse l'envoi à mon domicile,EMAIL,True
+la double authentification échoue depuis la dernière mise à jour,ACCES,True
+authentification refusée malgré le bon mot de passe depuis le démarrage,ACCES,True
+le débit réseau est anormalement faible ce matin au démarrage,RESEAU,True
+le certificat ssl est invalide pour la messagerie après redémarrage (cas 135),EMAIL,True
+authentification refusée malgré le bon mot de passe sur mon poste principal,ACCES,True
+le client mail ne télécharge plus les messages à mon domicile (cas 233),EMAIL,True
+le réseau local ne répond pas à mon domicile (cas 236),RESEAU,True
+accès à l'application métier refusé sur mon ordinateur portable,ACCES,True
+le port ethernet ne fonctionne pas à mon domicile,RESEAU,True
+je perds la connexion toutes les cinq minutes depuis la dernière mise à jour (cas 157),RESEAU,True
+le serveur smtp refuse l'envoi un peu partout dans le bâtiment (cas 116),EMAIL,True
+je n'arrive plus à me connecter à ma session un peu partout dans le bâtiment (cas 128),ACCES,True
+la batterie ne tient plus la charge à mon domicile (cas 138),MATERIEL,True
+mes messages restent bloqués en envoi depuis hier soir (cas 282),EMAIL,True
+j'ai oublié mon mot de passe sur mon poste principal (cas 299),ACCES,True
+mon identifiant ne passe plus dans la salle de réunion,ACCES,True
+le tableur ne s'ouvre plus depuis le démarrage (cas 212),LOGICIEL,True
+ma boîte mail est pleine un peu partout dans le bâtiment (cas 206),EMAIL,True
+la synchronisation de la boîte est en échec ce matin au démarrage,EMAIL,True
+la version du logiciel est trop ancienne depuis ce matin (cas 27),LOGICIEL,True
+la navigation web est saccadée après redémarrage,RESEAU,True
+le clavier a des touches bloquées sur mon ordinateur portable (cas 285),MATERIEL,True
+le certificat ssl est invalide pour la messagerie depuis le démarrage,EMAIL,True
+le client mail ne télécharge plus les messages un peu partout dans le bâtiment,EMAIL,True
+le correcteur orthographique ne fonctionne pas depuis quelques jours (cas 123),LOGICIEL,True
+authentification refusée malgré le bon mot de passe un peu partout dans le bâtiment,ACCES,True
+je dois installer teams dans la salle de réunion,LOGICIEL,True
+je n'arrive pas à activer ma licence depuis ce matin (cas 184),LOGICIEL,True
+la version du logiciel est trop ancienne à mon domicile (cas 247),LOGICIEL,True
+le port USB ne reconnaît plus les clés sur mon poste principal (cas 260),MATERIEL,True
+la version du logiciel est trop ancienne depuis la dernière mise à jour,LOGICIEL,True
+accès à l'application métier refusé sur mon ordinateur portable (cas 181),ACCES,True
+l'imprimante n'imprime pas correctement depuis hier soir (cas 140),MATERIEL,True
+le certificat ssl est invalide pour la messagerie un peu partout dans le bâtiment,EMAIL,True
+la carte réseau ne s'active pas sur mon ordinateur portable (cas 101),RESEAU,True
+la version du logiciel est trop ancienne un peu partout dans le bâtiment,LOGICIEL,True
+le badge ne fonctionne plus depuis le démarrage (cas 210),ACCES,True
+le dossier d'envoi tourne en boucle sur mon poste principal,EMAIL,True
+impossible d'installer l'éditeur pdf à mon domicile (cas 180),LOGICIEL,True
+le dossier d'envoi tourne en boucle sur mon ordinateur portable (cas 257),EMAIL,True
+mot de passe expiré à renouveler,ACCES,True
+je suis bloqué après une mauvaise saisie depuis le démarrage,ACCES,True
+le clavier a des touches bloquées depuis le démarrage (cas 65),MATERIEL,True
+le logiciel métier affiche une erreur à mon domicile (cas 258),LOGICIEL,True
+j'ai oublié mon mot de passe un peu partout dans le bâtiment,ACCES,True
+je n'arrive plus à me connecter à ma session depuis hier soir,ACCES,True
+accès distant impossible sur le réseau invité (cas 290),RESEAU,True
+l'écran clignote en permanence depuis quelques jours,MATERIEL,True
+la double authentification échoue au bureau,ACCES,True
+je ne peux plus ouvrir ma session Windows au bureau,ACCES,True
+connexion au réseau d'entreprise refusée depuis ce matin (cas 246),RESEAU,True
+je n'arrive plus à me connecter à ma session depuis hier soir (cas 107),ACCES,True
+je perds la connexion toutes les cinq minutes,RESEAU,True
+le scanner ne fonctionne plus à mon domicile,MATERIEL,True
+la licence du logiciel a expiré depuis le démarrage (cas 126),LOGICIEL,True
+le tableur ne s'ouvre plus sur mon poste principal,LOGICIEL,True
+je dois installer teams sur mon poste principal,LOGICIEL,True
+le tableur ne s'ouvre plus un peu partout dans le bâtiment (cas 266),LOGICIEL,True
+l'adresse de messagerie est bloquée en sortie,EMAIL,True
+ma boîte mail est pleine à mon domicile,EMAIL,True
+impossible d'accéder au réseau sur le réseau invité (cas 121),RESEAU,True
+la station d'accueil ne détecte plus l'écran dans la salle de réunion,MATERIEL,True
+je n'ai plus internet au bureau un peu partout dans le bâtiment (cas 195),RESEAU,True
+je perds la connexion toutes les cinq minutes depuis ce matin (cas 217),RESEAU,True
+je perds la connexion toutes les cinq minutes au bureau,RESEAU,True
+les pièces jointes ne partent pas,EMAIL,True
+ma boîte mail est pleine dans la salle de réunion,EMAIL,True
+je suis bloqué après une mauvaise saisie dans la salle de réunion,ACCES,True
+la messagerie affiche une erreur de serveur,EMAIL,True
+l'écran clignote en permanence au bureau (cas 291),MATERIEL,True
+je perds la connexion toutes les cinq minutes sur le réseau invité,RESEAU,True
+ma boîte mail est pleine depuis le démarrage,EMAIL,True
+connexion au réseau d'entreprise refusée depuis le démarrage (cas 223),RESEAU,True
+les pièces jointes ne partent pas depuis le démarrage,EMAIL,True
+impossible d'installer l'éditeur pdf,LOGICIEL,True
+les courriels indésirables arrivent en masse sur mon poste principal,EMAIL,True
+le disque dur fait un bruit anormal,MATERIEL,True
+la batterie ne tient plus la charge depuis ce matin (cas 180),MATERIEL,True
+l'application plante au démarrage depuis hier soir,LOGICIEL,True
+la connexion wifi est très lente au bureau,RESEAU,True
+je ne peux plus consulter mes anciens courriels depuis hier soir,EMAIL,True
+l'ordinateur portable ne s'allume plus (cas 295),MATERIEL,True
+le vpn ne se connecte plus après redémarrage,RESEAU,True
+l'écran clignote en permanence après redémarrage,MATERIEL,True
+l'imprimante fait un bourrage papier ce matin au démarrage,MATERIEL,True
+le port USB ne reconnaît plus les clés au bureau,MATERIEL,True
+je n'arrive pas à activer ma licence depuis quelques jours,LOGICIEL,True
+le tableur ne s'ouvre plus sur le réseau invité (cas 292),LOGICIEL,True
+la carte réseau ne s'active pas après redémarrage,RESEAU,True
+le client de messagerie du poste est absent depuis ce matin,LOGICIEL,True
+la station d'accueil ne détecte plus l'écran depuis quelques jours,MATERIEL,True
+l'ordinateur redémarre tout seul depuis le démarrage,MATERIEL,True
+authentification refusée malgré le bon mot de passe sur le réseau invité,ACCES,True
+je perds la connexion toutes les cinq minutes un peu partout dans le bâtiment,RESEAU,True
+impossible de m'authentifier sur le VPN d'accès ce matin au démarrage,ACCES,True
+je n'arrive pas à activer ma licence après redémarrage,LOGICIEL,True
+le serveur smtp refuse l'envoi sur mon poste principal (cas 75),EMAIL,True
+le navigateur interne est bloqué,LOGICIEL,True
+la navigation web est saccadée sur le réseau invité,RESEAU,True
+la licence du logiciel a expiré (cas 265),LOGICIEL,True
+je ne peux plus ouvrir ma session Windows ce matin au démarrage,ACCES,True
+le débit réseau est anormalement faible depuis quelques jours,RESEAU,True
+la connexion wifi est très lente sur mon poste principal (cas 262),RESEAU,True
+la connexion wifi est très lente à mon domicile,RESEAU,True
+je ne peux plus ouvrir ma session Windows depuis quelques jours (cas 98),ACCES,True
+le navigateur interne est bloqué depuis la dernière mise à jour (cas 145),LOGICIEL,True
+impossible de configurer le compte de messagerie depuis ce matin,EMAIL,True
+impossible de configurer le compte de messagerie au bureau (cas 226),EMAIL,True
+l'outil de visioconférence ne démarre pas dans la salle de réunion (cas 106),LOGICIEL,True
+impossible d'installer l'éditeur pdf un peu partout dans le bâtiment (cas 207),LOGICIEL,True
+authentification refusée malgré le bon mot de passe après redémarrage,ACCES,True
+la carte réseau ne s'active pas depuis quelques jours (cas 60),RESEAU,True
+les pièces jointes ne partent pas sur mon ordinateur portable (cas 221),EMAIL,True
+je suis bloqué après une mauvaise saisie après redémarrage,ACCES,True
+le certificat ssl est invalide pour la messagerie depuis ce matin,EMAIL,True
+le vpn ne se connecte plus depuis le démarrage,RESEAU,True
+le scanner ne fonctionne plus depuis hier soir,MATERIEL,True
+l'imprimante n'imprime pas correctement sur le réseau invité (cas 279),MATERIEL,True
+je dois installer teams depuis ce matin (cas 93),LOGICIEL,True
+la licence du logiciel a expiré depuis la dernière mise à jour (cas 287),LOGICIEL,True
+le port USB ne reconnaît plus les clés sur mon ordinateur portable (cas 270),MATERIEL,True
+connexion au réseau d'entreprise refusée depuis la dernière mise à jour,RESEAU,True
+accès à l'application métier refusé sur mon poste principal,ACCES,True
+le badge reste rouge au point d'accès à mon domicile (cas 251),ACCES,True
+la station d'accueil ne détecte plus l'écran un peu partout dans le bâtiment (cas 173),MATERIEL,True
+je perds la connexion toutes les cinq minutes un peu partout dans le bâtiment (cas 189),RESEAU,True
+le badge ne fonctionne plus un peu partout dans le bâtiment,ACCES,True
+le serveur smtp refuse l'envoi sur mon poste principal (cas 228),EMAIL,True
+le vpn ne se connecte plus depuis la dernière mise à jour (cas 153),RESEAU,True
+je suis bloqué après une mauvaise saisie un peu partout dans le bâtiment (cas 119),ACCES,True
+authentification refusée malgré le bon mot de passe ce matin au démarrage,ACCES,True
+la station d'accueil ne détecte plus l'écran à mon domicile,MATERIEL,True
+mes messages restent bloqués en envoi depuis quelques jours (cas 232),EMAIL,True
+je ne peux plus ouvrir ma session Windows dans la salle de réunion (cas 238),ACCES,True
+l'application plante au démarrage au bureau (cas 167),LOGICIEL,True
+mes messages restent bloqués en envoi depuis ce matin,EMAIL,True
+la batterie ne tient plus la charge sur le réseau invité (cas 88),MATERIEL,True
+l'imprimante fait un bourrage papier sur le réseau invité,MATERIEL,True
+l'outil de visioconférence ne démarre pas depuis hier soir (cas 231),LOGICIEL,True
+le badge ne fonctionne plus après redémarrage,ACCES,True
+le navigateur interne est bloqué dans la salle de réunion,LOGICIEL,True
+la connexion wifi est très lente sur mon ordinateur portable,RESEAU,True
+l'adresse de messagerie est bloquée en sortie depuis hier soir (cas 246),EMAIL,True
+le portail d'accès me renvoie une erreur depuis quelques jours (cas 270),ACCES,True
+la double authentification échoue depuis ce matin,ACCES,True
+le clavier ne répond plus un peu partout dans le bâtiment,MATERIEL,True
+l'imprimante fait un bourrage papier (cas 42),MATERIEL,True
+le wifi se déconnecte sans arrêt depuis hier soir,RESEAU,True
+le client de messagerie du poste est absent sur mon ordinateur portable,LOGICIEL,True
+je dois installer teams sur mon poste principal (cas 241),LOGICIEL,True
+je ne peux plus consulter mes anciens courriels depuis ce matin (cas 269),EMAIL,True
+le clavier a des touches bloquées ce matin au démarrage,MATERIEL,True
+erreur d'authentification sur la boîte mail depuis ce matin,EMAIL,True
+mon identifiant ne passe plus à mon domicile (cas 271),ACCES,True
+impossible de configurer le compte de messagerie sur le réseau invité (cas 286),EMAIL,True
+les courriels indésirables arrivent en masse à mon domicile,EMAIL,True
+le lecteur de badge ne reconnaît plus ma carte ce matin au démarrage,ACCES,True
+impossible de m'authentifier sur le VPN d'accès depuis hier soir (cas 124),ACCES,True
+l'application plante au démarrage depuis ce matin (cas 240),LOGICIEL,True
+je n'ai plus internet au bureau après redémarrage (cas 294),RESEAU,True
+le tableur ne s'ouvre plus depuis hier soir (cas 256),LOGICIEL,True
+le badge reste rouge au point d'accès un peu partout dans le bâtiment (cas 186),ACCES,True
+le clavier ne répond plus dans la salle de réunion (cas 57),MATERIEL,True
+le serveur smtp refuse l'envoi depuis la dernière mise à jour (cas 252),EMAIL,True
+le client mail ne télécharge plus les messages depuis quelques jours (cas 284),EMAIL,True
+je ne peux plus consulter mes anciens courriels sur le réseau invité,EMAIL,True
+impossible d'installer l'éditeur pdf un peu partout dans le bâtiment (cas 132),LOGICIEL,True
+la messagerie affiche une erreur de serveur (cas 156),EMAIL,True
+je perds la connexion toutes les cinq minutes ce matin au démarrage (cas 116),RESEAU,True
+la double authentification échoue à mon domicile (cas 145),ACCES,True
+mon compte est verrouillé après plusieurs essais sur mon poste principal (cas 180),ACCES,True
+le scanner ne fonctionne plus après redémarrage,MATERIEL,True
+le port USB ne reconnaît plus les clés depuis hier soir,MATERIEL,True
+le débit réseau est anormalement faible depuis ce matin,RESEAU,True
+impossible de configurer le compte de messagerie sur le réseau invité,EMAIL,True
+la messagerie affiche une erreur de serveur sur mon ordinateur portable,EMAIL,True
+outlook ne synchronise plus mes courriels dans la salle de réunion,LOGICIEL,True
+je n'ai plus internet au bureau sur le réseau invité,RESEAU,True
+je n'ai plus internet au bureau sur mon poste principal,RESEAU,True
+je perds la connexion toutes les cinq minutes ce matin au démarrage (cas 138),RESEAU,True
+la double authentification échoue à mon domicile (cas 123),ACCES,True
+le badge ne fonctionne plus ce matin au démarrage,ACCES,True
+impossible d'accéder au réseau sur le réseau invité,RESEAU,True
+l'écran clignote en permanence depuis la dernière mise à jour (cas 259),MATERIEL,True
+le vpn ne se connecte plus ce matin au démarrage (cas 66),RESEAU,True
+je ne peux pas joindre le serveur de fichiers sur mon ordinateur portable (cas 232),RESEAU,True
+le badge reste rouge au point d'accès depuis la dernière mise à jour (cas 87),ACCES,True
+le badge ne fonctionne plus depuis la dernière mise à jour,ACCES,True
+je n'arrive plus à me connecter à ma session depuis la dernière mise à jour,ACCES,True
+l'écran clignote en permanence un peu partout dans le bâtiment (cas 109),MATERIEL,True
+la version du logiciel est trop ancienne après redémarrage,LOGICIEL,True
+mes messages restent bloqués en envoi depuis hier soir,EMAIL,True
+impossible de m'authentifier sur le VPN d'accès depuis hier soir (cas 171),ACCES,True
+le port USB ne reconnaît plus les clés sur mon ordinateur portable,MATERIEL,True
+la batterie ne tient plus la charge (cas 269),MATERIEL,True
+le navigateur interne est bloqué depuis la dernière mise à jour (cas 49),LOGICIEL,True
+je ne peux plus consulter mes anciens courriels au bureau,EMAIL,True
+le wifi se déconnecte sans arrêt après redémarrage,RESEAU,True
+impossible d'accéder au réseau depuis le démarrage,RESEAU,True
+mot de passe expiré à renouveler sur le réseau invité (cas 157),ACCES,True
+je ne peux pas joindre le serveur de fichiers dans la salle de réunion (cas 261),RESEAU,True
+la messagerie affiche une erreur de serveur depuis quelques jours (cas 151),EMAIL,True
+le portail d'accès me renvoie une erreur depuis quelques jours (cas 66),ACCES,True
+le navigateur interne est bloqué à mon domicile (cas 250),LOGICIEL,True
+le ventilateur de l'ordinateur souffle fort depuis le démarrage (cas 113),MATERIEL,True
+le signal wifi est faible dans mon bureau sur mon poste principal (cas 273),RESEAU,True
+le wifi se déconnecte sans arrêt ce matin au démarrage,RESEAU,True
+le scanner ne fonctionne plus sur le réseau invité,MATERIEL,True
+l'écran clignote en permanence depuis hier soir,MATERIEL,True
+je n'arrive pas à activer ma licence depuis hier soir,LOGICIEL,True
+l'ordinateur portable ne s'allume plus un peu partout dans le bâtiment (cas 184),MATERIEL,True
+la station d'accueil ne détecte plus l'écran au bureau (cas 167),MATERIEL,True
+l'écran clignote en permanence ce matin au démarrage (cas 261),MATERIEL,True
+je ne peux pas joindre le serveur de fichiers à mon domicile (cas 278),RESEAU,True
+authentification refusée malgré le bon mot de passe au bureau,ACCES,True
+le clavier a des touches bloquées sur mon poste principal (cas 238),MATERIEL,True
+je ne peux plus ouvrir ma session Windows dans la salle de réunion (cas 288),ACCES,True
+ma boîte mail est pleine depuis le démarrage (cas 295),EMAIL,True
+l'application plante au démarrage depuis le démarrage (cas 67),LOGICIEL,True
+la carte réseau ne s'active pas après redémarrage (cas 142),RESEAU,True
+le réseau local ne répond pas depuis la dernière mise à jour (cas 124),RESEAU,True
+le port ethernet ne fonctionne pas depuis hier soir (cas 131),RESEAU,True
+la station d'accueil ne détecte plus l'écran au bureau (cas 106),MATERIEL,True
+le disque dur fait un bruit anormal ce matin au démarrage (cas 268),MATERIEL,True
+je ne peux plus consulter mes anciens courriels depuis la dernière mise à jour,EMAIL,True
+le client mail ne télécharge plus les messages un peu partout dans le bâtiment (cas 273),EMAIL,True
+je n'arrive plus à me connecter à ma session un peu partout dans le bâtiment (cas 147),ACCES,True
+connexion au réseau d'entreprise refusée dans la salle de réunion,RESEAU,True
+je suis bloqué après une mauvaise saisie ce matin au démarrage,ACCES,True
+le ventilateur de l'ordinateur souffle fort ce matin au démarrage,MATERIEL,True
+le signal wifi est faible dans mon bureau depuis ce matin,RESEAU,True
+le client mail ne télécharge plus les messages dans la salle de réunion (cas 227),EMAIL,True
+le tableur ne s'ouvre plus depuis la dernière mise à jour,LOGICIEL,True
+le débit réseau est anormalement faible sur mon ordinateur portable,RESEAU,True
+le certificat ssl est invalide pour la messagerie sur mon ordinateur portable (cas 160),EMAIL,True
+l'écran reste noir au démarrage sur le réseau invité (cas 251),MATERIEL,True
+le navigateur interne est bloqué sur le réseau invité,LOGICIEL,True
+le vpn ne se connecte plus depuis ce matin (cas 271),RESEAU,True
+les courriels indésirables arrivent en masse dans la salle de réunion (cas 274),EMAIL,True
+la connexion wifi est très lente sur mon ordinateur portable (cas 114),RESEAU,True
+la version du logiciel est trop ancienne au bureau,LOGICIEL,True
+l'outil de visioconférence ne démarre pas au bureau,LOGICIEL,True
+je perds la connexion toutes les cinq minutes depuis ce matin,RESEAU,True
+erreur d'authentification sur la boîte mail dans la salle de réunion,EMAIL,True
+la double authentification échoue au bureau (cas 121),ACCES,True
+impossible d'accéder au réseau (cas 239),RESEAU,True
+la licence du logiciel a expiré depuis le démarrage,LOGICIEL,True
+le correcteur orthographique ne fonctionne pas dans la salle de réunion,LOGICIEL,True
+impossible de configurer le compte de messagerie sur mon poste principal (cas 290),EMAIL,True
+le badge ne fonctionne plus depuis le démarrage,ACCES,True
+je ne peux plus ouvrir ma session Windows sur le réseau invité,ACCES,True
+le dossier d'envoi tourne en boucle après redémarrage,EMAIL,True
+le portail d'accès me renvoie une erreur dans la salle de réunion,ACCES,True
+je ne peux plus consulter mes anciens courriels sur mon poste principal (cas 222),EMAIL,True
+impossible d'accéder au réseau depuis ce matin (cas 127),RESEAU,True
+connexion au réseau d'entreprise refusée sur mon poste principal,RESEAU,True
+je perds la connexion toutes les cinq minutes depuis hier soir,RESEAU,True
+l'ordinateur portable ne s'allume plus depuis la dernière mise à jour,MATERIEL,True
+impossible d'installer l'éditeur pdf sur mon poste principal (cas 182),LOGICIEL,True
+la version du logiciel est trop ancienne sur mon poste principal (cas 259),LOGICIEL,True
+le serveur smtp refuse l'envoi un peu partout dans le bâtiment,EMAIL,True
+la carte réseau ne s'active pas au bureau (cas 168),RESEAU,True
+je ne peux plus ouvrir ma session Windows depuis ce matin,ACCES,True
+accès à l'application métier refusé au bureau,ACCES,True
+je dois installer teams au bureau,LOGICIEL,True
+la licence du logiciel a expiré sur mon ordinateur portable,LOGICIEL,True
+impossible d'installer l'éditeur pdf depuis le démarrage (cas 225),LOGICIEL,True
+ma boîte mail est pleine sur mon ordinateur portable (cas 268),EMAIL,True
+la souris ne bouge plus un peu partout dans le bâtiment (cas 166),MATERIEL,True
+l'application plante au démarrage à mon domicile (cas 32),LOGICIEL,True
+le badge reste rouge au point d'accès depuis quelques jours,ACCES,True
+la synchronisation de la boîte est en échec après redémarrage (cas 93),EMAIL,True
+le vpn ne se connecte plus (cas 274),RESEAU,True
+impossible de m'authentifier sur le VPN d'accès ce matin au démarrage (cas 149),ACCES,True
+je suis bloqué après une mauvaise saisie au bureau,ACCES,True
+le disque dur fait un bruit anormal un peu partout dans le bâtiment (cas 153),MATERIEL,True
+le navigateur interne est bloqué à mon domicile (cas 279),LOGICIEL,True
+le débit réseau est anormalement faible depuis ce matin (cas 241),RESEAU,True
+l'écran clignote en permanence depuis la dernière mise à jour,MATERIEL,True
+le tableur ne s'ouvre plus un peu partout dans le bâtiment (cas 130),LOGICIEL,True
+les courriels indésirables arrivent en masse après redémarrage,EMAIL,True
+ma boîte mail est pleine sur le réseau invité,EMAIL,True
+la batterie ne tient plus la charge sur le réseau invité,MATERIEL,True
+le client de messagerie du poste est absent depuis la dernière mise à jour,LOGICIEL,True
+je n'ai plus internet au bureau dans la salle de réunion (cas 243),RESEAU,True
+l'adresse de messagerie est bloquée en sortie depuis hier soir,EMAIL,True
+le badge reste rouge au point d'accès sur le réseau invité,ACCES,True
+l'ordinateur portable ne s'allume plus un peu partout dans le bâtiment,MATERIEL,True
+je ne peux plus ouvrir ma session Windows depuis hier soir (cas 236),ACCES,True
+la connexion wifi est très lente depuis la dernière mise à jour,RESEAU,True
+l'adresse de messagerie est bloquée en sortie depuis ce matin,EMAIL,True
+le ventilateur de l'ordinateur souffle fort depuis le démarrage,MATERIEL,True
+je n'arrive plus à me connecter à ma session un peu partout dans le bâtiment (cas 247),ACCES,True
+la licence du logiciel a expiré,LOGICIEL,True
+le lecteur de badge ne reconnaît plus ma carte sur mon ordinateur portable,ACCES,True
+le clavier ne répond plus à mon domicile,MATERIEL,True
+mot de passe expiré à renouveler à mon domicile (cas 235),ACCES,True
+je n'ai plus internet au bureau depuis quelques jours,RESEAU,True
+la synchronisation de la boîte est en échec à mon domicile (cas 238),EMAIL,True
+la station d'accueil ne détecte plus l'écran sur mon poste principal,MATERIEL,True
+le serveur smtp refuse l'envoi après redémarrage,EMAIL,True
+la navigation web est saccadée depuis hier soir (cas 288),RESEAU,True
+mon identifiant ne passe plus ce matin au démarrage,ACCES,True
+la navigation web est saccadée sur le réseau invité (cas 196),RESEAU,True
+erreur d'authentification sur la boîte mail depuis le démarrage,EMAIL,True
+je n'ai plus internet au bureau depuis la dernière mise à jour (cas 178),RESEAU,True
+la synchronisation de la boîte est en échec ce matin au démarrage (cas 155),EMAIL,True
+mes messages restent bloqués en envoi depuis la dernière mise à jour (cas 157),EMAIL,True
+l'imprimante fait un bourrage papier ce matin au démarrage (cas 276),MATERIEL,True
+le disque dur fait un bruit anormal après redémarrage (cas 231),MATERIEL,True
+le portail d'accès me renvoie une erreur au bureau,ACCES,True
+impossible de m'authentifier sur le VPN d'accès après redémarrage,ACCES,True
+outlook ne synchronise plus mes courriels sur mon poste principal (cas 263),LOGICIEL,True
+l'imprimante fait un bourrage papier après redémarrage,MATERIEL,True
+l'écran clignote en permanence un peu partout dans le bâtiment (cas 91),MATERIEL,True
+accès distant impossible depuis le démarrage,RESEAU,True
+le dossier d'envoi tourne en boucle un peu partout dans le bâtiment,EMAIL,True
+le portail d'accès me renvoie une erreur sur mon ordinateur portable (cas 227),ACCES,True
+l'application plante au démarrage depuis ce matin,LOGICIEL,True
+la messagerie affiche une erreur de serveur après redémarrage,EMAIL,True
+le clavier ne répond plus depuis la dernière mise à jour (cas 78),MATERIEL,True
+je n'ai plus internet au bureau après redémarrage (cas 231),RESEAU,True
+mon identifiant ne passe plus au bureau,ACCES,True
+authentification refusée malgré le bon mot de passe sur mon ordinateur portable (cas 259),ACCES,True
+le client de messagerie du poste est absent depuis hier soir,LOGICIEL,True
+erreur d'authentification sur la boîte mail depuis ce matin (cas 187),EMAIL,True
+ma boîte mail est pleine au bureau,EMAIL,True
+le logiciel métier affiche une erreur au bureau,LOGICIEL,True
+impossible de configurer le compte de messagerie depuis le démarrage,EMAIL,True
+mes messages restent bloqués en envoi ce matin au démarrage,EMAIL,True
+le correcteur orthographique ne fonctionne pas sur mon ordinateur portable,LOGICIEL,True
+mon identifiant ne passe plus sur mon poste principal,ACCES,True
+l'imprimante n'imprime pas correctement après redémarrage,MATERIEL,True
+impossible d'accéder au réseau après redémarrage,RESEAU,True
+le logiciel métier affiche une erreur à mon domicile (cas 264),LOGICIEL,True
+le serveur smtp refuse l'envoi ce matin au démarrage,EMAIL,True
+le port ethernet ne fonctionne pas un peu partout dans le bâtiment,RESEAU,True
+les pièces jointes ne partent pas depuis hier soir,EMAIL,True
+je ne peux plus ouvrir ma session Windows depuis le démarrage,ACCES,True
+le portail d'accès me renvoie une erreur depuis ce matin,ACCES,True
+impossible d'installer l'éditeur pdf sur mon ordinateur portable,LOGICIEL,True
+l'ordinateur portable ne s'allume plus depuis hier soir,MATERIEL,True
+la carte réseau ne s'active pas à mon domicile,RESEAU,True
+le lecteur de badge ne reconnaît plus ma carte au bureau (cas 61),ACCES,True
+la station d'accueil ne détecte plus l'écran depuis la dernière mise à jour (cas 256),MATERIEL,True
+la double authentification échoue sur mon poste principal,ACCES,True
+la connexion wifi est très lente depuis la dernière mise à jour (cas 77),RESEAU,True
+l'outil de visioconférence ne démarre pas sur mon poste principal (cas 196),LOGICIEL,True
+mon compte est verrouillé après plusieurs essais depuis ce matin (cas 176),ACCES,True
+je souhaite ajouter un logiciel de comptabilité ce matin au démarrage,LOGICIEL,True
+connexion au réseau d'entreprise refusée depuis ce matin (cas 184),RESEAU,True
+accès distant impossible sur le réseau invité,RESEAU,True
+je n'arrive plus à me connecter à ma session depuis ce matin,ACCES,True
+la souris ne bouge plus après redémarrage,MATERIEL,True
+le badge reste rouge au point d'accès depuis quelques jours (cas 289),ACCES,True
+la double authentification échoue à mon domicile,ACCES,True
+je n'arrive pas à activer ma licence depuis la dernière mise à jour,LOGICIEL,True
+l'outil de visioconférence ne démarre pas sur mon ordinateur portable,LOGICIEL,True
+le ventilateur de l'ordinateur souffle fort depuis le démarrage (cas 234),MATERIEL,True
+la messagerie affiche une erreur de serveur à mon domicile (cas 270),EMAIL,True
+le client de messagerie du poste est absent sur mon poste principal,LOGICIEL,True
+je n'ai plus internet au bureau depuis la dernière mise à jour,RESEAU,True
+la synchronisation de la boîte est en échec depuis quelques jours (cas 263),EMAIL,True
+le serveur smtp refuse l'envoi dans la salle de réunion,EMAIL,True
+le tableur ne s'ouvre plus (cas 68),LOGICIEL,True
+le disque dur fait un bruit anormal (cas 77),MATERIEL,True
+l'ordinateur portable ne s'allume plus sur mon poste principal (cas 247),MATERIEL,True
+le wifi se déconnecte sans arrêt depuis hier soir (cas 206),RESEAU,True
+la connexion wifi est très lente dans la salle de réunion (cas 108),RESEAU,True
+le portail d'accès me renvoie une erreur au bureau (cas 177),ACCES,True
+mon identifiant ne passe plus depuis la dernière mise à jour,ACCES,True
+le navigateur interne est bloqué à mon domicile (cas 188),LOGICIEL,True
+ma boîte mail est pleine après redémarrage (cas 215),EMAIL,True
+impossible de configurer le compte de messagerie depuis hier soir (cas 281),EMAIL,True
+mon compte est verrouillé après plusieurs essais sur mon ordinateur portable,ACCES,True
+mes messages restent bloqués en envoi sur mon poste principal,EMAIL,True
+je n'ai plus internet au bureau depuis le démarrage,RESEAU,True
+impossible d'accéder au réseau sur le réseau invité (cas 282),RESEAU,True
+mon identifiant ne passe plus depuis la dernière mise à jour (cas 257),ACCES,True
+je souhaite ajouter un logiciel de comptabilité depuis le démarrage (cas 252),LOGICIEL,True
+le lecteur de badge ne reconnaît plus ma carte depuis hier soir,ACCES,True
+je n'arrive pas à activer ma licence un peu partout dans le bâtiment,LOGICIEL,True
+le badge reste rouge au point d'accès à mon domicile,ACCES,True
+j'ai oublié mon mot de passe depuis hier soir,ACCES,True
+la version du logiciel est trop ancienne dans la salle de réunion,LOGICIEL,True
+la double authentification échoue au bureau (cas 226),ACCES,True
+je souhaite ajouter un logiciel de comptabilité dans la salle de réunion,LOGICIEL,True
+l'imprimante n'imprime pas correctement à mon domicile,MATERIEL,True
+connexion au réseau d'entreprise refusée depuis le démarrage (cas 162),RESEAU,True
+ma boîte mail est pleine un peu partout dans le bâtiment,EMAIL,True
+le signal wifi est faible dans mon bureau depuis ce matin (cas 87),RESEAU,True
+erreur d'authentification sur la boîte mail depuis quelques jours,EMAIL,True
+je ne peux pas joindre le serveur de fichiers depuis hier soir,RESEAU,True
+le clavier a des touches bloquées dans la salle de réunion,MATERIEL,True
+le disque dur fait un bruit anormal sur le réseau invité,MATERIEL,True
+le clavier a des touches bloquées depuis ce matin (cas 178),MATERIEL,True
+impossible d'installer l'éditeur pdf depuis le démarrage (cas 213),LOGICIEL,True
+la licence du logiciel a expiré à mon domicile (cas 275),LOGICIEL,True
+le signal wifi est faible dans mon bureau dans la salle de réunion (cas 250),RESEAU,True
+j'ai oublié mon mot de passe depuis la dernière mise à jour,ACCES,True
+je suis bloqué après une mauvaise saisie depuis quelques jours (cas 261),ACCES,True
+le logiciel métier affiche une erreur ce matin au démarrage,LOGICIEL,True
+l'écran clignote en permanence à mon domicile,MATERIEL,True
+la mise à jour du logiciel échoue à mon domicile (cas 83),LOGICIEL,True
+le clavier ne répond plus après redémarrage,MATERIEL,True
+outlook ne synchronise plus mes courriels ce matin au démarrage,LOGICIEL,True
+le certificat ssl est invalide pour la messagerie sur mon poste principal,EMAIL,True
+mes messages restent bloqués en envoi à mon domicile,EMAIL,True
+je ne peux plus consulter mes anciens courriels depuis le démarrage,EMAIL,True
+le badge reste rouge au point d'accès depuis le démarrage,ACCES,True
+l'imprimante fait un bourrage papier,MATERIEL,True
+la messagerie affiche une erreur de serveur sur le réseau invité (cas 175),EMAIL,True
+le badge reste rouge au point d'accès (cas 272),ACCES,True
+j'ai oublié mon mot de passe depuis le démarrage (cas 205),ACCES,True
+le badge reste rouge au point d'accès depuis ce matin,ACCES,True
+le dossier d'envoi tourne en boucle depuis ce matin,EMAIL,True
+je ne reçois plus mes courriels à mon domicile,EMAIL,True
+les pièces jointes ne partent pas sur mon ordinateur portable (cas 202),EMAIL,True
+le disque dur fait un bruit anormal dans la salle de réunion,MATERIEL,True
+l'outil de visioconférence ne démarre pas depuis le démarrage (cas 219),LOGICIEL,True
+l'imprimante n'imprime pas correctement,MATERIEL,True
+le navigateur interne est bloqué (cas 192),LOGICIEL,True
+le logiciel métier affiche une erreur depuis ce matin,LOGICIEL,True
+je suis bloqué après une mauvaise saisie sur mon ordinateur portable,ACCES,True
+impossible de configurer le compte de messagerie au bureau (cas 108),EMAIL,True
+l'ordinateur portable ne s'allume plus après redémarrage,MATERIEL,True
+la licence du logiciel a expiré après redémarrage,LOGICIEL,True
+le correcteur orthographique ne fonctionne pas ce matin au démarrage,LOGICIEL,True
+l'ordinateur redémarre tout seul sur mon poste principal,MATERIEL,True
+le navigateur interne est bloqué ce matin au démarrage,LOGICIEL,True
+je ne peux plus ouvrir ma session Windows un peu partout dans le bâtiment,ACCES,True
+outlook ne synchronise plus mes courriels depuis hier soir (cas 163),LOGICIEL,True
+je ne peux pas joindre le serveur de fichiers sur le réseau invité (cas 283),RESEAU,True
+je ne peux pas joindre le serveur de fichiers à mon domicile,RESEAU,True
+l'outil de visioconférence ne démarre pas ce matin au démarrage,LOGICIEL,True
+les courriels indésirables arrivent en masse à mon domicile (cas 53),EMAIL,True
+le tableur ne s'ouvre plus après redémarrage (cas 128),LOGICIEL,True
+le clavier ne répond plus depuis la dernière mise à jour (cas 241),MATERIEL,True
+les pièces jointes ne partent pas ce matin au démarrage,EMAIL,True
+le clavier a des touches bloquées après redémarrage (cas 246),MATERIEL,True
+mot de passe expiré à renouveler depuis quelques jours,ACCES,True
+le ventilateur de l'ordinateur souffle fort depuis la dernière mise à jour,MATERIEL,True
+l'ordinateur portable ne s'allume plus à mon domicile (cas 43),MATERIEL,True
+l'application plante au démarrage à mon domicile,LOGICIEL,True
+le débit réseau est anormalement faible depuis la dernière mise à jour,RESEAU,True
+mon compte est verrouillé après plusieurs essais,ACCES,True
+le débit réseau est anormalement faible depuis ce matin (cas 226),RESEAU,True
+je n'arrive pas à activer ma licence ce matin au démarrage,LOGICIEL,True
+je n'ai plus internet au bureau un peu partout dans le bâtiment,RESEAU,True
+mot de passe expiré à renouveler (cas 197),ACCES,True
+j'ai oublié mon mot de passe ce matin au démarrage,ACCES,True
+le clavier a des touches bloquées un peu partout dans le bâtiment,MATERIEL,True
+la messagerie affiche une erreur de serveur un peu partout dans le bâtiment,EMAIL,True
+impossible de configurer le compte de messagerie dans la salle de réunion (cas 132),EMAIL,True
+je souhaite ajouter un logiciel de comptabilité,LOGICIEL,True
+je ne peux plus ouvrir ma session Windows depuis quelques jours,ACCES,True
+la version du logiciel est trop ancienne,LOGICIEL,True
+mes messages restent bloqués en envoi depuis le démarrage,EMAIL,True
+je ne peux pas joindre le serveur de fichiers sur mon poste principal,RESEAU,True
+le portail d'accès me renvoie une erreur après redémarrage (cas 167),ACCES,True
+je souhaite ajouter un logiciel de comptabilité un peu partout dans le bâtiment (cas 283),LOGICIEL,True
+outlook ne synchronise plus mes courriels dans la salle de réunion (cas 285),LOGICIEL,True
+mot de passe expiré à renouveler depuis quelques jours (cas 244),ACCES,True
+je n'arrive pas à activer ma licence depuis ce matin,LOGICIEL,True
+je ne peux plus consulter mes anciens courriels au bureau (cas 23),EMAIL,True
+la carte réseau ne s'active pas depuis hier soir,RESEAU,True
+le serveur smtp refuse l'envoi sur mon ordinateur portable,EMAIL,True
+le clavier a des touches bloquées depuis le démarrage,MATERIEL,True
+le navigateur interne est bloqué (cas 296),LOGICIEL,True
+je ne reçois plus mes courriels après redémarrage,EMAIL,True
+le débit réseau est anormalement faible,RESEAU,True
+l'écran clignote en permanence un peu partout dans le bâtiment,MATERIEL,True
+l'écran clignote en permanence à mon domicile (cas 155),MATERIEL,True
+je perds la connexion toutes les cinq minutes sur mon poste principal,RESEAU,True
+le correcteur orthographique ne fonctionne pas depuis ce matin,LOGICIEL,True
+la batterie ne tient plus la charge depuis ce matin (cas 14),MATERIEL,True
+la version du logiciel est trop ancienne après redémarrage (cas 253),LOGICIEL,True
+le client de messagerie du poste est absent après redémarrage,LOGICIEL,True
+l'application plante au démarrage au bureau (cas 191),LOGICIEL,True
+l'outil de visioconférence ne démarre pas sur mon poste principal,LOGICIEL,True
+la version du logiciel est trop ancienne à mon domicile,LOGICIEL,True
+le disque dur fait un bruit anormal depuis hier soir,MATERIEL,True
+je ne peux plus consulter mes anciens courriels ce matin au démarrage,EMAIL,True
+le disque dur fait un bruit anormal un peu partout dans le bâtiment,MATERIEL,True
+les pièces jointes ne partent pas dans la salle de réunion,EMAIL,True
+la station d'accueil ne détecte plus l'écran après redémarrage (cas 205),MATERIEL,True
+mon compte est verrouillé après plusieurs essais depuis ce matin,ACCES,True
+la station d'accueil ne détecte plus l'écran après redémarrage,MATERIEL,True
+les courriels indésirables arrivent en masse ce matin au démarrage,EMAIL,True
+la batterie ne tient plus la charge à mon domicile (cas 72),MATERIEL,True
+je perds la connexion toutes les cinq minutes depuis hier soir (cas 287),RESEAU,True
+la mise à jour du logiciel échoue depuis quelques jours,LOGICIEL,True
+ma boîte mail est pleine depuis hier soir (cas 42),EMAIL,True
+mon compte est verrouillé après plusieurs essais depuis hier soir,ACCES,True
+le tableur ne s'ouvre plus dans la salle de réunion,LOGICIEL,True
+le correcteur orthographique ne fonctionne pas après redémarrage,LOGICIEL,True
+le correcteur orthographique ne fonctionne pas au bureau,LOGICIEL,True
+le clavier a des touches bloquées sur mon poste principal,MATERIEL,True
+le vpn ne se connecte plus depuis ce matin (cas 281),RESEAU,True
+je ne peux pas joindre le serveur de fichiers depuis le démarrage,RESEAU,True
+les pièces jointes ne partent pas sur mon poste principal,EMAIL,True
+accès distant impossible depuis la dernière mise à jour (cas 83),RESEAU,True
+je dois installer teams dans la salle de réunion (cas 125),LOGICIEL,True
+la batterie ne tient plus la charge sur le réseau invité (cas 223),MATERIEL,True
+le tableur ne s'ouvre plus depuis ce matin (cas 143),LOGICIEL,True
+les courriels indésirables arrivent en masse dans la salle de réunion,EMAIL,True
+le badge reste rouge au point d'accès depuis quelques jours (cas 108),ACCES,True
+impossible d'accéder au réseau sur mon ordinateur portable (cas 296),RESEAU,True
+l'ordinateur redémarre tout seul ce matin au démarrage,MATERIEL,True
+le navigateur interne est bloqué depuis hier soir,LOGICIEL,True
+le ventilateur de l'ordinateur souffle fort après redémarrage,MATERIEL,True
+le port USB ne reconnaît plus les clés au bureau (cas 165),MATERIEL,True
+le clavier ne répond plus à mon domicile (cas 207),MATERIEL,True
+impossible de configurer le compte de messagerie sur mon poste principal (cas 244),EMAIL,True
+je n'ai plus internet au bureau depuis quelques jours (cas 264),RESEAU,True
+le réseau local ne répond pas depuis hier soir,RESEAU,True
+les courriels indésirables arrivent en masse depuis quelques jours,EMAIL,True
+ma boîte mail est pleine sur mon poste principal,EMAIL,True
+le badge ne fonctionne plus sur mon poste principal,ACCES,True
+outlook ne synchronise plus mes courriels au bureau (cas 227),LOGICIEL,True
+je n'arrive pas à activer ma licence au bureau,LOGICIEL,True
+je souhaite ajouter un logiciel de comptabilité depuis quelques jours,LOGICIEL,True
+le clavier a des touches bloquées après redémarrage,MATERIEL,True
+le vpn ne se connecte plus depuis ce matin (cas 151),RESEAU,True
+mon identifiant ne passe plus sur mon poste principal (cas 292),ACCES,True
+je n'arrive pas à activer ma licence dans la salle de réunion (cas 234),LOGICIEL,True
+l'imprimante n'imprime pas correctement depuis quelques jours,MATERIEL,True
+accès à l'application métier refusé à mon domicile,ACCES,True
+je ne reçois plus mes courriels ce matin au démarrage (cas 254),EMAIL,True
+la version du logiciel est trop ancienne un peu partout dans le bâtiment (cas 268),LOGICIEL,True
+je ne peux pas joindre le serveur de fichiers sur le réseau invité (cas 105),RESEAU,True
+l'ordinateur portable ne s'allume plus depuis le démarrage (cas 221),MATERIEL,True
+le débit réseau est anormalement faible à mon domicile,RESEAU,True
+je ne peux plus consulter mes anciens courriels après redémarrage (cas 201),EMAIL,True
+l'écran clignote en permanence sur mon poste principal,MATERIEL,True
+l'imprimante n'imprime pas correctement sur mon poste principal,MATERIEL,True
+le badge reste rouge au point d'accès à mon domicile (cas 242),ACCES,True
+accès distant impossible ce matin au démarrage (cas 275),RESEAU,True
+la batterie ne tient plus la charge ce matin au démarrage,MATERIEL,True
+le signal wifi est faible dans mon bureau depuis la dernière mise à jour (cas 221),RESEAU,True
+je n'ai plus internet au bureau à mon domicile,RESEAU,True
+impossible d'installer l'éditeur pdf depuis hier soir,LOGICIEL,True
+je ne peux plus ouvrir ma session Windows depuis la dernière mise à jour (cas 286),ACCES,True
+la licence du logiciel a expiré depuis hier soir,LOGICIEL,True
+la synchronisation de la boîte est en échec à mon domicile,EMAIL,True
+erreur d'authentification sur la boîte mail depuis la dernière mise à jour,EMAIL,True
+impossible de configurer le compte de messagerie sur mon ordinateur portable,EMAIL,True
+outlook ne synchronise plus mes courriels sur mon ordinateur portable,LOGICIEL,True
+je suis bloqué après une mauvaise saisie sur mon ordinateur portable (cas 277),ACCES,True
+le serveur smtp refuse l'envoi dans la salle de réunion (cas 243),EMAIL,True
+le réseau local ne répond pas ce matin au démarrage (cas 100),RESEAU,True
+l'écran clignote en permanence depuis le démarrage,MATERIEL,True
+le tableur ne s'ouvre plus après redémarrage (cas 295),LOGICIEL,True
+je ne peux plus ouvrir ma session Windows depuis hier soir (cas 141),ACCES,True
+le portail d'accès me renvoie une erreur,ACCES,True
+je souhaite ajouter un logiciel de comptabilité après redémarrage,LOGICIEL,True
+le tableur ne s'ouvre plus depuis ce matin,LOGICIEL,True
+le scanner ne fonctionne plus un peu partout dans le bâtiment,MATERIEL,True
+le wifi se déconnecte sans arrêt ce matin au démarrage (cas 185),RESEAU,True
+le signal wifi est faible dans mon bureau sur mon ordinateur portable (cas 48),RESEAU,True
+le logiciel métier affiche une erreur depuis ce matin (cas 119),LOGICIEL,True
+l'ordinateur portable ne s'allume plus sur mon poste principal,MATERIEL,True
+impossible d'installer l'éditeur pdf depuis ce matin,LOGICIEL,True
+je souhaite ajouter un logiciel de comptabilité depuis le démarrage,LOGICIEL,True
+la messagerie affiche une erreur de serveur (cas 255),EMAIL,True
+outlook ne synchronise plus mes courriels depuis ce matin (cas 121),LOGICIEL,True
+mot de passe expiré à renouveler depuis ce matin,ACCES,True
+je n'arrive plus à me connecter à ma session ce matin au démarrage,ACCES,True
+le serveur smtp refuse l'envoi depuis ce matin,EMAIL,True
+le tableur ne s'ouvre plus depuis quelques jours (cas 284),LOGICIEL,True
+l'imprimante n'imprime pas correctement dans la salle de réunion,MATERIEL,True
+le badge reste rouge au point d'accès sur mon poste principal,ACCES,True
+j'ai oublié mon mot de passe sur mon poste principal,ACCES,True
+le port USB ne reconnaît plus les clés ce matin au démarrage,MATERIEL,True
+la messagerie affiche une erreur de serveur ce matin au démarrage,EMAIL,True
+la station d'accueil ne détecte plus l'écran sur mon poste principal (cas 187),MATERIEL,True
+je suis bloqué après une mauvaise saisie sur mon poste principal (cas 295),ACCES,True
+le wifi se déconnecte sans arrêt,RESEAU,True
+la navigation web est saccadée sur mon poste principal (cas 199),RESEAU,True
+le vpn ne se connecte plus sur mon poste principal,RESEAU,True
+le badge reste rouge au point d'accès un peu partout dans le bâtiment (cas 208),ACCES,True
+le tableur ne s'ouvre plus après redémarrage,LOGICIEL,True
+impossible de m'authentifier sur le VPN d'accès depuis ce matin (cas 248),ACCES,True
+je ne peux pas joindre le serveur de fichiers sur mon poste principal (cas 251),RESEAU,True
+je dois installer teams ce matin au démarrage (cas 56),LOGICIEL,True
+je n'arrive plus à me connecter à ma session depuis la dernière mise à jour (cas 196),ACCES,True
+le dossier d'envoi tourne en boucle sur le réseau invité,EMAIL,True
+le signal wifi est faible dans mon bureau depuis hier soir,RESEAU,True
+la version du logiciel est trop ancienne sur le réseau invité (cas 251),LOGICIEL,True
+la licence du logiciel a expiré depuis hier soir (cas 155),LOGICIEL,True
+le ventilateur de l'ordinateur souffle fort dans la salle de réunion,MATERIEL,True
+je perds la connexion toutes les cinq minutes à mon domicile,RESEAU,True
+l'écran clignote en permanence ce matin au démarrage,MATERIEL,True
+le clavier a des touches bloquées (cas 108),MATERIEL,True
+le port USB ne reconnaît plus les clés après redémarrage,MATERIEL,True
+l'imprimante n'imprime pas correctement depuis ce matin,MATERIEL,True
+je n'ai plus internet au bureau après redémarrage (cas 295),RESEAU,True
+l'adresse de messagerie est bloquée en sortie depuis quelques jours (cas 43),EMAIL,True
+l'imprimante fait un bourrage papier sur mon ordinateur portable,MATERIEL,True
+impossible de m'authentifier sur le VPN d'accès à mon domicile,ACCES,True
+l'application plante au démarrage depuis le démarrage,LOGICIEL,True
+le tableur ne s'ouvre plus depuis le démarrage,LOGICIEL,True
+le port USB ne reconnaît plus les clés depuis quelques jours (cas 252),MATERIEL,True
+impossible d'installer l'éditeur pdf un peu partout dans le bâtiment,LOGICIEL,True
+mon compte est verrouillé après plusieurs essais après redémarrage,ACCES,True
+le signal wifi est faible dans mon bureau ce matin au démarrage (cas 123),RESEAU,True
+les courriels indésirables arrivent en masse après redémarrage (cas 211),EMAIL,True
+le débit réseau est anormalement faible depuis la dernière mise à jour (cas 150),RESEAU,True
+le navigateur interne est bloqué au bureau,LOGICIEL,True
+la batterie ne tient plus la charge à mon domicile,MATERIEL,True
+l'imprimante n'imprime pas correctement depuis hier soir (cas 232),MATERIEL,True
+impossible de configurer le compte de messagerie ce matin au démarrage (cas 203),EMAIL,True
+je n'arrive plus à me connecter à ma session à mon domicile (cas 202),ACCES,True
+le logiciel métier affiche une erreur depuis ce matin (cas 90),LOGICIEL,True
+l'écran reste noir au démarrage depuis hier soir,MATERIEL,True
+la messagerie affiche une erreur de serveur depuis ce matin,EMAIL,True
+le badge reste rouge au point d'accès dans la salle de réunion (cas 294),ACCES,True
+le tableur ne s'ouvre plus depuis hier soir (cas 218),LOGICIEL,True
+le certificat ssl est invalide pour la messagerie au bureau,EMAIL,True
+outlook ne synchronise plus mes courriels un peu partout dans le bâtiment (cas 120),LOGICIEL,True
+le signal wifi est faible dans mon bureau ce matin au démarrage,RESEAU,True
+le serveur smtp refuse l'envoi ce matin au démarrage (cas 109),EMAIL,True
+je ne reçois plus mes courriels ce matin au démarrage,EMAIL,True
+l'ordinateur redémarre tout seul sur le réseau invité,MATERIEL,True
+le logiciel métier affiche une erreur depuis le démarrage,LOGICIEL,True
+le portail d'accès me renvoie une erreur depuis la dernière mise à jour (cas 132),ACCES,True
+l'adresse de messagerie est bloquée en sortie à mon domicile,EMAIL,True
+mon identifiant ne passe plus au bureau (cas 243),ACCES,True
+outlook ne synchronise plus mes courriels ce matin au démarrage (cas 282),LOGICIEL,True
+les courriels indésirables arrivent en masse depuis le démarrage (cas 114),EMAIL,True
+je perds la connexion toutes les cinq minutes sur mon poste principal (cas 94),RESEAU,True
+impossible d'accéder au réseau depuis ce matin (cas 167),RESEAU,True
+le réseau local ne répond pas sur le réseau invité,RESEAU,True
+le wifi se déconnecte sans arrêt depuis ce matin,RESEAU,True
+le client de messagerie du poste est absent après redémarrage (cas 255),LOGICIEL,True

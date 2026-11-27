@@ -49,7 +49,10 @@ spring:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:dev-secret-key-change-me-in-production-0123456789abcdef}
+    # Défaut de DÉVELOPPEMENT, clairement non-production. Doit être IDENTIQUE à
+    # la valeur d'auth-service (émetteur du jeton). En production, exiger
+    # JWT_SECRET (openssl rand -hex 32) ; toute rotation invalide les jetons.
+    secret: ${JWT_SECRET:dev-only-smartdesk-jwt-secret-not-for-production-change-me-9f3a1c7e5b2d84}
     ttl-seconds: ${JWT_TTL_SECONDS:86400}
     issuer: ${JWT_ISSUER:smartdesk}
   # Cible de la redirection ``/`` (interface web).

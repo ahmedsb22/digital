@@ -1,4 +1,8 @@
-import json, pathlib, numpy as np, pandas as pd
+import json, pathlib, sys, numpy as np, pandas as pd
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 try:
     from evidently.report import Report
     from evidently.metric_preset import DataDriftPreset

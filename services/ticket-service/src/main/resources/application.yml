@@ -7,6 +7,8 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ticket_db}
     username: ${SPRING_DATASOURCE_USERNAME:support}
+    # Défaut de DÉVELOPPEMENT uniquement (base locale support/support_pass).
+    # En production, surcharger SPRING_DATASOURCE_PASSWORD via l'environnement.
     password: ${SPRING_DATASOURCE_PASSWORD:support_pass}
     hikari:
       maximum-pool-size: 10
@@ -40,7 +42,10 @@ app:
     url: ${AI_SERVICE_URL:http://localhost:8000}
   notification:
     url: ${NOTIFICATION_SERVICE_URL:http://localhost:8084}
-  internal-token: ${INTERNAL_TOKEN:internal-dev-token}
+  # Défaut de DÉVELOPPEMENT, clairement non-production. Doit être IDENTIQUE à
+  # la valeur de notification-service. En production, exiger INTERNAL_TOKEN
+  # (openssl rand -hex 32) pour protéger les appels internes.
+  internal-token: ${INTERNAL_TOKEN:dev-only-smartdesk-internal-token-not-for-production-change-me-4c8e2a91}
   # Kafka désactivé par défaut : le mode local sans broker continue d'utiliser
   # l'appel HTTP interne. Docker Compose et Kubernetes activent Kafka.
   kafka:

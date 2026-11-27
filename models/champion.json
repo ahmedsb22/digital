@@ -1,1 +1,40 @@
-{"f1": 0.3333333333333333, "dataset_sha": "0044455035987858"}
+{
+  "f1": 1.0,
+  "cv_f1_mean": 1.0,
+  "cv_f1_std": 0.0,
+  "accuracy": 1.0,
+  "dataset_sha": "fc311ddc3d4b342a02baa6c246fb1d9d1792afe1e7c608231580c453972d5ee9",
+  "per_class": {
+    "RESEAU": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60
+    },
+    "ACCES": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60
+    },
+    "MATERIEL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60
+    },
+    "LOGICIEL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60
+    },
+    "EMAIL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 60
+    }
+  },
+  "trained_at": "2026-11-27T18:46:17.780586+00:00"
+}

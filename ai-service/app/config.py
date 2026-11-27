@@ -28,6 +28,9 @@ def _bool(name: str, default: bool) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
+    # Défaut de DÉVELOPPEMENT uniquement (base locale support/support_pass).
+    # En production, fournir DATABASE_URL avec un mot de passe fort ; ne jamais
+    # committer de secret dans le dépôt.
     database_url: str = os.getenv(
         "DATABASE_URL", "postgresql://support:support_pass@localhost:5432/ai_db"
     )

@@ -7,6 +7,8 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/auth_db}
     username: ${SPRING_DATASOURCE_USERNAME:support}
+    # Défaut de DÉVELOPPEMENT uniquement (base locale support/support_pass).
+    # En production, surcharger SPRING_DATASOURCE_PASSWORD via l'environnement.
     password: ${SPRING_DATASOURCE_PASSWORD:support_pass}
     hikari:
       maximum-pool-size: 10
@@ -35,7 +37,11 @@ spring:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:dev-secret-key-change-me-in-production-0123456789abcdef}
+    # Défaut de DÉVELOPPEMENT, clairement non-production. La même valeur doit
+    # être utilisée par api-gateway (vérification du jeton). En production,
+    # exiger JWT_SECRET (openssl rand -hex 32) : changer ce secret invalide
+    # tous les jetons émis.
+    secret: ${JWT_SECRET:dev-only-smartdesk-jwt-secret-not-for-production-change-me-9f3a1c7e5b2d84}
     ttl-seconds: ${JWT_TTL_SECONDS:86400}
     issuer: ${JWT_ISSUER:smartdesk}
   seed:

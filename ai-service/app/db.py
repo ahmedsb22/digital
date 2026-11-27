@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
+import time
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
@@ -72,13 +73,110 @@ def _discover() -> list[tuple[int, str, Path]]:
     return migrations
 
 
+def _split_statements(sql: str) -> list[str]:
+    """Découpe un script SQL en instructions exécutables.
+
+    Contrairement à un `split(";")` naïf, ce découpage respecte :
+      - les commentaires `--` et `/* ... */` (un `;` dans un commentaire ne
+        coupe pas l'instruction — c'était la cause racine des échecs V2/V3) ;
+      - les chaînes entre guillemets simples (échappement `''`) ;
+      - les identifiants entre guillemets doubles (échappement `""`) ;
+      - les chaînes dollar-quotées (`$$ ... $$`, `$tag$ ... $tag$`).
+
+    Les commentaires sont retirés du résultat : seules les instructions SQL
+    non vides sont renvoyées.
+    """
+    statements: list[str] = []
+    buf: list[str] = []
+    i, n = 0, len(sql)
+    while i < n:
+        ch = sql[i]
+        # Commentaire de ligne : -- ... jusqu'à la fin de ligne
+        if ch == "-" and i + 1 < n and sql[i + 1] == "-":
+            i += 2
+            while i < n and sql[i] != "\n":
+                i += 1
+            continue
+        # Commentaire de bloc : /* ... */
+        if ch == "/" and i + 1 < n and sql[i + 1] == "*":
+            i += 2
+            while i + 1 < n and not (sql[i] == "*" and sql[i + 1] == "/"):
+                i += 1
+            i += 2
+            continue
+        # Chaîne entre guillemets simples
+        if ch == "'":
+            buf.append(ch)
+            i += 1
+            while i < n:
+                c = sql[i]
+                buf.append(c)
+                if c == "'":
+                    if i + 1 < n and sql[i + 1] == "'":
+                        buf.append(sql[i + 1])
+                        i += 2
+                        continue
+                    i += 1
+                    break
+                i += 1
+            continue
+        # Identifiant entre guillemets doubles
+        if ch == '"':
+            buf.append(ch)
+            i += 1
+            while i < n:
+                c = sql[i]
+                buf.append(c)
+                if c == '"':
+                    if i + 1 < n and sql[i + 1] == '"':
+                        buf.append(sql[i + 1])
+                        i += 2
+                        continue
+                    i += 1
+                    break
+                i += 1
+            continue
+        # Chaîne dollar-quotée : $tag$ ... $tag$
+        if ch == "$":
+            match = re.match(r"\$[A-Za-z_0-9]*\$", sql[i:])
+            if match:
+                tag = match.group(0)
+                buf.append(tag)
+                i += len(tag)
+                end = sql.find(tag, i)
+                if end == -1:  # balise fermante absente : on prend le reste
+                    buf.append(sql[i:])
+                    i = n
+                else:
+                    buf.append(sql[i:end])
+                    buf.append(tag)
+                    i = end + len(tag)
+                continue
+        # Fin d'instruction
+        if ch == ";":
+            statement = "".join(buf).strip()
+            if statement:
+                statements.append(statement)
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    statement = "".join(buf).strip()
+    if statement:
+        statements.append(statement)
+    return statements
+
+
 def run_migrations() -> None:
     """Applique les migrations versionnées (façon Flyway).
 
-    Toutes les migrations sont idempotentes (IF NOT EXISTS / CREATE OR REPLACE) :
-    on les rejoue à chaque démarrage pour garantir la présence des objets
-    (vues, colonnes) même si l'historique a été partiellement écrit. L'historique
-    `flyway_schema_history` conserve la trace (une ligne par version).
+    Chaque version n'est appliquée qu'une fois : celles déjà marquées
+    `success = true` dans `flyway_schema_history` sont ignorées. Chaque
+    instruction est exécutée séparément ; en cas d'erreur, l'instruction
+    fautive est journalisée, la version est marquée `success = false`, et les
+    versions suivantes continuent de s'appliquer. L'historique conserve une
+    seule ligne par version (upsert sans doublon).
     """
     discovered = _discover()
     if not discovered:
@@ -87,29 +185,57 @@ def run_migrations() -> None:
     with connection() as conn:
         with conn.cursor() as cur:
             _ensure_history(cur)
-            cur.execute("SELECT version FROM flyway_schema_history WHERE success = true")
-            applied = {row[0] for row in cur.fetchall()}
+            cur.execute("SELECT version, success FROM flyway_schema_history")
+            history = {row[0]: row[1] for row in cur.fetchall()}
             for version, name, file in discovered:
                 version_str = str(version)
+                if history.get(version_str) is True:
+                    log.debug("Migration déjà appliquée : %s", name)
+                    continue
                 sql = file.read_text(encoding="utf-8")
-                statements = [s.strip() for s in sql.split(";") if s.strip()]
-                try:
-                    for statement in statements:
+                statements = _split_statements(sql)
+                started = time.monotonic()
+                success = True
+                for statement in statements:
+                    try:
                         cur.execute(statement)
-                    if version_str not in applied:
-                        cur.execute(
-                            """
-                            INSERT INTO flyway_schema_history
-                                (version, description, script, checksum, execution_time, success)
-                            VALUES (%s, %s, %s, %s, %s, true)
-                            """,
-                            (version_str, name, name, _checksum(sql), 0),
+                    except Exception as exc:
+                        success = False
+                        log.error(
+                            "Échec de la migration %s (version %s) sur l'instruction :\n%s\nErreur : %s",
+                            name,
+                            version_str,
+                            statement,
+                            exc,
                         )
-                    log.info("Migration appliquée : %s", name)
-                except Exception as exc:
-                    # On journalise sans bloquer : les objets idempotents des autres
-                    # versions doivent quand même être créés.
-                    log.error("Échec de la migration %s : %s", name, exc)
+                        break
+                execution_time = int((time.monotonic() - started) * 1000)
+                # Upsert : une seule ligne par version, jamais de doublon.
+                cur.execute(
+                    "DELETE FROM flyway_schema_history WHERE version = %s",
+                    (version_str,),
+                )
+                cur.execute(
+                    """
+                    INSERT INTO flyway_schema_history
+                        (version, description, script, checksum, execution_time, success)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    """,
+                    (version_str, name, name, _checksum(sql), execution_time, success),
+                )
+                if success:
+                    log.info(
+                        "Migration appliquée : %s (%d instruction(s), %d ms)",
+                        name,
+                        len(statements),
+                        execution_time,
+                    )
+                else:
+                    log.error(
+                        "Migration échouée : %s (version %s) — les versions suivantes sont poursuivies",
+                        name,
+                        version_str,
+                    )
 
 
 def init_schema() -> None:
@@ -129,9 +255,11 @@ def init_schema() -> None:
 
 
 # Vue temps réel (ADR 0004) créée indépendamment du découpage des fichiers de
-# migration : garantit la présence de `v_roi_daily` à chaque démarrage.
+# migration : filet de sécurité garantissant la présence de `v_roi_daily` à
+# chaque démarrage. La migration V3 reste la source canonique ; ce bloc ne doit
+# plus être la raison du succès.
 _ROI_VIEW_SQL = """
-CREATE OR REPLACE VIEW v_roi_daily AS
+CREATE VIEW v_roi_daily AS
 WITH calls AS (
     SELECT DATE(created_at) AS report_date,
            COUNT(*) AS total_calls,
@@ -168,13 +296,19 @@ FULL OUTER JOIN fb f ON c.report_date = f.report_date
 
 
 def _ensure_objects() -> None:
-    """Crée les objets critiques (colonne + vue) sans dépendre du runner versionné."""
+    """Crée les objets critiques (colonne + vue) sans dépendre du runner versionné.
+
+    Filet de sécurité uniquement : les migrations V2/V3 doivent s'appliquer
+    seules. On (re)crée la vue via DROP + CREATE pour être robuste même si une
+    version antérieure de `v_roi_daily` existait avec des colonnes différentes.
+    """
     with connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 "ALTER TABLE llm_calls ADD COLUMN IF NOT EXISTS is_synthetic "
                 "BOOLEAN NOT NULL DEFAULT false"
             )
+            cur.execute("DROP VIEW IF EXISTS v_roi_daily")
             cur.execute(_ROI_VIEW_SQL)
     log.info("Objets critiques garantis (is_synthetic, v_roi_daily)")
 

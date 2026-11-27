@@ -276,6 +276,21 @@ Sous WSL, garder une session active pendant l'exécution des conteneurs
 (`wsl -d Ubuntu -- sleep infinity`) : sans session, WSL peut s'arrêter et Docker
 redémarre les conteneurs à chaque nouvelle commande.
 
+## Sécurité & secrets
+
+- **JWT** : `JWT_SECRET` (HS256) doit être identique pour `auth-service` (émission)
+  et `api-gateway` (vérification). Générer un secret fort : `openssl rand -hex 32`.
+  Les valeurs par défaut dans les `application.yml` sont des replis de **développement**
+  clairement non-production ; en production, `JWT_SECRET` doit être fourni par
+  l'environnement (`.env`, jamais commité).
+- **Rotation** : changer `JWT_SECRET` (les deux services) puis les redémarrer
+  invalide tous les jetons émis — les utilisateurs se reconnectent, aucune donnée
+  n'est perdue. Même principe pour `INTERNAL_TOKEN` (ticket ↔ notification) et les
+  mots de passe PostgreSQL (`POSTGRES_PASSWORD` + `SPRING_DATASOURCE_PASSWORD`).
+- **Ne jamais committer `.env`** : il est ignoré par Git. Copier `.env.example` vers
+  `.env` et y placer les secrets réels ; les commandes de génération et de rotation
+  sont documentées dans `.env.example`.
+
 ## 6. API principale
 
 Toutes les routes passent par le gateway. Sauf mention contraire, un jeton

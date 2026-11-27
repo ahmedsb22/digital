@@ -2,7 +2,11 @@
 -- Lecture FinOps/ROI à la journée depuis ai_db, sans dépendre de l'entrepôt.
 -- `mart_roi_daily` (dbt, schéma marts de smartdesk_dw) conserve l'historique
 -- complet avec les tickets ; cette vue donne l'état temps réel côté service IA.
-CREATE OR REPLACE VIEW v_roi_daily AS
+-- DROP + CREATE (et non CREATE OR REPLACE) : robuste même si une version
+-- antérieure de la vue existait avec des colonnes/types différents.
+DROP VIEW IF EXISTS v_roi_daily;
+
+CREATE VIEW v_roi_daily AS
 WITH calls AS (
     SELECT
         DATE(created_at)                                   AS report_date,

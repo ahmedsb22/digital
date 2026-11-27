@@ -7,6 +7,8 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/kb_db}
     username: ${SPRING_DATASOURCE_USERNAME:support}
+    # Défaut de DÉVELOPPEMENT uniquement (base locale support/support_pass).
+    # En production, surcharger SPRING_DATASOURCE_PASSWORD via l'environnement.
     password: ${SPRING_DATASOURCE_PASSWORD:support_pass}
     hikari:
       maximum-pool-size: 10
