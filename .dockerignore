@@ -1,6 +1,9 @@
 **/node_modules
 **/dist
 **/target
+# Les images Java (java-runtime.Dockerfile) copient le jar depuis target :
+# on ré-inclut uniquement les jars, pas le reste de target.
+!**/target/*.jar
 **/*.dump
 config.json
 infra

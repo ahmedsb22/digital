@@ -73,7 +73,13 @@ def _discover() -> list[tuple[int, str, Path]]:
 
 
 def run_migrations() -> None:
-    """Applique les migrations versionnées manquantes (façon Flyway)."""
+    """Applique les migrations versionnées (façon Flyway).
+
+    Toutes les migrations sont idempotentes (IF NOT EXISTS / CREATE OR REPLACE) :
+    on les rejoue à chaque démarrage pour garantir la présence des objets
+    (vues, colonnes) même si l'historique a été partiellement écrit. L'historique
+    `flyway_schema_history` conserve la trace (une ligne par version).
+    """
     discovered = _discover()
     if not discovered:
         log.warning("Aucune migration trouvée dans %s", MIGRATIONS_DIR)
@@ -85,38 +91,25 @@ def run_migrations() -> None:
             applied = {row[0] for row in cur.fetchall()}
             for version, name, file in discovered:
                 version_str = str(version)
-                if version_str in applied:
-                    continue
                 sql = file.read_text(encoding="utf-8")
-                # On retire le commentaire de version (-- Vn …) pour l'exécution.
                 statements = [s.strip() for s in sql.split(";") if s.strip()]
                 try:
                     for statement in statements:
                         cur.execute(statement)
-                    cur.execute(
-                        """
-                        INSERT INTO flyway_schema_history
-                            (version, description, script, checksum, execution_time, success)
-                        VALUES (%s, %s, %s, %s, %s, true)
-                        """,
-                        (version_str, name, name, _checksum(sql), 0),
-                    )
-                    log.info("Migration appliquée : %s", name)
-                except Exception as exc:
-                    # On journalise sans bloquer les migrations suivantes : une vue
-                    # (V3) doit être créée même si une étape antérieure a échoué.
-                    log.error("Échec de la migration %s : %s", name, exc)
-                    try:
+                    if version_str not in applied:
                         cur.execute(
                             """
                             INSERT INTO flyway_schema_history
                                 (version, description, script, checksum, execution_time, success)
-                            VALUES (%s, %s, %s, %s, %s, false)
+                            VALUES (%s, %s, %s, %s, %s, true)
                             """,
                             (version_str, name, name, _checksum(sql), 0),
                         )
-                    except Exception:
-                        pass
+                    log.info("Migration appliquée : %s", name)
+                except Exception as exc:
+                    # On journalise sans bloquer : les objets idempotents des autres
+                    # versions doivent quand même être créés.
+                    log.error("Échec de la migration %s : %s", name, exc)
 
 
 def init_schema() -> None:

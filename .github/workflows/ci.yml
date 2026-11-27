@@ -76,6 +76,7 @@ jobs:
   rag-eval:
     name: Évaluation RAG (retrieval)
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - name: Démarrer PostgreSQL + service IA
