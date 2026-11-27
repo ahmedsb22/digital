@@ -206,6 +206,12 @@ docker compose --profile core up -d --build
 > Les ports **8081 à 8084 sont internes** aux conteneurs. Les appeler directement
 > renvoie 500 (en-têtes `X-User-Id` / `X-User-Role` absents) : passez toujours par
 > la gateway, sur **8088**. Le port 8085 est celui du mode local, pas de Docker.
+>
+> `http://localhost:3000/api/...` en **502** alors que 8088 répond 200 = nginx ne
+> joint plus la gateway (conteneur recréé, nouvelle adresse IP). Le `resolver`
+> Docker de `docker/nginx.conf` réactualise le nom toutes les 10 s ; sur une image
+> frontend antérieure, corriger avec
+> `docker compose --profile core up -d --build --force-recreate frontend`.
 
 Sans override, le service IA utilise l'Ollama de l'hôte via
 `DOCKER_OLLAMA_URL=http://host.docker.internal:11434` et `extra_hosts: host-gateway` : aucune

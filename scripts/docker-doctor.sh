@@ -35,6 +35,10 @@ login_check() {
     -X POST "$url" -H 'Content-Type: application/json' \
     -d '{"email":"admin@smartdesk.io","password":"Admin@12345"}' || true)"
   echo "${label} -> HTTP ${code:-000}"
+  if [ "$code" = "502" ]; then
+    echo "  502 : nginx ne joint plus la gateway (conteneur recréé)."
+    echo "  Correctif : docker compose --profile core up -d --force-recreate frontend"
+  fi
   python3 - "$out" <<'PY' 2>/dev/null || head -c 400 "$out" 2>/dev/null
 import json, sys
 try:
