@@ -245,8 +245,12 @@ def service_stats() -> dict:
 @app.get("/api/ai/roi/daily")
 def roi_daily(days: int = 30) -> dict:
     """ROI FinOps à la journée, lu depuis la vue temps réel ``v_roi_daily``."""
-    from .db import connection
+    from .db import _ensure_objects, connection
 
+    try:
+        _ensure_objects()
+    except Exception as exc:
+        log.warning("ensure_objects (roi) : %s", exc)
     days = max(1, min(int(days or 30), 365))
     rows: list[dict] = []
     try:
@@ -285,8 +289,12 @@ def roi_daily(days: int = 30) -> dict:
 @app.get("/api/ai/roi/summary")
 def roi_summary() -> dict:
     """Totaux FinOps + état du modèle champion (consommé par le dashboard)."""
-    from .db import connection
+    from .db import _ensure_objects, connection
 
+    try:
+        _ensure_objects()
+    except Exception as exc:
+        log.warning("ensure_objects (summary) : %s", exc)
     totals = {
         "total_calls": 0, "successful_calls": 0, "total_cost_usd": 0.0,
         "total_prompt_tokens": 0, "total_output_tokens": 0,
