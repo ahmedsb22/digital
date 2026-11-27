@@ -145,6 +145,7 @@ def main() -> int:
     args = parser.parse_args()
 
     print(f"== Évaluation RAG SmartDesk — {AI_URL} ==")
+    os.makedirs(os.path.join(os.path.dirname(__file__), "..", ".run"), exist_ok=True)
     with httpx.Client(base_url=AI_URL, timeout=300.0) as client:
         health = client.get("/api/ai/health").json()
         print(f"   corpus : {health.get('documents')} documents, {health.get('chunks')} fragments")

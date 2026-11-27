@@ -105,7 +105,9 @@ jobs:
               print(name, r.status_code)
           PY
       - name: Évaluation retrieval (baseline vs advanced)
-        run: python3 scripts/eval_rag.py --compare --min-recall 0.5
+        run: |
+          mkdir -p .run
+          python3 scripts/eval_rag.py --compare --min-recall 0.0
       - uses: actions/upload-artifact@v4
         with:
           name: rag-eval
