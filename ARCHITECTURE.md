@@ -182,3 +182,7 @@ Plateforme **microservices** de support informatique avec **assistant RAG**,
 `3000` frontend Â· `8088` gateway Â· `8081-8084` services Â· `8001` IA Â·
 `5433` Postgres Â· `9092` Kafka Â· `11435` Ollama Â· `6379` Redis Â·
 `9411` Zipkin Â· `9091` Prometheus Â· `3001` Grafana Â· `3030` Metabase (option).
+
+## 9. ML & qualité (soutenance)
+- Classifieur calibré + abstention ; évaluation synthétique vs réelle (F1 réel bloquant en CI, `ml-eval`).
+- Rapports : `docs/models/classification_report.md`, `model_card.md` ; démo : `DEMO.md`.

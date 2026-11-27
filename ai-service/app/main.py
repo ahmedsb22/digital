@@ -111,6 +111,19 @@ def health_alias() -> HealthResponse:
     return health()
 
 
+@app.get("/api/ai/ready")
+def ready() -> dict:
+    """Readiness : base joignable + modèle champion présent (pour k8s/sondes)."""
+    from .db import database_ready
+
+    import pathlib
+
+    model_ok = (pathlib.Path("models/champion.joblib").exists()
+                or pathlib.Path("../models/champion.joblib").exists())
+    db_ok = database_ready()
+    return {"ready": db_ok and model_ok, "database": db_ok, "model": model_ok}
+
+
 @app.post("/api/ai/ingest", response_model=IngestResponse)
 async def ingest(
     file: UploadFile = File(...),
@@ -386,6 +399,7 @@ class ClassifyRequest(_BM):
 
 @app.post("/api/ai/classify")
 def classify_ticket(req: ClassifyRequest):
+    import json as _json
     import pathlib
 
     model_path = pathlib.Path("models/champion.joblib")
@@ -393,21 +407,32 @@ def classify_ticket(req: ClassifyRequest):
         model_path = pathlib.Path("../models/champion.joblib")
     if not model_path.exists():
         raise HTTPException(503, "Aucun modèle champion entraîné (models/champion.joblib absent)")
+    # Seuil d'abstention (confiance < seuil -> OTHER, validation humaine).
+    threshold = 0.60
+    champ_path = model_path.parent / "champion.json"
+    if champ_path.exists():
+        try:
+            threshold = float(_json.loads(champ_path.read_text(encoding="utf-8")).get("abstention_threshold", 0.60))
+        except Exception:
+            pass
     try:
         import joblib
 
         model = joblib.load(model_path)
         text = f"{req.subject} {req.description}".strip()
-        category = str(model.predict([text])[0])
         conf = None
+        category = str(model.predict([text])[0])
         try:
             conf = float(max(model.predict_proba([text])[0]))
         except Exception:
             pass
+        if conf is not None and conf < threshold:
+            category = "OTHER"
     except HTTPException:
         raise
     except Exception as exc:
         log.exception("Classifieur indisponible")
         raise HTTPException(503, f"Classifieur indisponible : {exc}") from exc
     return {"category": category, "confidence": conf,
+            "abstained": category == "OTHER",
             "requires_human_validation": True, "source": "ml:champion"}

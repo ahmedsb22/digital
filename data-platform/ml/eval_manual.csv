@@ -1,11 +1,50 @@
 text,category,is_synthetic
-Je travaille de chez moi et rien ne s'ouvre,RESEAU,False
-Impossible de me reconnecter après 3 tentatives,ACCES,False
-Le papier se coince dans le bac 2,MATERIEL,False
-Je dois ajouter un logiciel de visioconférence,LOGICIEL,False
-Mes courriels restent bloqués en envoi,EMAIL,False
-Le réseau sans fil rame en salle de réunion,RESEAU,False
-Mon badge n'ouvre plus la porte du 2e,ACCES,False
-L'ordinateur portable ne s'allume plus,MATERIEL,False
-La messagerie affiche une erreur de serveur,EMAIL,False
-Demande d'installation d'un éditeur PDF,LOGICIEL,False
+Impossible de me connecter au VPN depuis ce matin,RESEAU,false
+Le wifi du bureau ne capte plus rien,RESEAU,false
+Depuis la mise a jour je n ai plus de reseau sur mon portable,RESEAU,false
+La connexion internet coupe toutes les cinq minutes,RESEAU,false
+Je n arrive pas a joindre le serveur de l entreprise,RESEAU,false
+Le cable reseau ne s allume pas sur mon poste,RESEAU,false
+La visio se coupe des que je partage mon ecran,RESEAU,false
+Mon acces distant ne fonctionne plus apres le changement de mot de passe,RESEAU,false
+Le reseau est tres lent dans tout l etage,RESEAU,false
+Je ne peux pas me connecter a la borne wifi des invites,RESEAU,false
+Mon compte est verrouille apres plusieurs essais,ACCES,false
+Je n ai plus acces au dossier partage du service compta,ACCES,false
+Le badge n ouvre plus la porte du deuxieme etage,ACCES,false
+On me demande un code MFA que je ne recois jamais,ACCES,false
+Je n arrive pas a changer mon mot de passe la page reste blanche,ACCES,false
+Mon identifiant ne reconnait plus mon mot de passe,ACCES,false
+Je n ai pas les droits pour ouvrir l application RH,ACCES,false
+La session se verrouille toute seule au bout d une minute,ACCES,false
+Mon compte administrateur a ete desactive par erreur,ACCES,false
+Je dois ajouter un logiciel de visioconference sur mon poste,LOGICIEL,false
+Comment installer la suite office sur un nouvel ordinateur,LOGICIEL,false
+Le logiciel de facturation ne se lance plus,LOGICIEL,false
+Je veux mettre a jour mon navigateur web,LOGICIEL,false
+L application plante des l ouverture,LOGICIEL,false
+Il me faut un editeur PDF pour signer des documents,LOGICIEL,false
+La licence du logiciel a expire,LOGICIEL,false
+Je cherche ou telecharger Teams,LOGICIEL,false
+Le correcteur orthographique ne fonctionne pas dans Word,LOGICIEL,false
+Comment desinstaller proprement un vieux programme,LOGICIEL,false
+L imprimante du couloir n imprime plus,MATERIEL,false
+Mon ecran reste noir quand j allume le pc,MATERIEL,false
+Le clavier de mon portable ne repond plus,MATERIEL,false
+La souris sans fil ne bouge plus,MATERIEL,false
+Mon ordinateur s eteint tout seul au bout de dix minutes,MATERIEL,false
+Le scanner ne detecte pas le document,MATERIEL,false
+Il y a un bruit bizarre dans la tour du pc,MATERIEL,false
+La batterie du portable ne tient plus la charge,MATERIEL,false
+Le second ecran n est plus detecte,MATERIEL,false
+Le lecteur de carte ne fonctionne pas a l accueil,MATERIEL,false
+Mes courriels restent bloques en envoi,EMAIL,false
+Je ne recois plus les emails de mon chef,EMAIL,false
+La messagerie affiche une erreur de serveur,EMAIL,false
+Comment configurer ma boite mail sur mon telephone,EMAIL,false
+Les pieces jointes ne s ouvrent pas dans Outlook,EMAIL,false
+Mon mot de passe email a ete refuse,EMAIL,false
+Je veux creer une signature automatique dans la messagerie,EMAIL,false
+Les emails arrivent en double depuis hier,EMAIL,false
+La corbeille ne se vide pas,EMAIL,false
+Je n arrive pas a envoyer un mail avec un gros fichier,EMAIL,false

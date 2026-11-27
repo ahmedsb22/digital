@@ -1,9 +1,14 @@
 {
   "f1": 1.0,
+  "synthetic_f1": 1.0,
+  "real_f1": 0.702,
+  "real_accuracy": 0.6531,
   "cv_f1_mean": 1.0,
   "cv_f1_std": 0.0,
   "accuracy": 1.0,
+  "abstention_threshold": 0.6,
   "dataset_sha": "fc311ddc3d4b342a02baa6c246fb1d9d1792afe1e7c608231580c453972d5ee9",
+  "eval_sha": "c2f688d7d2781c82edc3faf4885323bf74e2b43053a1f9dc5fe0b8ff32339d78",
   "per_class": {
     "RESEAU": {
       "precision": 1.0,
@@ -36,5 +41,37 @@
       "support": 60
     }
   },
-  "trained_at": "2026-11-27T18:46:17.780586+00:00"
+  "real_per_class": {
+    "RESEAU": {
+      "precision": 0.6667,
+      "recall": 0.6,
+      "f1": 0.6316,
+      "support": 10
+    },
+    "ACCES": {
+      "precision": 0.625,
+      "recall": 0.5556,
+      "f1": 0.5882,
+      "support": 9
+    },
+    "MATERIEL": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "support": 10
+    },
+    "LOGICIEL": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6667,
+      "support": 10
+    },
+    "EMAIL": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235,
+      "support": 10
+    }
+  },
+  "trained_at": "2026-11-27T19:13:05.078057+00:00"
 }

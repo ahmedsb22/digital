@@ -1,0 +1,59 @@
+{
+  "uid": "smartdesk-roi",
+  "title": "SmartDesk — ROI & FinOps",
+  "tags": ["smartdesk", "roi", "finops"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1m",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Coût LLM cumulé (USD)",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "postgres" },
+      "targets": [
+        { "refId": "A", "format": "table", "rawSql": "SELECT COALESCE(SUM(total_cost_usd),0) AS value FROM v_roi_daily" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 4 }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value" }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Appels LLM",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "postgres" },
+      "targets": [
+        { "refId": "A", "format": "table", "rawSql": "SELECT COALESCE(SUM(total_calls),0) AS value FROM v_roi_daily" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value" }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Valeur nette estimée",
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "postgres", "uid": "postgres" },
+      "targets": [
+        { "refId": "A", "format": "table", "rawSql": "SELECT COALESCE(SUM(estimated_net_value),0) AS value FROM v_roi_daily" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 2 }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "value" }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Détail quotidien (v_roi_daily)",
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 5 },
+      "datasource": { "type": "postgres", "uid": "postgres" },
+      "targets": [
+        { "refId": "A", "format": "table", "rawSql": "SELECT report_date, total_calls, successful_calls, total_cost_usd, total_prompt_tokens, total_output_tokens, positive_feedback, negative_feedback, estimated_net_value FROM v_roi_daily ORDER BY report_date DESC LIMIT 30" }
+      ],
+      "options": { "showHeader": true }
+    }
+  ]
+}

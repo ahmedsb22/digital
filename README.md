@@ -921,3 +921,10 @@ bash scripts/docker-build-safe.sh
 
 Le script vérifie l'espace libre, impose `COMPOSE_PARALLEL_LIMIT=1`, réutilise
 `docker-compose.prebuilt.yml` et construit les services séquentiellement.
+
+## ML (honnête) & démonstration
+- Classifieur : TF-IDF + LogisticRegression **calibré** + **abstention** (sous seuil -> `OTHER`).
+- Évaluation **honnête** : F1 synthétique (borne haute) VS F1 **réel** (jeu écrit à la main `eval_manual.csv`), écart documenté.
+- Rapports : `docs/models/classification_report.md`, `docs/models/model_card.md`.
+- CI : job **ml-eval** (F1 réel bloquant, seuil 0.65) + **rag-eval** bloquant + DeepEval.
+- Démo : voir `DEMO.md`.
