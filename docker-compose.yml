@@ -17,7 +17,11 @@ x-java-service: &java-service
     KAFKA_BOOTSTRAP_SERVERS: kafka:9092
     KAFKA_TOPIC: ${KAFKA_TOPIC:-ticket-events}
     TZ: UTC
-    # Traces distribuées : Zipkin du profil "observability".
+    # Traces distribuées : Zipkin n'existe que dans le profil "observability".
+    # Sans lui, le reporter Zipkin échoue en boucle ("UnknownHostException:
+    # zipkin") et remplit les logs : désactivé par défaut, à activer avec
+    # TRACING_ENABLED=true quand le profil observability tourne.
+    MANAGEMENT_TRACING_ENABLED: ${TRACING_ENABLED:-false}
     ZIPKIN_URL: ${ZIPKIN_URL:-http://zipkin:9411/api/v2/spans}
     TRACING_SAMPLE_RATE: ${TRACING_SAMPLE_RATE:-1.0}
   depends_on:

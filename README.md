@@ -688,11 +688,16 @@ done
 Pile complète (Zipkin + Prometheus + Grafana), à réserver à une machine ≥ 8 Go :
 
 ```bash
-docker compose --profile observability up -d
+# TRACING_ENABLED=true active l'envoi des traces vers Zipkin.
+TRACING_ENABLED=true docker compose --profile core --profile observability up -d
 # Zipkin    http://localhost:9411
 # Prometheus http://localhost:9090  (cibles : 5 services)
 # Grafana   http://localhost:3001   (admin / admin, dashboard « SmartDesk »)
 ```
+
+Sans `TRACING_ENABLED=true`, le tracing est coupé dans Docker : les traces ne
+partent pas et les logs ne contiennent plus de `UnknownHostException: zipkin`
+(le conteneur Zipkin n'existe que dans le profil `observability`).
 
 En mode natif, les services envoient déjà leurs traces à `ZIPKIN_URL`
 (`http://localhost:9411/api/v2/spans` par défaut). Le dashboard provisionné affiche

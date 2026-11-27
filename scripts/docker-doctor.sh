@@ -29,26 +29,35 @@ echo "=== Conteneurs ==="
 "${COMPOSE[@]}" ps || exit 1
 echo
 
-echo "=== Login via la passerelle (le seul chemin valide) ==="
-code="$(curl -s -m 15 -o /tmp/smartdesk-login.json -w '%{http_code}' \
-  -X POST "http://localhost:${GW}/api/auth/login" \
-  -H 'Content-Type: application/json' \
-  -d '{"email":"admin@smartdesk.io","password":"Admin@12345"}' || true)"
-echo "HTTP ${code:-000}"
-python3 - <<'PY' 2>/dev/null || cat /tmp/smartdesk-login.json 2>/dev/null | head -c 400
-import json
+login_check() {
+  local label="$1" url="$2" out="$3" code
+  code="$(curl -s -m 20 -o "$out" -w '%{http_code}' \
+    -X POST "$url" -H 'Content-Type: application/json' \
+    -d '{"email":"admin@smartdesk.io","password":"Admin@12345"}' || true)"
+  echo "${label} -> HTTP ${code:-000}"
+  python3 - "$out" <<'PY' 2>/dev/null || head -c 400 "$out" 2>/dev/null
+import json, sys
 try:
-    data = json.load(open('/tmp/smartdesk-login.json', encoding='utf-8'))
+    data = json.load(open(sys.argv[1], encoding='utf-8'))
 except Exception:
-    print(open('/tmp/smartdesk-login.json', encoding='utf-8', errors='replace').read()[:400])
+    print(open(sys.argv[1], encoding='utf-8', errors='replace').read()[:400])
     raise SystemExit
 user = data.get('user') or {}
-print('token:', 'présent' if data.get('token') else 'ABSENT')
-print('utilisateur:', user.get('email'), '/', user.get('role'))
+print('  token:', 'présent' if data.get('token') else 'ABSENT')
+print('  utilisateur:', user.get('email'), '/', user.get('role'))
 if not data.get('token'):
-    print('réponse:', data)
+    print('  réponse:', data)
 PY
-echo
+  echo
+}
+
+echo "=== Login via la passerelle ==="
+login_check "gateway  http://localhost:${GW}/api/auth/login" \
+  "http://localhost:${GW}/api/auth/login" /tmp/smartdesk-login.json
+
+echo "=== Login via le frontend (chemin exact du navigateur) ==="
+login_check "frontend http://localhost:${WEB}/api/auth/login" \
+  "http://localhost:${WEB}/api/auth/login" /tmp/smartdesk-login-web.json
 
 echo "=== Frontend et IA ==="
 echo -n "frontend http://localhost:${WEB} -> "
