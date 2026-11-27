@@ -240,6 +240,105 @@ def delete_document(doc_id: str) -> Response:
 def service_stats() -> dict:
     return rag.stats()
 
+
+# --- FinOps / ROI temps réel (ADR 0004 : vue v_roi_daily côté ai_db) ---
+@app.get("/api/ai/roi/daily")
+def roi_daily(days: int = 30) -> dict:
+    """ROI FinOps à la journée, lu depuis la vue temps réel ``v_roi_daily``."""
+    from .db import connection
+
+    days = max(1, min(int(days or 30), 365))
+    rows: list[dict] = []
+    try:
+        with connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT report_date, total_calls, successful_calls, failed_calls,
+                       total_prompt_tokens, total_output_tokens, total_cost_usd,
+                       avg_latency_ms, positive_feedback, negative_feedback,
+                       estimated_net_value
+                FROM v_roi_daily
+                WHERE report_date >= CURRENT_DATE - (%s || ' days')::interval
+                ORDER BY report_date DESC
+                """,
+                (days,),
+            )
+            for row in cur.fetchall():
+                rows.append({
+                    "report_date": row[0].isoformat() if row[0] else None,
+                    "total_calls": int(row[1] or 0),
+                    "successful_calls": int(row[2] or 0),
+                    "failed_calls": int(row[3] or 0),
+                    "total_prompt_tokens": int(row[4] or 0),
+                    "total_output_tokens": int(row[5] or 0),
+                    "total_cost_usd": float(row[6] or 0),
+                    "avg_latency_ms": float(row[7] or 0),
+                    "positive_feedback": int(row[8] or 0),
+                    "negative_feedback": int(row[9] or 0),
+                    "estimated_net_value": float(row[10] or 0),
+                })
+    except Exception as exc:
+        log.warning("v_roi_daily indisponible : %s", exc)
+    return {"days": days, "rows": rows}
+
+
+@app.get("/api/ai/roi/summary")
+def roi_summary() -> dict:
+    """Totaux FinOps + état du modèle champion (consommé par le dashboard)."""
+    from .db import connection
+
+    totals = {
+        "total_calls": 0, "successful_calls": 0, "total_cost_usd": 0.0,
+        "total_prompt_tokens": 0, "total_output_tokens": 0,
+        "positive_feedback": 0, "negative_feedback": 0, "estimated_net_value": 0.0,
+    }
+    try:
+        with connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT COALESCE(SUM(total_calls),0), COALESCE(SUM(successful_calls),0),
+                       COALESCE(SUM(total_cost_usd),0), COALESCE(SUM(total_prompt_tokens),0),
+                       COALESCE(SUM(total_output_tokens),0), COALESCE(SUM(positive_feedback),0),
+                       COALESCE(SUM(negative_feedback),0), COALESCE(SUM(estimated_net_value),0)
+                FROM v_roi_daily
+                """
+            )
+            row = cur.fetchone()
+            if row:
+                totals = {
+                    "total_calls": int(row[0] or 0),
+                    "successful_calls": int(row[1] or 0),
+                    "total_cost_usd": round(float(row[2] or 0), 6),
+                    "total_prompt_tokens": int(row[3] or 0),
+                    "total_output_tokens": int(row[4] or 0),
+                    "positive_feedback": int(row[5] or 0),
+                    "negative_feedback": int(row[6] or 0),
+                    "estimated_net_value": round(float(row[7] or 0), 4),
+                }
+    except Exception as exc:
+        log.warning("Synthèse ROI indisponible : %s", exc)
+    return {"totals": totals, "model": _champion_meta()}
+
+
+def _champion_meta() -> dict:
+    """Métadonnées du modèle champion (F1, SHA du dataset) pour le frontend."""
+    import pathlib
+
+    for base in (pathlib.Path("models"), pathlib.Path("../models")):
+        champ = base / "champion.json"
+        if champ.exists():
+            try:
+                data = json.loads(champ.read_text(encoding="utf-8"))
+                return {
+                    "available": (base / "champion.joblib").exists(),
+                    "f1": data.get("f1"),
+                    "dataset_sha": data.get("dataset_sha"),
+                    "source": "ml:champion",
+                }
+            except Exception:
+                break
+    return {"available": False, "source": "ml:champion"}
+
 # --- IA Agentique (Function Calling) ---
 from .chat_agent import router as agent_router
 app.include_router(agent_router, prefix="/api/ai", tags=["Agent"])

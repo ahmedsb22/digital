@@ -36,6 +36,7 @@ yarn-error.log*
 # --- Données d'exécution locales ---
 .run/
 .pgdata/
+mlruns/
 data/kb/*
 !data/kb/.gitkeep
 *.log

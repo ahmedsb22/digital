@@ -9,6 +9,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY ai-service/ ./
 
+# Modèle champion (ML) versionné : consommé par POST /api/ai/classify.
+# `models/` est à la racine du dépôt (contexte de build = racine).
+COPY models/ ./models/
+
 RUN useradd --create-home --shell /usr/sbin/nologin smartdesk \
     && chown -R smartdesk:smartdesk /app
 USER smartdesk

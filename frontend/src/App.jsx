@@ -9,7 +9,8 @@ import ChatPage from './pages/ChatPage.jsx'
 import TicketsPage from './pages/TicketsPage.jsx'
 import KnowledgePage from './pages/KnowledgePage.jsx'
 import UsersPage from './pages/UsersPage.jsx'
-import { ROLE_LABELS, initials } from './utils.js'
+import RoiPage from './pages/RoiPage.jsx'
+import { ROLE_LABELS, initials, isSupport } from './utils.js'
 
 const ROUTES = {
   dashboard: {
@@ -42,6 +43,13 @@ const ROUTES = {
     title: 'Utilisateurs & rôles',
     subtitle: 'Gestion des accès à la plateforme',
     adminOnly: true,
+  },
+  roi: {
+    label: 'ROI & FinOps',
+    icon: '＄',
+    title: 'ROI & FinOps',
+    subtitle: 'Coût LLM, valeur estimée et modèle champion',
+    staffOnly: true,
   },
 }
 
@@ -118,7 +126,8 @@ export default function App() {
     )
   }
 
-  const availableRoutes = Object.entries(ROUTES).filter(([, meta]) => !meta.adminOnly || user.role === 'ADMIN')
+  const availableRoutes = Object.entries(ROUTES).filter(([, meta]) =>
+    (!meta.adminOnly || user.role === 'ADMIN') && (!meta.staffOnly || isSupport(user)))
   const meta = ROUTES[route] || ROUTES.chat
 
   return (
@@ -185,6 +194,7 @@ export default function App() {
           )}
           {route === 'kb' && <KnowledgePage user={user} />}
           {route === 'users' && user.role === 'ADMIN' && <UsersPage currentUser={user} />}
+          {route === 'roi' && isSupport(user) && <RoiPage user={user} />}
         </div>
       </main>
       {profileOpen && (

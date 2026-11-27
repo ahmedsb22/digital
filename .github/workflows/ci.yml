@@ -73,6 +73,47 @@ jobs:
           name: sbom-frontend
           path: frontend/sbom-frontend.json
 
+  rag-eval:
+    name: Évaluation RAG (retrieval)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Démarrer PostgreSQL + service IA
+        run: docker compose --profile core up -d postgres postgres-init ai-assistant-service
+      - name: Attendre la santé du service IA
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8000/api/ai/health >/dev/null; then echo "IA prête"; exit 0; fi
+            sleep 2
+          done
+          echo "Service IA indisponible"; docker compose logs ai-assistant-service; exit 1
+      - name: Indexer les documents de démonstration
+        run: |
+          pip install httpx
+          python3 - <<'PY'
+          import glob, os, uuid, httpx
+          files = sorted(glob.glob('services/knowledge-base-service/src/main/resources/demo-docs/*'))
+          for f in files:
+              name = os.path.basename(f)
+              doc_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, 'smartdesk-ci-' + name))
+              with open(f, 'rb') as fh:
+                  r = httpx.post('http://127.0.0.1:8000/api/ai/ingest',
+                      files={'file': (name, fh)},
+                      data={'doc_id': doc_id, 'title': name, 'category': 'GENERAL'},
+                      timeout=180)
+              print(name, r.status_code)
+              r.raise_for_status()
+          PY
+      - name: Évaluation retrieval (baseline vs advanced)
+        run: python3 scripts/eval_rag.py --compare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rag-eval
+          path: .run/rag_eval.json
+      - name: Arrêter la stack
+        if: always()
+        run: docker compose --profile core down -v
+
   security:
     name: Scan de vulnérabilités (Trivy)
     runs-on: ubuntu-latest

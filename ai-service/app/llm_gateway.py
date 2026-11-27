@@ -32,24 +32,70 @@ RETRYABLE_STATUS = {402, 408, 409, 425, 429}
 
 
 
+def _metrics():
+    """Charge le module de métriques Prometheus (facultatif)."""
+    try:
+        from . import metrics
+
+        return metrics
+    except Exception:  # prometheus_client absent : métriques désactivées
+        return None
+
+
+def _set_breaker_metric(provider: str, state: str) -> None:
+    m = _metrics()
+    if m is None:
+        return
+    try:
+        m.LLM_BREAKER.labels(provider).set(1 if state == "open" else 0)
+    except Exception:
+        pass
+
+
 def record_call(*, route, provider, model, status, latency_ms,
                 fallback_from=None, usage=None, request_id=None):
-    """Journalise un appel LLM. Ne stocke JAMAIS le prompt."""
+    """Journalise un appel LLM (tokens + coût estimé) et alimente les métriques.
+
+    Ne stocke JAMAIS le prompt. Le coût `cost_usd` est estimé à partir des tokens
+    (voir app/pricing.py) : c'est la source FinOps consommée par `v_roi_daily`
+    et `mart_roi_daily`.
+    """
+    usage = usage or {}
+    from .pricing import estimate_cost_usd
+
+    cost_usd = estimate_cost_usd(provider, model, usage)
+    prompt_tokens = usage.get("prompt_tokens") or usage.get("input_tokens")
+    output_tokens = usage.get("completion_tokens") or usage.get("output_tokens")
+
+    m = _metrics()
+    if m is not None:
+        try:
+            m.LLM_REQUESTS.labels(provider, model, route, status).inc()
+            m.LLM_LATENCY.labels(provider, model).observe(max(latency_ms, 0) / 1000.0)
+            if prompt_tokens:
+                m.LLM_TOKENS.labels(provider, "prompt").inc(int(prompt_tokens))
+            if output_tokens:
+                m.LLM_TOKENS.labels(provider, "completion").inc(int(output_tokens))
+            if cost_usd:
+                m.LLM_COST.labels(provider, model).inc(cost_usd)
+            if fallback_from:
+                m.LLM_FALLBACK.labels(fallback_from, provider).inc()
+        except Exception as exc:
+            log.debug("métriques LLM non émises : %s", exc)
+
     if os.getenv("LLM_CALL_LOGGING", "1") == "0":
         return
     try:
         import uuid
         from .db import connection
-        usage = usage or {}
         with connection() as conn, conn.cursor() as cur:
             cur.execute(
                 """INSERT INTO llm_calls
                    (request_id, route, provider, model, status, fallback_from,
-                    latency_ms, prompt_tokens, output_tokens)
-                   VALUES (%s::uuid,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                    latency_ms, prompt_tokens, output_tokens, cost_usd)
+                   VALUES (%s::uuid,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
                 (str(request_id or uuid.uuid4()), route, provider, model, status,
-                 fallback_from, int(latency_ms),
-                 usage.get("prompt_tokens"), usage.get("completion_tokens")))
+                 fallback_from, int(latency_ms), prompt_tokens, output_tokens, cost_usd))
     except Exception as exc:  # la journalisation ne casse jamais une réponse
         log.debug("llm_calls non écrit : %s", exc)
 
@@ -428,6 +474,7 @@ class LLMGateway:
                 )
             except ProviderError as exc:
                 breaker.record_failure()
+                _set_breaker_metric(provider.name, breaker.state)
                 record_call(route=role, provider=provider.name, model=provider.model,
                             status="error", latency_ms=(time.perf_counter()-started)*1000)
                 failures.append(f"{provider.name}: {exc}")
@@ -435,6 +482,7 @@ class LLMGateway:
                     raise LLMUnavailable(str(exc)) from exc
                 continue
             breaker.record_success()
+            _set_breaker_metric(provider.name, breaker.state)
             record_call(route=role, provider=provider.name, model=provider.model,
                         status="ok", latency_ms=(time.perf_counter()-started)*1000,
                         fallback_from=failures[0].split(":")[0] if failures else None,
@@ -518,7 +566,9 @@ def _build_provider(entry: dict[str, Any], use_env: bool) -> Provider | None:
         if entry.get("timeout_env"):
             timeout = float(os.getenv(entry["timeout_env"], timeout))
     if use_env and provider_type == "ollama":
-        base_url = os.getenv("OLLAMA_URL", base_url).rstrip("/")
+        from .net import resolve_ollama_url
+
+        base_url = resolve_ollama_url()
         model = os.getenv("LLM_MODEL", model).strip()
         timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", timeout))
 

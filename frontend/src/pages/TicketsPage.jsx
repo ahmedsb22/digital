@@ -9,6 +9,12 @@ const STATUSES = ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED']
 const PRIORITIES = ['LOW', 'MEDIUM', 'HIGH', 'URGENT']
 const CATEGORIES = ['HARDWARE', 'SOFTWARE', 'NETWORK', 'ACCESS', 'EMAIL', 'OTHER']
 
+// Le classifieur ML renvoie des catégories FR ; on les mappe vers le modèle métier.
+const ML_CATEGORY_MAP = {
+  RESEAU: 'NETWORK', ACCES: 'ACCESS', MATERIEL: 'HARDWARE',
+  LOGICIEL: 'SOFTWARE', EMAIL: 'EMAIL',
+}
+
 export default function TicketsPage({ user, focusTicketId, prefill, onPrefillConsumed, onFocusConsumed }) {
   const [tickets, setTickets] = useState([])
   const [stats, setStats] = useState(null)
@@ -175,6 +181,27 @@ function CreateTicketModal({ initial, onClose, onCreated }) {
   })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [suggesting, setSuggesting] = useState(false)
+  const [suggestion, setSuggestion] = useState(null)
+
+  async function suggestCategory() {
+    if (!form.title && !form.description) return
+    setSuggesting(true)
+    setSuggestion(null)
+    try {
+      const result = await api('/ai/classify', {
+        method: 'POST',
+        body: JSON.stringify({ subject: form.title, description: form.description }),
+      })
+      const mapped = ML_CATEGORY_MAP[result.category] || 'OTHER'
+      setForm((current) => ({ ...current, category: mapped }))
+      setSuggestion({ ...result, mapped })
+    } catch (err) {
+      setSuggestion({ error: err.message })
+    } finally {
+      setSuggesting(false)
+    }
+  }
 
   async function submit(event) {
     event.preventDefault()
@@ -223,6 +250,22 @@ function CreateTicketModal({ initial, onClose, onCreated }) {
                       onChange={(event) => setForm({ ...form, category: event.target.value })}>
                 {CATEGORIES.map((category) => <option key={category} value={category}>{CATEGORY_LABELS[category]}</option>)}
               </select>
+              <button type="button" className="btn btn-ghost btn-sm" style={{ marginTop: 6 }}
+                      disabled={busy || suggesting || (!form.title && !form.description)}
+                      onClick={suggestCategory}>
+                {suggesting ? 'Analyse…' : '✦ Suggérer la catégorie (IA)'}
+              </button>
+              {suggestion && !suggestion.error && (
+                <div style={{ color: '#64748b', fontSize: 12, marginTop: 4 }}>
+                  Suggestion : {CATEGORY_LABELS[suggestion.mapped] || suggestion.mapped}
+                  {typeof suggestion.confidence === 'number'
+                    ? ` · confiance ${(suggestion.confidence * 100).toFixed(0)} %`
+                    : ''} · à valider
+                </div>
+              )}
+              {suggestion?.error && (
+                <div style={{ color: '#b91c1c', fontSize: 12, marginTop: 4 }}>{suggestion.error}</div>
+              )}
             </div>
             <div className="field">
               <label>Priorité</label>

@@ -361,3 +361,11 @@ tbody tr:last-child td { border-bottom: 0; }
 .skip-link:focus {
   left: 0;
 }
+
+/* --- ROI & FinOps : graphique en barres (sans dépendance) --- */
+.bar-chart { display: grid; gap: 10px; margin-top: 6px; }
+.bar-row { display: grid; grid-template-columns: 92px 1fr 90px; align-items: center; gap: 10px; }
+.bar-label { font-size: 12px; color: #64748b; font-variant-numeric: tabular-nums; }
+.bar-track { height: 12px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #22d3ee); border-radius: 999px; transition: width .3s ease; }
+.bar-value { font-size: 12px; text-align: right; color: #334155; font-variant-numeric: tabular-nums; }

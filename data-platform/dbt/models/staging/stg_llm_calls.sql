@@ -16,7 +16,7 @@ SELECT
     cost_usd,
     created_at
 FROM dblink(
-    'host=localhost dbname=ai_db user=support password=support_pass',
+    'host={{ var("ai_db_host", "localhost") }} dbname=ai_db user={{ var("db_user", "support") }} password={{ var("db_password", "support_pass") }}',
     'SELECT * FROM llm_calls'
 ) AS t(
     id bigint,

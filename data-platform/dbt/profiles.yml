@@ -3,10 +3,10 @@ smartdesk:
   outputs:
     dev:
       type: postgres
-      host: localhost
-      user: support
-      password: support_pass
-      port: 5432
-      dbname: smartdesk_dw
-      schema: marts
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      user: "{{ env_var('DBT_USER', 'support') }}"
+      password: "{{ env_var('DBT_PASSWORD', 'support_pass') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | int }}"
+      dbname: "{{ env_var('DBT_DBNAME', 'smartdesk_dw') }}"
+      schema: "{{ env_var('DBT_SCHEMA', 'marts') }}"
       threads: 4

@@ -68,7 +68,8 @@ services:
           exists=$$(psql -h postgres -U support -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$$db'");
           [ "$$exists" = "1" ] || psql -h postgres -U support -d postgres -c "CREATE DATABASE $$db OWNER support";
         done;
-        psql -h postgres -U support -d ai_db -c "CREATE EXTENSION IF NOT EXISTS vector"
+        psql -h postgres -U support -d ai_db -c "CREATE EXTENSION IF NOT EXISTS vector";
+        psql -h postgres -U support -d smartdesk_dw -c "CREATE EXTENSION IF NOT EXISTS dblink"
 
   # Broker KRaft mono-nœud : aucun ZooKeeper, adapté à une démonstration et à un
   # cluster Kubernetes de test (voir deploy/k8s/kafka.yaml pour l'équivalent).
@@ -430,9 +431,50 @@ services:
       api-gateway:
         condition: service_healthy
 
+  # ------------------------------------------------------------------ #
+  # Profil "data" : entrepôt (dbt) + Metabase + ordonnanceur léger.     #
+  # Matérialise smartdesk_dw (staging/marts) et expose le ROI.          #
+  # ------------------------------------------------------------------ #
+  dbt-runner:
+    profiles: ["data"]
+    build:
+      context: data-platform
+      dockerfile: Dockerfile.dbt
+    restart: unless-stopped
+    environment:
+      DBT_HOST: postgres
+      DBT_PORT: "5432"
+      DBT_USER: support
+      DBT_PASSWORD: support_pass
+      DBT_DBNAME: smartdesk_dw
+      AI_DB_HOST: postgres
+      TICKET_DB_HOST: postgres
+      DBT_INTERVAL_SECONDS: ${DBT_INTERVAL_SECONDS:-3600}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
+
+  metabase:
+    profiles: ["data"]
+    image: metabase/metabase:latest
+    restart: unless-stopped
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+      JAVA_OPTS: -Xmx384m
+    volumes:
+      - metabase-data:/metabase-data
+    ports:
+      - "${METABASE_HOST_PORT:-3030}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   attachments-data:
   pgdata:
   ollama:
   kb-storage:
   kafka-data:
+  metabase-data:

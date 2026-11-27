@@ -1,3 +1,6 @@
+-- V2 — Gouvernance FinOps : journal des appels LLM + retours utilisateurs.
+-- `cost_usd` est estimé à l'insertion (voir app/pricing.py) ; `is_synthetic`
+-- permet d'exclure les données de démonstration du ROI (ADR 0004).
 CREATE TABLE IF NOT EXISTS llm_calls (
   id              BIGSERIAL PRIMARY KEY,
   request_id      UUID NOT NULL,
@@ -12,6 +15,7 @@ CREATE TABLE IF NOT EXISTS llm_calls (
   prompt_tokens   INTEGER,
   output_tokens   INTEGER,
   cost_usd        NUMERIC(12,6) DEFAULT 0,
+  is_synthetic    BOOLEAN NOT NULL DEFAULT false,
   created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_llm_calls_created ON llm_calls (created_at DESC);

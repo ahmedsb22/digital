@@ -111,17 +111,26 @@ class EmbeddingProvider:
         self._resolve()
 
     def _resolve(self) -> None:
-        candidate = OllamaEmbedder()
-        try:
-            vector = candidate.embed(["test de disponibilité"])[0]
-            if len(vector) != settings.embed_dim:
-                raise RuntimeError(
-                    f"Dimension inattendue {len(vector)} (attendu {settings.embed_dim})"
-                )
-            self._ollama = candidate
-            log.info("Embeddings Ollama actifs : %s", candidate.name)
-        except Exception as exc:
-            log.warning("Embeddings Ollama indisponibles (%s), repli local %s", exc, self._fallback.name)
+        # Résout automatiquement l'hôte Ollama (IP Windows depuis WSL/Docker) :
+        # le modèle d'embeddings par défaut reste `mxbai-embed-large`.
+        from .net import ollama_candidates
+
+        for base_url in ollama_candidates():
+            candidate = OllamaEmbedder(base_url=base_url)
+            try:
+                vector = candidate.embed(["test de disponibilité"])[0]
+                if len(vector) != settings.embed_dim:
+                    raise RuntimeError(
+                        f"Dimension inattendue {len(vector)} (attendu {settings.embed_dim})"
+                    )
+                self._ollama = candidate
+                log.info("Embeddings Ollama actifs : %s (%s)", candidate.name, base_url)
+                return
+            except Exception as exc:
+                log.debug("Ollama %s indisponible : %s", base_url, exc)
+        log.warning(
+            "Embeddings Ollama indisponibles, repli local %s", self._fallback.name
+        )
 
     @property
     def name(self) -> str:

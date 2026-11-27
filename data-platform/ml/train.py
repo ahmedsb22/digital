@@ -1,5 +1,11 @@
 """Comparaison reproductible : TF-IDF+LogReg vs LLM zero-shot (via passerelle)."""
 import hashlib, json, os, sys, pathlib
+# MLflow >= 3 exige une base pour le file-store ; ADR 0005 impose file:./mlruns.
+os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 import numpy as np, pandas as pd, mlflow, joblib
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression

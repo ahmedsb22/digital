@@ -1,0 +1,16 @@
+# Image légère dbt-postgres pour matérialiser l'entrepôt (schémas staging/marts)
+# et lancer les tests. Utilisée par le service `dbt-runner` (profil "data").
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN pip install --no-cache-dir dbt-postgres
+
+WORKDIR /dbt
+COPY dbt/ ./
+COPY dbt/run_dbt.sh /usr/local/bin/run_dbt.sh
+RUN chmod +x /usr/local/bin/run_dbt.sh
+
+# Boucle type cron (léger) : matérialise puis re-planifie toutes les heures.
+CMD ["/usr/local/bin/run_dbt.sh"]

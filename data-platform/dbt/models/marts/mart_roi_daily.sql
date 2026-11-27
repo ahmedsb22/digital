@@ -27,7 +27,7 @@ daily_feedback AS (
         COUNT(CASE WHEN rating = 1 THEN 1 END) AS positive_feedback,
         COUNT(CASE WHEN rating = -1 THEN 1 END) AS negative_feedback
     FROM dblink(
-        'host=localhost dbname=ai_db user=support password=support_pass',
+        'host={{ var("ai_db_host", "localhost") }} dbname=ai_db user={{ var("db_user", "support") }} password={{ var("db_password", "support_pass") }}',
         'SELECT created_at, rating FROM feedback'
     ) AS t(created_at timestamptz, rating smallint)
     WHERE created_at >= CURRENT_DATE - INTERVAL '30 days'

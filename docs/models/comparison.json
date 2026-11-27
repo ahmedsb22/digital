@@ -1,0 +1,36 @@
+{
+  "tfidf_logreg": {
+    "f1": 0.3333333333333333,
+    "ci": [
+      0.0571031746031746,
+      0.559563492063492
+    ],
+    "pred": [
+      "ACCES",
+      "ACCES",
+      "MATERIEL",
+      "ACCES",
+      "EMAIL",
+      "ACCES",
+      "ACCES",
+      "RESEAU",
+      "ACCES",
+      "EMAIL"
+    ]
+  },
+  "llm_zero_shot": {
+    "f1": 0.0,
+    "pred": [
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "OTHER",
+      "OTHER"
+    ]
+  }
+}
