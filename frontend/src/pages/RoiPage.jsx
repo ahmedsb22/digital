@@ -91,6 +91,23 @@ function StackedBars({ rows }) {
   )
 }
 
+function SplitBar({ success, failed }) {
+  const total = (success || 0) + (failed || 0) || 1
+  const sp = ((success || 0) / total) * 100
+  return (
+    <div className="split-bar">
+      <div className="split-track">
+        <div className="split-seg ok" style={{ width: `${sp}%` }} />
+        <div className="split-seg ko" style={{ width: `${100 - sp}%` }} />
+      </div>
+      <div className="split-legend">
+        <span><i className="dot ok" />Réussis {compact(success)}</span>
+        <span><i className="dot ko" />Échecs {compact(failed)}</span>
+      </div>
+    </div>
+  )
+}
+
 export default function RoiPage() {
   const [summary, setSummary] = useState(null)
   const [daily, setDaily] = useState([])
@@ -149,8 +166,7 @@ export default function RoiPage() {
             <Kpi icon="⬡" tone="cyan" label="Tokens consommés" value={compact(totalTokens)} hint="prompt + complétion" />
             <Kpi icon="✦" tone="amber" label="Valeur nette estimée" value={money(totals.estimated_net_value)} hint="temps économisé − coût LLM" />
             <Kpi icon="◔" tone="indigo" label="Latence moyenne" value={`${avgLatency} ms`} hint="sur la période" />
-            <Kpi icon="👍" tone="emerald" label="Feedback positif" value={`${fbPos} %`} hint={`${compact(totals.positive_feedback)} / ${compact(fbTotal)}`} />
-            <Kpi icon="◈" tone="slate" label="Appels réussis" value={compact(totals.successful_calls)} hint={`sur ${compact(totals.total_calls)}`} />
+            <Kpi icon="✓" tone="emerald" label="Feedback positif" value={`${fbPos} %`} hint={`${compact(totals.positive_feedback)} / ${compact(fbTotal)}`} />
           </>
         )}
       </section>
@@ -185,6 +201,11 @@ export default function RoiPage() {
           <section className="card dash-card gauge-card">
             <div className="dash-card-head"><div><h3>Qualité de service</h3><p>Taux de succès des appels LLM.</p></div></div>
             <Gauge value={successRate} label="appels réussis" />
+          </section>
+
+          <section className="card dash-card">
+            <div className="dash-card-head"><div><h3>Répartition des appels</h3><p>Succès vs échecs (LLM).</p></div></div>
+            <SplitBar success={totals.successful_calls || 0} failed={(totals.total_calls || 0) - (totals.successful_calls || 0)} />
           </section>
 
           <section className="card dash-card assistant-card">
