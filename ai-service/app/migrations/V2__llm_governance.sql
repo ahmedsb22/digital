@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS llm_calls (
 );
 CREATE INDEX IF NOT EXISTS idx_llm_calls_created ON llm_calls (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_llm_calls_provider ON llm_calls (provider, status);
+-- Compat ascendante : ajoute la colonne si la table existait avant cette version.
+ALTER TABLE llm_calls ADD COLUMN IF NOT EXISTS is_synthetic BOOLEAN NOT NULL DEFAULT false;
 
 CREATE TABLE IF NOT EXISTS feedback (
   id          BIGSERIAL PRIMARY KEY,

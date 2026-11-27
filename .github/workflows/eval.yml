@@ -2,7 +2,7 @@ name: Évaluation LLM (DeepEval)
 on:
   push:
     branches: [main, master]
-    paths: ['ai-service/app/prompts/**', 'ai-service/app/llm_gateway.py', 'scripts/eval_deepeval.py', 'scripts/corpus_100.json']
+    paths: ['ai-service/app/**', 'scripts/eval_deepeval.py', 'scripts/corpus_100.json']
   pull_request:
     branches: [main]
   schedule:
@@ -17,16 +17,37 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
       - name: Installer les dépendances
-        run: pip install -r ai-service/requirements.txt deepeval pytest
-      - name: Démarrer les dépendances
-        run: docker compose --profile core up -d --wait && sleep 10
-      - name: Indexer le corpus
-        run: python3 scripts/index_corpus.py --corpus scripts/corpus_100.json
+        run: pip install -r ai-service/requirements.txt deepeval httpx
+      - name: Démarrer PostgreSQL + service IA
+        run: docker compose --profile core up -d postgres postgres-init ai-assistant-service
+      - name: Attendre la santé du service IA
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8000/api/ai/health >/dev/null; then echo "IA prête"; exit 0; fi
+            sleep 2
+          done
+          echo "Service IA indisponible"; docker compose logs ai-assistant-service; exit 1
+      - name: Indexer les documents de démonstration
+        run: |
+          python3 - <<'PY'
+          import glob, os, uuid, httpx
+          files = sorted(glob.glob('services/knowledge-base-service/src/main/resources/demo-docs/*'))
+          for f in files:
+              name = os.path.basename(f)
+              doc_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, 'smartdesk-ci-' + name))
+              with open(f, 'rb') as fh:
+                  r = httpx.post('http://127.0.0.1:8000/api/ai/ingest',
+                      files={'file': (name, fh)},
+                      data={'doc_id': doc_id, 'title': name, 'category': 'GENERAL'},
+                      timeout=180)
+              print(name, r.status_code)
+          PY
       - name: Évaluer avec seuil bloquant
         env:
+          AI_URL: http://127.0.0.1:8000
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_PROVIDER: auto
         run: python3 scripts/eval_deepeval.py --no-judge --fail-under 0.85
       - name: Arrêter les services
         if: always()
-        run: docker compose down
+        run: docker compose --profile core down -v

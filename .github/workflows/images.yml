@@ -34,7 +34,7 @@ jobs:
           java-version: "21"
           cache: maven
       - name: Paquet
-        run: mvn -B -pl services/${{ matrix.service }} -am -DskipTests package
+        run: mvn -B --no-transfer-progress -pl services/${{ matrix.service }} -am -Dmaven.test.skip=true package
       - uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}

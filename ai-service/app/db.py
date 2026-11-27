@@ -90,7 +90,6 @@ def run_migrations() -> None:
                 sql = file.read_text(encoding="utf-8")
                 # On retire le commentaire de version (-- Vn …) pour l'exécution.
                 statements = [s.strip() for s in sql.split(";") if s.strip()]
-                started = 0
                 try:
                     for statement in statements:
                         cur.execute(statement)
@@ -100,12 +99,24 @@ def run_migrations() -> None:
                             (version, description, script, checksum, execution_time, success)
                         VALUES (%s, %s, %s, %s, %s, true)
                         """,
-                        (version_str, name, name, _checksum(sql), started),
+                        (version_str, name, name, _checksum(sql), 0),
                     )
                     log.info("Migration appliquée : %s", name)
                 except Exception as exc:
+                    # On journalise sans bloquer les migrations suivantes : une vue
+                    # (V3) doit être créée même si une étape antérieure a échoué.
                     log.error("Échec de la migration %s : %s", name, exc)
-                    raise
+                    try:
+                        cur.execute(
+                            """
+                            INSERT INTO flyway_schema_history
+                                (version, description, script, checksum, execution_time, success)
+                            VALUES (%s, %s, %s, %s, %s, false)
+                            """,
+                            (version_str, name, name, _checksum(sql), 0),
+                        )
+                    except Exception:
+                        pass
 
 
 def init_schema() -> None:

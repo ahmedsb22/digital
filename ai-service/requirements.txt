@@ -7,3 +7,6 @@ python-docx==1.1.2
 httpx==0.28.1
 PyYAML==6.0.3
 prometheus-fastapi-instrumentator==8.1.0
+# Classifieur ML (POST /api/ai/classify) : modèle champion entraîné avec scikit-learn.
+scikit-learn==1.9.1
+joblib==1.6.0

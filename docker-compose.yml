@@ -30,7 +30,7 @@ x-java-service: &java-service
 
 services:
   postgres:
-    profiles: ["core"]
+    profiles: ["core", "data"]
     image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
@@ -52,7 +52,7 @@ services:
   # un volume vierge : sans ce service, un volume pgdata plus ancien n'a pas
   # notification_db/ai_db et les services concernés échouent au démarrage.
   postgres-init:
-    profiles: ["core"]
+    profiles: ["core", "data"]
     image: pgvector/pgvector:pg16
     restart: "no"
     depends_on:

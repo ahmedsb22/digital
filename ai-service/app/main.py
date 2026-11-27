@@ -378,19 +378,28 @@ class ClassifyRequest(_BM):
 
 @app.post("/api/ai/classify")
 def classify_ticket(req: ClassifyRequest):
-    import joblib, pathlib, json
-    model_path = pathlib.Path("../models/champion.joblib")
+    import pathlib
+
+    model_path = pathlib.Path("models/champion.joblib")
     if not model_path.exists():
-        model_path = pathlib.Path("models/champion.joblib")
+        model_path = pathlib.Path("../models/champion.joblib")
     if not model_path.exists():
-        raise HTTPException(503, "Aucun modèle champion entraîné")
-    model = joblib.load(model_path)
-    text = f"{req.subject} {req.description}".strip()
-    category = str(model.predict([text])[0])
-    conf = None
+        raise HTTPException(503, "Aucun modèle champion entraîné (models/champion.joblib absent)")
     try:
-        conf = float(max(model.predict_proba([text])[0]))
-    except Exception:
-        pass
+        import joblib
+
+        model = joblib.load(model_path)
+        text = f"{req.subject} {req.description}".strip()
+        category = str(model.predict([text])[0])
+        conf = None
+        try:
+            conf = float(max(model.predict_proba([text])[0]))
+        except Exception:
+            pass
+    except HTTPException:
+        raise
+    except Exception as exc:
+        log.exception("Classifieur indisponible")
+        raise HTTPException(503, f"Classifieur indisponible : {exc}") from exc
     return {"category": category, "confidence": conf,
             "requires_human_validation": True, "source": "ml:champion"}
